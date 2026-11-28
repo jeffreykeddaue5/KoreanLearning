@@ -615,7 +615,26 @@ function todayArticle(posts) {
 const MISTAKE_TYPES = ["시제", "조사", "어휘", "어순", "문법", "맞춤법", "존댓말"];
 
 // 카드 하나: 왼쪽 = 내가 한 말 → 고친 말 (크게), 오른쪽 = 이유 · 어디서 + 예) 새 예문 (2026-11-24)
-function mistakeCard(r, nat) {
+// ▸ 전체 문장 (2026-11-28): the question + the whole answer, the snippet marked, then the whole fixed answer
+function markIn(full, part) {
+  const plain = (x) => String(x || "").replace(/<[^>]+>/g, "");
+  const p = plain(part).split(" / ")[0].replace(/[…]+/g, "").trim();
+  const i = p.length > 1 ? full.indexOf(p) : -1;
+  return i < 0 ? full : full.slice(0, i) + "<mark>" + p + "</mark>" + full.slice(i + p.length);
+}
+function contextLine(r, ctx, nat) {
+  const c = ctx && ctx[r.block];
+  if (!c) return "";
+  return `
+      <details class="dm-ctx">
+        <summary>▸ 전체 문장</summary>
+        ${c.q ? `<p class="dm-q small">${c.q}</p>` : ""}
+        <p class="dm-said">${nat ? "○" : "✗"} ${markIn(c.said, r.said)}</p>
+        ${c.fixed ? `<p class="dm-better">${nat ? "★" : "✓"} ${markIn(c.fixed, r.better)}</p>` : ""}
+      </details>`;
+}
+
+function mistakeCard(r, nat, ctx) {
   return `
     <li class="dm-card ${nat ? "nat" : "fix"}">
       <div class="dm-pair">
@@ -625,7 +644,7 @@ function mistakeCard(r, nat) {
       <div class="dm-side">
         <span class="dm-why small">${r.why || ""}${r.block ? ` <span class="dm-block">· ${esc(r.block)}</span>` : ""}</span>
         ${r.example ? `<span class="dm-ex">예) ${r.example}</span>` : ""}
-      </div>
+      </div>${contextLine(r, ctx, nat)}
     </li>`;
 }
 
@@ -639,11 +658,11 @@ function groupBy(rows, key, order) {
   return Object.keys(g).sort((a, b) => g[b].length - g[a].length || (order.indexOf(a) + 99 * (order.indexOf(a) < 0)) - (order.indexOf(b) + 99 * (order.indexOf(b) < 0)))
     .map((k) => [k, g[k]]);
 }
-function mistakeGroup(name, note, rows, nat) {
+function mistakeGroup(name, note, rows, nat, ctx) {
   return `
     <div class="dm-group">
       <p class="dm-ghead"><span class="dm-tag ${nat ? "nat" : ""}" data-type="${esc(name)}" data-kind="${esc(name)}">${esc(name)} · ${rows.length}</span> <span class="small">${esc(note || "")}</span></p>
-      <ul class="dm-cards">${rows.map((r) => mistakeCard(r, nat)).join("")}</ul>
+      <ul class="dm-cards">${rows.map((r) => mistakeCard(r, nat, ctx)).join("")}</ul>
     </div>`;
 }
 
@@ -666,9 +685,9 @@ function mistakeRows(day) {
   return `
     ${notesLine(day)}
     ${day.mistakes.length ? `<h4 class="dm-h">✏️ 고쳤어요 <b>${day.mistakes.length}</b> <span class="small">wrong → right, grouped by type</span></h4>
-      ${fixes.map(([k, rows]) => mistakeGroup(k, TYPE_NOTE[k], rows, false)).join("")}` : ""}
+      ${fixes.map(([k, rows]) => mistakeGroup(k, TYPE_NOTE[k], rows, false, day.context)).join("")}` : ""}
     ${day.natural.length ? `<h4 class="dm-h">💡 더 자연스러워요 <b>${day.natural.length}</b> <span class="small">already right → sounds more natural</span></h4>
-      ${nats.map(([k, rows]) => mistakeGroup(k, NAT_NOTE[k], rows, true)).join("")}` : ""}`;
+      ${nats.map(([k, rows]) => mistakeGroup(k, NAT_NOTE[k], rows, true, day.context)).join("")}` : ""}`;
 }
 
 function mistakeDays() {

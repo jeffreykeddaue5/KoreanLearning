@@ -737,6 +737,12 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .dm-block { opacity: 0.8; }
 .dm-ex { color: var(--text); }
 @media (max-width: 640px) { .dm-card { grid-template-columns: 1fr; } }
+.dm-ctx { grid-column: 1 / -1; font-size: 14px; }
+.dm-ctx summary { cursor: pointer; color: var(--blue-text); font-size: 13px; }
+.dm-ctx p { margin: 4px 0 !important; }
+.dm-ctx .dm-q { color: var(--dim); }
+.dm-card .dm-ctx .dm-said, .dm-card .dm-ctx .dm-better { font-size: 14px; font-weight: normal; }
+.dm-ctx mark { background: none; color: inherit; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
 .dm-notes { background: var(--deep); border-radius: 4px; padding: 6px 10px; margin: 0 0 8px; font-size: 13px; color: var(--dim); }
 .dm-notes summary { cursor: pointer; }
 .dm-notes .dm-open { color: var(--blue-text); margin-left: 6px; }

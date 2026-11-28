@@ -20,7 +20,7 @@
 
 To preview locally, just open `index.html` in a browser. No server needed.
 
-**Who updates what:** daily → `/daily-update` (rebuild only; the 오늘 panel runs itself from the weekly list) · Wed → `/lesson-intake` (수업 post, 이번 주) · Tue → `/weekly-check` (주간 정리 post, levels) · 일상 posts → you.
+**Who updates what:** daily → `/daily-update` (rebuild only; the 오늘 panel runs itself from the weekly list) · Wed → `/lesson-intake` (수업 post, 이번 주) · Tue → `/weekly-check` (주간 정리 post, levels) · 팟캐스트 노트 (podcast + weekly memo post, under 매일) → speaking skill / korean-mentor · 일상 posts → you.
 
 ---
 

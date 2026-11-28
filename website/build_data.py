@@ -332,6 +332,9 @@ def daily_mistakes(days=14):
                          "example": md_inline(r[5]) if len(r) > 5 else ""}
                         for r in _table(txt, "💡 더 자연스러워요") if len(r) > 2],
             "notes": session_notes(txt),
+            # 🗒️ | Block | Question | You said (whole answer) | Fixed (whole answer) |  → card's ▸ 전체 문장 (2026-11-28)
+            "context": {r[0]: {"q": md_inline(r[1]), "said": md_inline(r[2]), "fixed": md_inline(r[3]) if len(r) > 3 else ""}
+                        for r in _table(txt, "🗒️ 전체 문장") if len(r) > 2},
         }
     logged = set(out)
     for p in sorted((ROOT / "sessions").glob("20??-??-??*.md")):
@@ -344,6 +347,7 @@ def daily_mistakes(days=14):
         day["mistakes"] += rows
     for v in out.values():
         v.setdefault("notes", [])
+        v.setdefault("context", {})
     filled = [v for v in out.values() if v["mistakes"] or v["natural"] or v["notes"]]
     return sorted(filled, key=lambda v: v["date"], reverse=True)[:days]
 
