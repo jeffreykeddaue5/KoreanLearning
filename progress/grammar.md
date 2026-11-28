@@ -38,7 +38,7 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 9 | -(으)ㄴ/는/(으)ㄹ 셈이다 | 1 | 2026-11-10 | 2026-10-22 | 0 | Used -는 셈 for a plan → -(으)ㄹ 셈; amounts to: 14잔 마시는 셈 |
 | 10 | -(으)ㄴ/는 줄 몰랐다 | 2 | 2026-12-02 | 2026-11-25 | 1 | Weekly ✔ but 1:11 (over 60 s → same level); 💡 반전이 있을 줄은 몰랐어요 |
 | 11 | -기는 하지만 | 1 | 2026-11-28 | 2026-11-25 | 1 | Homework ✔ (어렵기는 하지만 할 만해요) |
-| 12 | -는지 모르겠어요 | 0 | 2026-11-26 | 2026-11-25 | 1 | Skipped in weekly Test 3; homework ✔ (자연스러운지 잘 모르겠어요) |
+| 12 | -는지 모르겠어요 | 0 | 2026-11-29 | 2026-11-28 | 1 | Session 11-28 ✔ 실력이 느는지 잘 모르겠어요 but 1:22 → same level |
 | 13 | -(으)면 좋겠어요 | 0 | 2026-11-16 | 2026-11-15 | 0 | Right with hint (웬만하면 … 이야기했으면 좋겠어요) |
 | 14 | -는 편이다 | 3 | 2026-11-29 | 2026-11-15 | 5 | Unprompted again (예능을 보는 편이에요) |
 | 15 | N끼리 | 0 | 2026-11-16 | 2026-11-15 | 0 | 끼리 = among themselves only: 조카끼리하고 ✗ → 조카들하고; retry 어른들끼리 ✔ |
@@ -58,7 +58,7 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 29 | -나 보다 | 3 | 2026-12-01 | 2026-11-17 | 4 | Weekly check ✔ (이사하나 봐요); smoother: 트럭도 있는 걸 보니까 … |
 | 30 | -나요? | 1 | 2026-11-09 | 2026-10-17 | 0 | Right with hint (외국인인가요?); softer: 처음 오셨나요? |
 | 31 | -(으)나 마나 | 1 | 2026-11-10 | 2026-10-22 | 0 | Form right; put it on the pointless action (말하나 마나) + -(으)ㄹ 거예요 |
-| 32 | -(으)ㄹ지도 모르다 | 0 | 2026-11-26 | 2026-11-25 | 1 | Homework ✔ (잠을 못 잘지도 모르거든요) |
+| 32 | -(으)ㄹ지도 모르다 | 0 | 2026-11-29 | 2026-11-28 | 1 | Session 11-28: form right (칠지도 몰라요) but meaning flipped after 그래서 → 안 칠지도 몰라요; same level |
 | 33 | -(으)니만큼 | 1 | 2026-11-08 | 2026-10-12 | 0 | Right with hint (맛있으니만큼 추천하려고 해요) |
 | 34 | N(이)라도 | 2 | 2026-11-24 | 2026-11-17 | 2 | Homework ✔ meaning 2 (어른이라도 그만 보기 힘들어요); time noun keeps 에 (휴일에라도) |
 | 35 | -더라고요 | 2 | 2026-11-15 | 2026-11-08 | 3 | Unprompted (은근히 방해되더라고요) |
@@ -66,7 +66,7 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 37 | -다 보니(까) | 3 | 2026-12-09 | 2026-11-25 | 5 | Weekly ✔ unprompted 0:40 (공부하다 보니까 실력이 조금씩 늘었어요) |
 | 38 | -아/어서 그런지 | 1 | 2026-11-20 | 2026-11-17 | 1 | Check: not produced for an unsure reason (→ 비가 와서 그런지 사람이 없더라고요) |
 | 39 | -(으)ㄹ 텐데 | 4 | 2026-12-10 | 2026-11-10 | 3 | Weekly check ✔ (사람이 많을 텐데 예약해 두는 게 좋겠어요) |
-| 40 | -(으)ㄹ걸 그랬다 | 4 | 2026-12-17 | 2026-11-17 | 4 | Homework ✔ (알람을 두 개 맞출걸 그랬어요) |
+| 40 | -(으)ㄹ걸 그랬다 | 4 | 2026-12-28 | 2026-11-28 | 4 | Session 11-28 ✔ 포장마차에 갈걸 그랬어요 but 1:02 → same level |
 | 41 | -(으)려다가 | 3 | 2026-11-27 | 2026-11-13 | 3 | Unprompted (친구하고 만나려다가) |
 | 42 | -다면서요? | 3 | 2026-12-01 | 2026-11-17 | 4 | Weekly check ✔ (새 직장을 찾았다면서요); drop 혹시; 이직했다면서요 |
 | 43 | -다던데(요) | 1 | 2026-11-08 | 2026-10-13 | 0 | Right with hint + suggestion (재미있다던데 한 번 해 보세요) |
@@ -83,9 +83,9 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 54 | -(으)ㄴ 지 얼마 안 되다 / 오래되다 | 1 | 2026-11-12 | 2026-10-25 | 0 | Right with hint (뒷담화를 한 지 오래됐어요); only N → N밖에 안 됐어요 |
 | 55 | -기까지 + 기간 | 0 | 2026-11-16 | 2026-11-15 | 0 | Right with hint (준비하기까지 5시간이나 걸렸어요) |
 | 56 | -(으)ㄴ 이후로 | 1 | 2026-11-12 | 2026-10-25 | 0 | Right twice with hint (체한 이후로, 결혼한 이후로) |
-| 57 | V-았/었더니 | 3 | 2026-12-10 | 2026-11-26 | 5 | Session 11-26 ✔ 자막을 꺼 봤더니 (0:46, frame); level 3 holds (sessions cap at 2) |
+| 57 | V-았/었더니 | 3 | 2026-12-12 | 2026-11-28 | 6 | Session 11-28 ✔ 처음 봤더니 (0:49) + 꺼 봤더니 … 잘 이해되더라고요 (1:20); level 3 holds (sessions cap at 2) |
 | 58 | V-느라(고) | 2 | 2026-12-03 | 2026-11-26 | 4 | Session 11-26 ✔ 요리하느라고 좀 바빠요 but 1:14 → same level; check earlier: ✗ two subjects |
-| 59 | -는 바람에 | 2 | 2026-12-03 | 2026-11-26 | 7 | Session 11-26 ✏️ 기침을 하는 바람에 심해졌어요: form right, cause wrong (the cough is the symptom) → 추운 데서 피클볼을 치는 바람에; level 3 → 2 |
+| 59 | -는 바람에 | 2 | 2026-12-05 | 2026-11-28 | 8 | Session 11-28 ✔ 달리기를 하는 바람에 다시 심해졌거든요 (0:50): cause right now; level 3 only via weekly check |
 | 60 | -아/어 버리다 | 3 | 2026-12-01 | 2026-11-17 | 6 | Weekly check ✔ ×3 (해 버려서, 케이크를 다 먹어 버렸어요) |
 | 61 | -기로 하다 | 2 | 2026-12-03 | 2026-11-26 | 6 | Session 11-26 ✔ 쇼핑하기로 했어요. 여자친구가 하자고 해서요 (0:28, frame) |
-| 62 | -(으)ㄹ 만하다 | 2 | 2026-12-03 | 2026-11-26 | 5 | Session 11-26 ✔ 한번 해 볼 만해요 (0:46, frame) |
+| 62 | -(으)ㄹ 만하다 | 2 | 2026-12-05 | 2026-11-28 | 6 | Session 11-28 ✔ 칠 만한 날씨가 아니에요 (0:51) + 해 볼 만해요 (1:20); max 2 in sessions |

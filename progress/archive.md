@@ -83,3 +83,8 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 - [문법] 배가 아프는 바람에 → 배탈이 나는 바람에 / 배가 아파서 (-는 바람에 = verbs only) (2026-11-17 weekly) · 1/2 · dropped 2026-11-22
 - [어휘] 알람이 안 돼서 → 알람이 안 울려서 (an alarm goes off = 울리다) (2026-11-17 homework) · 1/2 · dropped 2026-11-22
 - [어휘] 차라리 집에 있어요 → 차라리 집에 있을걸 그랬어요 / 있는 게 나았어요 (차라리 compares: needs 낫다 / -ㄹ걸 / advice) (2026-11-18 lesson review) · 1/2 · dropped 2026-11-22
+
+- [문법] 다른 식당에 먹어 갈걸 → 먹으러 갈걸 (go to eat = -(으)러 가다) (2026-11-21 drill) · 0/2 · dropped 2026-11-28
+- [문법] 금요일부터 감기에 걸렸어요 (2× today) → 금요일에 감기에 걸렸어요 / 금요일부터 감기 기운이 있어요 (걸리다 = one moment → 에; 부터 needs an ongoing state) (2026-11-22) · 0/2 · dropped 2026-11-28
+- [어휘] 여자친구도 감기에 못 걸릴 수도 / 동료한테 감기에 걸려 줄 수도 → 옮을까 봐 / 동료한테 감기를 옮길 수도 있잖아요 (pass a cold = 옮기다; catch it from = 옮다) (2026-11-22) · 0/2 · dropped 2026-11-28
+- 2026-11-10 · weekly check 3/10 + homework · test · strong: 못 살까 봐 걱정이에요, 많을 텐데 예약해 두는 게 좋겠어요, 막상 먹어 보니까 · fix: -느라(고) one subject, 입양했다면서요, 좋길래 … 갔어요, 오자마자 (not 왔더니), #57 not produced ×3, 커피를 마시다, 익숙해지기까지
