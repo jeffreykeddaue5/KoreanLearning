@@ -43,7 +43,7 @@ Word: 실컷
 
 Add the same block under **Podcast** in the plan.
 
-**Website (every version, v1 included):** also write or update the week's 팟캐스트 노트 post, `website/posts/<date>-podcast-week-<MM-DD of the plan>.js` (category `podcast`, format like `2026-11-26-podcast-week-11-25.js`: a version tracker at the top, outline, length, borrow patterns each with a one-line English explanation and a 예) sentence, grammar, watch, word), add it to `posts/list.js` the first time, and rebuild. The user reads it while recording (asked 2026-11-24, again 2026-11-26).
+**Website (every version, v1 included):** also write or update the week's 팟캐스트 노트 post, `website/posts/<date>-podcast-week-<MM-DD of the plan>.js` (category `podcast`, format like `2026-11-26-podcast-week-11-25.js`: a version tracker at the top, outline, length, borrow patterns each with a one-line English explanation and a 예) sentence, grammar, watch, word), add it to `posts/list.js` the first time, and rebuild. The user reads it while recording (asked 2026-11-24, again 2026-11-26). The 1-min voice memos get the same kind of notes in a separate weekly memo post (korean-mentor block table, 2026-11-28). 팟캐스트 노트 sits under 매일 in the site menu.
 
 ## 2. Tips (once, only the first time or if asked)
 

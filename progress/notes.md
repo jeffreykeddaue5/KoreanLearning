@@ -39,6 +39,10 @@ Real sentences from listening clips, dramas or conversations that use a grammar 
 
 | Date | Sentence | # | Source |
 | --- | --- | --- | --- |
+| 2026-11-28 | 다시 생각해 보니까 겨울을 싫어하더라고요 | #50, #35 | Talk To Me In 100% Korean, 내가 싫어하는 계절은... |
+| 2026-11-28 | 여름은 약간 싫긴 한데 습한 건 싫거든요 | #11, #16 | Talk To Me In 100% Korean, 내가 싫어하는 계절은... |
+| 2026-11-28 | 덜 좋아하게 되기도 하고 | #25 | Talk To Me In 100% Korean, 내가 싫어하는 계절은... |
+| 2026-11-28 | 난 역시 겨울을 싫어하나 봐 | #29 | Talk To Me In 100% Korean, 내가 싫어하는 계절은... |
 | 2026-11-21 | 열심히 노력해서 하는 거다 보니 계속 하기는 힘들더라고요 | #37 | Talk To Me In 100% Korean, 티티믹의 회식 문화 |
 | 2026-11-21 | 집에 늦게 가는 게 싫은가 보다 | #29 | Talk To Me In 100% Korean, 티티믹의 회식 문화 |
 | 2026-11-21 | 그리고 했을 때마다 재미있긴 했거든요? | #11 | Talk To Me In 100% Korean, 티티믹의 회식 문화 |

@@ -5,7 +5,7 @@ description: Updates the Korean blog in website/ — the weekly list for the 오
 
 # Website update
 
-The site is in `website/` (see `website/notes.md`). Posts are one JS file each in `website/posts/`, listed in `website/posts/list.js`. Categories: `lesson` 수업 · `weekly` 주간 정리 · `daily` 일상 · `conversation` 회화 (from `fetch_conversation.py`) · `article` 기사 (daily-article skill, on request). (대화 was removed on 2026-11-06.) There is **no** per-session post: a normal study day only changes the panels.
+The site is in `website/` (see `website/notes.md`). Posts are one JS file each in `website/posts/`, listed in `website/posts/list.js`. Categories: `lesson` 수업 · `weekly` 주간 정리 · `daily` 일상 · `conversation` 회화 (from `fetch_conversation.py`) · `article` 기사 (daily-article skill, on request). · `podcast` 팟캐스트 노트 (menu group 매일): notes for every recording, two posts a week: `<date>-podcast-week-<MM-DD>.js` (podcast v1–v4, speaking skill) and `<date>-memo-week-<MM-DD>.js` (1-min voice memos, korean-mentor), each updated in place, never one post per day (2026-11-28). (대화 was removed on 2026-11-06.) There is **no** per-session post: a normal study day only changes the panels.
 
 Keep everything short and simple: this is a personal blog, not study notes. Posts are in simple Korean, 반말 diary style like the existing ones.
 
