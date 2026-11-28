@@ -27,6 +27,17 @@ Create the file if missing:
 | grammar Q2 | 맛있어서 또 가고 싶어요 | 너무 맛있어서 또 가 보고 싶어요 | 가 보다 = try going again, softer | 표현 | 그 카페 다음에 또 가 보고 싶어요. |
 ```
 
+**🗒️ 전체 문장 (asked 2026-11-28):** the website card shows only the snippet, so also save the whole thing once per answer that got a ✏️ or 💡: the question (or prompt) and the user's **whole** answer as they wrote it, plus the whole answer with every fix applied. One row per Block (all fixes for that answer share it); the Block must match the ✏️/💡 rows exactly. The site shows it under each card as a tap-to-open `▸ 전체 문장`, with the snippet underlined. Put it after the 💡 table:
+
+```markdown
+## 🗒️ 전체 문장
+| Block | Question | You said | Fixed |
+|---|---|---|---|
+| grammar Q6 | 요즘 퇴근하고 나면 보통 뭐 해요? | 보통 3D 모델링을 하는데, 요즘은 3D 모델링을에 도전하고 있어요. | 보통 3D 모델링을 하는데, 요즘은 3D 모델링에 도전하고 있어요. |
+```
+
+Spoken answers: use the typed version. Long answers: keep the 1–3 sentences around the fixes.
+
 **Block:** `grammar Q3`, `warm-up`, `lesson review`, `homework 2`, `weekly 4`, `mistakes drill`, `pinned`, `podcast v4`, `listening`, `article`.
 **Type:** `시제` tense · `조사` particles · `어휘` word choice · `어순` word order · `문법` grammar · `맞춤법` spelling · `존댓말` politeness.
 
