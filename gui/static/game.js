@@ -79,9 +79,10 @@ function showPick(it) {
 
 // ---------- round 2: type the fix ----------
 function showFix(it) {
-  gStage(`<div class="gq">${counter(2)} · Fix it ${tags(it)}</div>
-    <div class="gsaid">${esc(it.said)}</div>
-    <input class="gans" id="gIn" placeholder="고친 문장 · Enter = check · empty Enter = show answer" autocomplete="off">
+  gStage(`<div class="gq">${counter(2)} · Fix the underlined part ${tags(it)}</div>
+    ${it.question ? `<div class="gctxq">Q. ${esc(it.question)}</div>` : ""}
+    <div class="gsaid">${markSaid(it)}</div>
+    <input class="gans" id="gIn" placeholder="고친 부분 or the whole answer · Enter = check · empty Enter = show answer" autocomplete="off">
     <div id="gOut"></div>`);
   const input = $("gIn");
   input.focus();
@@ -103,7 +104,8 @@ async function check(it, ans) {
   let j;
   try {
     const r = await fetch("/api/review/judge", { method: "POST",
-      body: JSON.stringify({ said: it.said, better: it.better, why: it.why, answer: ans }) });
+      body: JSON.stringify({ question: it.question || "", full: it.full || "", said: it.said,
+                             better: it.better, why: it.why, answer: ans }) });
     j = await r.json();
     if (j.error) throw new Error(j.error);
   } catch (e) {
@@ -120,7 +122,7 @@ function showResult(it, ans, res, j) {
     (j.note ? `<div class="why">${esc(j.note)}</div>` : "");
   $("gOut").innerHTML = resultBox(head, it, extra, true) +
     `<div class="gbtns"><button class="primary" id="gNext">Next (Enter)</button>${ans && res !== "right" ? '<button id="gHad">I had it ✔</button>' : ""}</div>`;
-  G.say = clean(res === "right" ? ans : (j.fixed || it.alts[0] || it.better));
+  G.say = clean(res === "right" ? ans : (j.fixed || it.fixed || it.alts[0] || it.better));
   if ($("gHad")) $("gHad").onclick = () => {
     const last = G.results[G.results.length - 1];
     last.result = "self";
@@ -132,10 +134,27 @@ function showResult(it, ans, res, j) {
 }
 
 // ---------- shared ----------
+// No " / " lists (asked 2026-11-29): the whole fixed answer if logged, else each alternative on its own line.
+function betterHtml(it, allAlts) {
+  const alts = it.alts.length ? it.alts : [it.better];
+  const main = it.fixed || alts[0];
+  const more = allAlts ? alts.filter((a) => !main.includes(clean(a))) : [];
+  return `${esc(main)} <button class="replay" title="Play again" onclick="play(G.say)">🔊</button>` +
+    more.map((a) => `<div class="alt">also OK: ${esc(a)}</div>`).join("");
+}
+// The whole old answer with the mistake underlined ("…" in the snippet = parts underlined one by one).
+function markSaid(it) {
+  const full = it.full || it.said;
+  let html = esc(full), hit = false;
+  for (const part of it.said.split(/\s*…\s*/).map((x) => x.trim()).filter(Boolean)) {
+    const e = esc(part);
+    if (html.includes(e)) { html = html.replace(e, `<u>${e}</u>`); hit = true; }
+  }
+  return hit || !it.full ? html : `${html}<div class="alt">→ ${esc(it.said)}</div>`;
+}
 function resultBox(head, it, extra = "", allAlts = false) {
-  const better = allAlts ? it.alts.join(" / ") || it.better : it.alts[0] || it.better;
   return `<div class="gres"><div class="big">${head}</div>${extra}
-    <div class="better">${esc(better)} <button class="replay" title="Play again" onclick="play(G.say)">🔊</button></div>
+    <div class="better">${betterHtml(it, allAlts)}</div>
     <div class="why">${esc(it.why)} <span class="dim">· ${esc(it.block)}</span></div></div>`;
 }
 function nextBtn() { return `<div class="gbtns"><button class="primary" id="gNext">Next (Enter)</button></div>`; }
@@ -173,7 +192,7 @@ function endScreen() {
   gStage(`<div class="gres"><div class="big">🎉 ${G.score} pts · best streak ${G.best}</div>
       <p>${n(2, true)}/${n(2)} fixed</p>${rp}</div>
     ${misses.length ? `<div class="gq">Still to fix (${misses.length}): these come back in the next grammar session</div>
-      <div>${misses.map((m) => `<div class="gmiss">${m.recurring ? "🔁 " : ""}<span class="said">${esc(m.said)}</span> → <span class="better">${esc(m.better)}</span><div class="why">${esc(m.why)}</div></div>`).join("")}</div>`
+      <div>${misses.map((m) => `<div class="gmiss">${m.recurring ? "🔁 " : ""}<span class="said">${esc(m.said)}</span> → <span class="better">${esc(m.better.split(" / ")[0])}</span><div class="why">${esc(m.why)}</div></div>`).join("")}</div>`
       : `<div class="gq">No misses. 완벽해요!</div>`}
     <div class="gbtns">${misses.length && !replayDone ? `<button class="primary" id="gReplay">Replay misses (${misses.length})</button>` : ""}
       <button id="gDone" ${misses.length && !replayDone ? "" : 'class="primary"'}>${G.then ? "Start session →" : "Done"}</button></div>`);

@@ -111,7 +111,10 @@ footer { border-top: none; }
 .gchoice kbd { position: absolute; top: 6px; right: 10px; font-size: 12px; color: var(--dim); }
 .gchoice.right { border: 2px solid var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--card)); }
 .gchoice.wrong { border: 2px solid var(--warn); opacity: .7; }
-.gsaid { font-size: 24px; color: var(--warn); text-decoration: line-through; text-decoration-thickness: 1px; }
+.gsaid { font-size: 22px; line-height: 1.6; }
+.gsaid u { color: var(--warn); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gctxq { font-size: 15px; opacity: .7; margin-bottom: 6px; }
+.gsaid .alt, .better .alt { font-size: 15px; opacity: .75; margin-top: 4px; }
 .gans { width: 100%; font: inherit; font-size: 22px; padding: 10px 12px; border-radius: 8px;
         border: 1px solid var(--line); background: var(--card); color: var(--fg); }
 .gans:focus { outline: 2px solid var(--accent); }

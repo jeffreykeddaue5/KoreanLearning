@@ -283,10 +283,24 @@ def review_items(day):
     if MISTAKES.is_file():
         m = re.search(r"^##[^\n]*Recurring[^\n]*\n(.*?)(?=^## |\Z)", MISTAKES.read_text(), re.S | re.M)
         recurring = m.group(1) if m else ""
-    items, section = [], None
+    items, section, full, asked = [], None, {}, {}
     for line in f.read_text().splitlines():
         if line.startswith("## "):
-            section = "fix" if "✏️" in line else "natural" if "💡" in line else None
+            section = ("fix" if "✏️" in line else "natural" if "💡" in line
+                       else "full" if "🗒️" in line else "notes" if "📝" in line else None)
+            continue
+        # 🗒️ 전체 문장: Block | Question | You said | Fixed (asked 2026-11-29: the game shows it as context)
+        if section == "full" and line.lstrip().startswith("|"):
+            c = _cells(line)
+            if len(c) >= 4 and c[0] != "Block" and not re.match(r"^[\s:-]*$", c[0]):
+                full[c[0]] = {"question": c[1], "full": c[2], "fixed": c[3]}
+            continue
+        # fallback question: the 세션 노트 table's Item ("Q3 감기는 좀 나았어요?" → grammar Q3)
+        if section == "notes" and line.lstrip().startswith("|"):
+            c = _cells(line)
+            m = re.match(r"^(Q\d+(?: \(\d\d-\d\d\))?) (.+)$", c[0]) if c else None
+            if m:
+                asked["grammar " + m.group(1)] = m.group(2)
             continue
         if not section or not line.lstrip().startswith("|") or re.match(r"^\s*\|[\s:|-]+\|\s*$", line):
             continue
@@ -313,6 +327,11 @@ def review_items(day):
         items.append({"block": block, "type": typ or "💡", "said": said, "better": better,
                       "alts": alts, "why": why, "slip": slip, "natural": natural,
                       "recurring": rec})
+    for it in items:
+        ctx = full.get(it["block"], {})
+        it["question"] = ctx.get("question") or asked.get(it["block"], "")
+        it["full"] = ctx.get("full", "")
+        it["fixed"] = ctx.get("fixed", "")
     return items
 
 
@@ -334,19 +353,21 @@ def review_game(day):
 # ---------- review game: Claude judges each typed fix (asked 2026-11-26: no string check) ----------
 JUDGE_PROMPT = """You check one answer in a Korean "fix yesterday's mistake" game. The learner is intermediate (TOPIK 3–4).
 
-Original sentence (had a mistake): {said}
+Question the learner was answering: {question}
+The learner's whole answer back then: {full}
+Part with the mistake: {said}
 Tutor's fix (alternatives split by " / "): {better}
 Why it was wrong: {why}
-The learner now typed: {answer}
+The learner now typed (either the fixed part or the whole answer): {answer}
 
-Is the typed sentence correct, natural spoken Korean that fixes that mistake and keeps the meaning? Any correct, natural fix counts, not only the tutor's wording. Ignore spacing and punctuation. A one-letter typo in an otherwise right answer = "close". Still has the original mistake, a new grammar error, or changes the meaning = "wrong".
+Is the typed text correct, natural spoken Korean that fixes that mistake and keeps the meaning? Any correct, natural fix counts, not only the tutor's wording. Ignore spacing and punctuation. A one-letter typo in an otherwise right answer = "close". Still has the original mistake, a new grammar error, or changes the meaning = "wrong".
 
 Reply with JSON only, no code fence:
 {{"verdict": "right" | "close" | "wrong", "note": "one short English line (max 20 words): why it's right, or exactly what to change", "fixed": "the learner's sentence corrected with the smallest change, or \"\" if right"}}"""
 
 
 def judge_fix(item):
-    prompt = JUDGE_PROMPT.format(**{k: str(item.get(k, ""))[:400] for k in ("said", "better", "why", "answer")})
+    prompt = JUDGE_PROMPT.format(**{k: str(item.get(k, ""))[:400] for k in ("question", "full", "said", "better", "why", "answer")})
     STATE.mkdir(parents=True, exist_ok=True)
     out = subprocess.run(
         ["claude", "-p", prompt, "--model", os.environ.get("JUDGE_MODEL", "opus"),

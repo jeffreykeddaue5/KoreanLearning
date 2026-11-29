@@ -69,7 +69,7 @@ Take apart **how** the speakers talk, not what they say. From `transcript.md`, f
 | **Reactions & asides** | how they react to each other or comment on their own story | 진짜요? · 맞아요 · 어떻게 아셨지? · 너무 충격적이었어요 |
 | **Closers** | how they wrap up | 오늘은 여기까지 · 다음에 또 ~ |
 
-1. Show 10–12 patterns in a short table: the pattern, the speaker's sentence (with time), what it does, in English. Play 3–4 of them (`play`) so the user hears the rhythm.
+1. Show 10–12 patterns in a short table: the pattern, the speaker's sentence (with time), what it does, in English, and an English translation of the sentence (the 듣기 page shows it under 클립 문장, asked 2026-11-29). Play 3–4 of them (`play`) so the user hears the rhythm.
 2. Link any numbered point (`#35 -더라고요`). Patterns that aren't numbered but are worth learning go to `Grammar/QUEUE.md` only if the user asks.
 3. The user picks **5–8 patterns to borrow** for this week's podcast. Save them in `notes.md` under **Patterns to borrow**, and copy that list into the plan under **Podcast** (the speaking skill reads it from there for Monday's podcast v2).
 
@@ -117,11 +117,11 @@ Source: <channel>, <title> (<section>) · <YouTube link with &t=> · ~92% known 
 |---|---|---|
 
 ## Speech patterns (step 3)
-| Kind | Pattern | Sentence (speaker) | What it does |
-|---|---|---|---|
+| Kind | Pattern | Sentence (speaker) | What it does | English |
+|---|---|---|---|---|
 
 ## Patterns to borrow
-- 제가 얼마 전에 ~했거든요 (opener)
+- 제가 얼마 전에 ~했거든요 (opener) → my sentence for the podcast (the 듣기 page stars these)
 ```
 
 ## Finish each step
