@@ -1129,10 +1129,14 @@ function viewListening(folder) {
     if (first >= 0 && reason) why[first] = (why[first] ? why[first] + " / " : "") + reason;
   }
   const showMissed = c.steps[1];
+  // step 4 (2026-11-30): 🗣 = shadowed, 🔎 = I looked something up in this line
+  const shadowSet = new Set((c.shadowed || []).flatMap((x) => x.ids));
+  const lookAt = {};
+  (c.lookups || []).forEach((x) => x.ids.forEach((i) => { (lookAt[i] = lookAt[i] || []).push(x.expr); }));
   const lines = c.lines.map(([st, , text], i) => `
-      <li class="ln${showMissed && missedLine.has(i) ? " missed" : ""}" data-i="${i}">
+      <li class="ln${showMissed && missedLine.has(i) ? " missed" : ""}${shadowSet.has(i) ? " shadowed" : ""}" data-i="${i}">
         <button type="button" class="ln-time" data-seek="${i}">${fmtTime(st)}</button>
-        <span class="ln-text">${esc(text)}${showMissed && why[i] ? `<span class="ln-why">${esc(why[i])}</span>` : ""}</span>
+        <span class="ln-text">${shadowSet.has(i) ? '<span class="ln-mark" title="따라 했어요 (4단계)">🗣</span>' : ""}${lookAt[i] ? `<span class="ln-mark" title="찾아봤어요: ${esc(lookAt[i].join(", "))}">🔎</span>` : ""}${esc(text)}${lookAt[i] ? `<span class="ln-look">🔎 ${esc(lookAt[i].join(" · "))}</span>` : ""}${showMissed && why[i] ? `<span class="ln-why">${esc(why[i])}</span>` : ""}</span>
         <button type="button" class="ln-loop" data-loop="${i}" title="이 줄 반복">🔁</button>
       </li>`).join("");
 
@@ -1160,6 +1164,18 @@ function viewListening(folder) {
       <p class="script-tools"${scriptHidden ? " hidden" : ""}><button type="button" class="en-toggle" id="script-all">모두 보기</button></p>
       <ol class="lines blur"${scriptHidden ? " hidden" : ""} id="lines">${lines}</ol>`);
 
+  const nums = (ids) => {   // [2, 3] → "2–3", [37] → "38" (1-based like the notes)
+    const a = ids.map((i) => i + 1);
+    return a.length > 1 && a[a.length - 1] - a[0] === a.length - 1 ? `${a[0]}–${a[a.length - 1]}` : a.join(", ");
+  };
+  if ((c.shadowed || []).length) {
+    html += box("🗣 따라 한 줄 (4단계)", `<p class="small">스크립트에서 🗣 표시 · 줄 번호는 노트와 같아요</p><ul class="study-list">${c.shadowed.map((x) =>
+      `<li><span class="tag">${nums(x.ids)}</span> ${esc(x.what)}</li>`).join("")}</ul>`);
+  }
+  if ((c.lookups || []).length) {
+    html += box("🔎 찾아본 문법", `<p class="small">스크립트에서 🔎 표시</p><ul class="study-list">${c.lookups.map((x) =>
+      `<li><span class="tag">${nums(x.ids)}</span> <b>${esc(x.expr)}</b><br><span class="small">${esc(x.meaning)}</span></li>`).join("")}</ul>`);
+  }
   // 말투 패턴 (reorganized 2026-11-29): ★ my picks as cards in story order, then the rest by kind
   if (c.patterns && c.patterns.length) {
     const KIND = { Opener: "시작", Connector: "연결", Ending: "어미", Softener: "부드럽게", "Fillers & softeners": "부드럽게",

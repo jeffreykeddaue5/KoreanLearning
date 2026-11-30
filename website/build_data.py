@@ -178,6 +178,15 @@ def clip(folder):
         if times:   # [n] = line numbers in lines.tsv (exact; times are rounded down, so they hit the line before)
             ids = [int(n) - 1 for n in re.findall(r"\[(\d+)\]", r[0])]
             missed.append([_secs(times[0]), _secs(times[-1]), r[1] if len(r) > 1 else "", r[2] if len(r) > 2 else "", ids])
+    # ## Shadowed / ## Looked up (step 4, asked 2026-11-30): [n] = line numbers, [a]–[b] = a range
+    def line_ids(cell):
+        ids = []
+        for a, b in re.findall(r"\[(\d+)\](?:\s*[–-]\s*\[(\d+)\])?", cell):
+            ids += list(range(int(a) - 1, int(b or a)))
+        return ids
+    shadowed = [{"ids": line_ids(r[0]), "what": r[1] if len(r) > 1 else ""} for r in _table(txt, "Shadowed") if r and line_ids(r[0])]
+    lookups = [{"expr": r[0], "meaning": r[1] if len(r) > 1 else "", "ids": line_ids(r[2]) if len(r) > 2 else []}
+               for r in _table(txt, "Looked up") if len(r) > 1]
     # ## Patterns to borrow: "- pattern (kind) → my example" (asked 2026-11-29: ★ them on the 듣기 page)
     m = re.search(r"^## Patterns to borrow[^\n]*\n(.*?)(?=^## |\Z)", txt, re.M | re.S)
     borrow = []
@@ -204,7 +213,7 @@ def clip(folder):
         "lines": lines, "missed": missed,
         "sentences": [{"n": r[0], "ko": r[1], "why": r[2] if len(r) > 2 else ""} for r in _table(txt, "문장") if len(r) > 1],
         "words": [{"word": r[0], "meaning": r[1], "example": r[2] if len(r) > 2 else ""} for r in _table(txt, "단어") if len(r) > 1],
-        "patterns": patterns,
+        "patterns": patterns, "shadowed": shadowed, "lookups": lookups,
     }
 
 

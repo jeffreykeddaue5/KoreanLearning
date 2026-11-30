@@ -39,6 +39,28 @@ Not caught: why 경화 님 likes summer (childhood vacation memories), what 봄�
 | 7:36 [125] | 혹은 아까 말씀하셨던 여름방학이라든지 | 단어: 혹은 = or (a bit formal) · 문법: N(이)라든지 = like N · 말씀하셨던 = that you mentioned |
 | 7:51 [128] | 재미가 줄어들 것 같아요 | 단어: 줄어들다 = decrease, shrink |
 
+## Shadowed (step 4, 11-30)
+| Lines | What |
+|---|---|
+| [2] [3] | opener: 사실 ~나 싶었는데, 다시 생각해 보니까 ~더라고요 |
+| [12] | aside: '~네?' 이런 생각이 좀 들긴 하는 것 같아요 |
+| [23] [24] | 아무래도 · N도 그렇고 N도 그렇고 |
+| [38] | sound: 되어야 되다 → 돼야 될 것 같아요 |
+| [121] | story: 각오를 하고 갔는데 ~는 거예요! |
+| [135] | closer: 다음 시간에는 ~ 한번 해 볼게요 |
+| [118]–[123] | passage (Taiwan story), spoken along ×3, last time with no text |
+
+## Looked up (step 4, 11-30)
+| 표현 | 뜻 | Lines |
+|---|---|---|
+| -나 싶다 | wonder / think maybe … (싫어하나 싶었는데) | [2] |
+| -었었- | had (thought): an earlier past, now reconsidered (싶었었는데) | [2] |
+| -아/어 보니까 | after doing it, I found … (다시 생각해 보니까) | [3] |
+| -더라고요 | I found out, even about myself (겨울을 싫어하더라고요) | [3] |
+| -긴 하다 + -는 것 같아요 | "I do …, at least", softened (들긴 하는 것 같아요 vs 드는 것 같아요) | [12] |
+| -(으)ㄹ 거라고 생각하다 | think that it will … (그럴 거라고 생각했는데 = I thought so, but …) | [121] |
+| 이러면서 | with this thought / going "…" like this (이러다 + -면서; 그러면서 = with that) | [121] |
+
 ## 문장
 | # | 문장 | Why it's useful |
 |---|---|---|
