@@ -56,7 +56,7 @@ Real-life questions from grammar sessions. Each comes back until it's smooth (�
 
 Keep setup to a few lines on screen; don't show the files you read.
 
-1. Read `progress/questions.md`, `progress/grammar.md`, `progress/mistakes.md` and the top of `progress/log.md`. Note the user's recent average answer time (Session log) to compare at the end.
+1. Read `progress/questions.md`, `progress/grammar.md`, `progress/mistakes.md`, `progress/patterns.md` (today's 오늘의 패턴) and the top of `progress/log.md`. Note the user's recent average answer time (Session log) to compare at the end.
 2. Read `Grammar/README.md`, then only the files holding today's targets.
 3. **Due points** (`progress/grammar.md`, Next review ≤ today): fold 2–4 into follow-up questions; they don't get prompts of their own. Missed grammar block earlier this week → +2.
 4. **Review game misses:** if `gui/state/review-<date>.json` exists for the last day's log, its `misses` (still wrong in the game) come first as follow-up targets: set up the same choice again in a new situation. Then the open mistakes below.

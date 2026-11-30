@@ -76,7 +76,7 @@ post({
 });
 ```
 
-Then run `node --check` on the file and on `website/posts/list.js`. Don't stage `website/` (the user commits it).
+Then run `node --check` on the file and on `website/posts/list.js`. Commit `website/` and push (2026-11-30), unless run from korean-mentor, which commits and pushes at the end.
 
 ## 6. Tell the user
 

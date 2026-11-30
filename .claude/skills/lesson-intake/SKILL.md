@@ -103,7 +103,7 @@ Listen + record every day (asked 2026-11-26, for consistency): each day has one 
 
 ## 6. Website
 
-Write the 수업 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the lesson file, fill the 오늘 panel's list for Thursday through the next Wednesday from the new plan (same file, step 1), then run `python3 -I website/build_data.py` so the 이번 주 page shows the new plan. Don't stage `website/`.
+Write the 수업 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the lesson file, fill the 오늘 panel's mood list for Thursday through the next Wednesday (same file, step 1; 오늘의 패턴 is step 6a), then run `python3 -I website/build_data.py` so the 이번 주 page shows the new plan. `website/` goes into this skill's commit, then push (step 7).
 
 ## 6a. 오늘의 패턴 for the week (asked 2026-11-30)
 
@@ -124,8 +124,10 @@ Tell the user in a few lines: the 2 new points (one-line English meaning each), 
 Then commit only what this skill changed, and also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30):
 
 ```bash
-git add Grammar/ Homework/README.md progress/ weeks/ Listening/ anki/*.csv
+python3 -I website/build_data.py
+git add Grammar/ Homework/README.md progress/ weeks/ Listening/ anki/*.csv website/
 git commit -m "Lesson intake L19 (2026-11-04): #57, #58"
+git push
 ```
 
 Give the short commit hash.

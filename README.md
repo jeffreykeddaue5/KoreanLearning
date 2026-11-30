@@ -26,7 +26,7 @@ Say **그만** to stop; the next run picks up at the next block. Prompts are in 
 | Mon | Anki · listening 4 (shadowing) · **podcast v1** on my own (my weekend answers as one story, 3 min+) + 일상 post |
 | Tue | Anki · **weekly test** (fun mode: one story with the tutor, no hints, boss round, homework sentences as ★ lines, + podcast unsure sentences) · podcast v2 |
 
-Mon–Fri: 회화 — a new 6-line conversation every Monday (own audio, from the week's grammar + listening patterns), recorded daily with a ladder (shadow → Korean hidden → English only → role play → make it yours). One loop a week: questions → podcast → test → lesson.
+Mon–Fri: 회화 — a new 6-line conversation every Monday (own audio, from the week's grammar + listening patterns), recorded daily with a ladder (shadow → Korean hidden → English only → role play → make it yours). 오늘의 패턴: every GUI answer uses the day's 1–2 patterns (`progress/patterns.md`; 2 days each, 내 패턴 after 3 no-hint uses), shown on the site each morning. One loop a week: questions → podcast → test → lesson.
 
 Every 4th week is light: no new grammar. Grammar points have levels 0–5 with spaced review (1 → 3 → 7 → 14 → 30 → 60 days); only the weekly check promotes to 3+.
 

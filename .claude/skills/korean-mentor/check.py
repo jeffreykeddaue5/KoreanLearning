@@ -162,9 +162,11 @@ if csvs:
 
 # ---------- git: what's left uncommitted ----------
 st = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.splitlines()
-left = [l[3:] for l in st if not l[3:].startswith(("website/", "anki/pending.json"))]
-check(not left, "git: everything outside website/ is committed",
-      f"git: uncommitted outside website/: {', '.join(left[:6])}{' …' if len(left) > 6 else ''}")
+left = [l[3:] for l in st if not l[3:].startswith("anki/pending.json")]   # website/ too since 2026-11-30
+check(not left, "git: everything is committed (website/ included)",
+      f"git: uncommitted: {', '.join(left[:6])}{' …' if len(left) > 6 else ''} → commit + push (step 4)")
+ahead = subprocess.run(["git", "rev-list", "--count", "@{u}..HEAD"], capture_output=True, text=True).stdout.strip()
+check(ahead in ("", "0"), "git: pushed (the live site is current)", f"git: {ahead} commit(s) not pushed → git push")
 
 for s in ok:
     if s:

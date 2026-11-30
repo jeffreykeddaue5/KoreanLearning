@@ -90,7 +90,7 @@ Update **Questions for the tutor** in the plan so it's ready for tomorrow: the e
 
 ## Website
 
-Write the 주간 정리 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the report, then run `python3 -I website/build_data.py` so the 이번 주 page and 문법 levels show the new numbers. Don't stage `website/`.
+Write the 주간 정리 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the report, then run `python3 -I website/build_data.py` so the 이번 주 page and 문법 levels show the new numbers. `website/` goes into the commit, then push.
 
 ## Finish
 
@@ -99,8 +99,10 @@ Write the 주간 정리 post (format in `.claude/skills/website-update/SKILL.md`
 - Commit, also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30):
 
 ```bash
-git add progress/ weeks/
+python3 -I website/build_data.py
+git add progress/ weeks/ website/
 git commit -m "Weekly check 2026-11-10: 7/10"
+git push
 ```
 
 Give the short hash.
