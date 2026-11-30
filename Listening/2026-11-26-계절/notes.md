@@ -1,6 +1,6 @@
 # 계절 — 문장 & 패턴
 
-**Progress:** 1 ✔ (~25%) · 2 ✔ (missed: ~20 단어, 10 문법, 2 소리, 0 속도) · 3 ✔ (5 patterns) · 4 ☐ · 5 ☐
+**Progress:** 1 ✔ (~25%) · 2 ✔ (missed: ~20 단어, 10 문법, 2 소리, 0 속도) · 3 ✔ (5 patterns) · 4 ✔ (8 lines + passage 118–123) · 5 ☐
 **Listening:** ~25% (recognized ~60% of the words; the hard part is processing the grammar and phrasing at speed) → (final)
 Source: Talk To Me In 100% Korean, 내가 싫어하는 계절은... (2:21–10:43) · https://www.youtube.com/watch?v=BsOSdowMzqM&t=141 · ~90% known · Full text: [transcript.md](transcript.md)
 
