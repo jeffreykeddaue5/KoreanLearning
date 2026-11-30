@@ -474,6 +474,46 @@ const BLOCK_KO = [
   [/^회화$/, "회화", "talk"], [/^homework/i, "숙제", "grammar"],
 ];
 const STATE_MARK = { done: "✓", todo: "○", skip: "–", note: "·" };
+// Plain names for plan blocks (asked 2026-11-30: "make these steps simpler and easier to read").
+// The plan files keep their English (the skills read them); the site shows icon · Korean name · a few words.
+const LISTEN_STEP = { 1: "스크립트 없이 듣기", 2: "스크립트로 확인", 3: "말투 패턴 찾기", 4: "따라 말하기", 5: "마지막 듣기 (%)" };
+const POD_V = { 1: "주말 계획 (짧게)", 2: "이야기 녹음", 3: "고쳐서 다시 녹음", 4: "노트 없이 말하기" };
+const TALK_STEP = { 1: "따라 하기", 2: "한국어 가리기", 3: "영어만 보고", 4: "역할 연습", 5: "내 이야기로" };
+function niceBlock(raw) {
+  let t = raw.replace(/🖥️/g, "").trim();
+  const opt = /^optional:?\s*/i.test(t) || /optional/i.test(raw);
+  t = t.replace(/^optional:?\s*[☐☑]?\s*/i, "");
+  const late = (t.match(/^\((\w{3})\)\s*/) || [])[1];
+  t = t.replace(/^\(\w{3}\)\s*/, "");
+  const gui = /🖥️/.test(raw);
+  const paren = (t.match(/\(([^)]*)\)/) || [])[1] || "";
+  let icon = "•", name = t, detail = "", m;
+  if (/^anki/i.test(t)) { icon = "🃏"; name = "Anki"; }
+  else if ((m = t.match(/^grammar:\s*(.*)/i))) {
+    icon = "💬"; name = "문법";
+    detail = /^new/i.test(m[1]) ? "새 질문 세트" : /weekend|longer/i.test(m[1]) ? "주말 이야기" : "복습";
+  } else if (/^listening/i.test(t)) {
+    icon = "🎧"; name = "듣기";
+    if ((m = t.match(/step (\d)/i))) detail = `${m[1]}단계 · ${LISTEN_STEP[m[1]] || ""}`;
+    else detail = /no transcript/i.test(t) ? "다시 듣기 (스크립트 없이, 5분)" : "다시 듣기 (스크립트 보며, 5분)";
+  } else if ((m = t.match(/^podcast v(\d)/i))) { icon = "🎙"; name = `팟캐스트 ${m[1]}차`; detail = POD_V[m[1]] || ""; }
+  else if (/^recording/i.test(t)) {
+    icon = "🎙"; name = "1분 메모";
+    const q = paren.split("→")[0].trim();
+    detail = /[가-힣]/.test(q) ? q : "이번 주 질문 하나";
+  } else if ((m = t.match(/^회화:\s*step (\d)/))) { icon = "🗣"; name = "회화"; detail = `${m[1]}단계 · ${TALK_STEP[m[1]] || ""}`; }
+  else if (/^회화 recording/.test(t)) { icon = "🗣"; name = "회화 녹음"; }
+  else if (/^weekly (test|check)/i.test(t)) { icon = "💬"; name = "주간 테스트"; detail = "이번 주 질문 + 숙제 5문장"; }
+  else if (/^lesson review|^lesson prep/i.test(t)) { icon = "💬"; name = "수업 복습"; detail = "지난 수업 단어 + 고친 문장"; }
+  else if (/^lesson-intake/i.test(t)) { icon = "📝"; name = "수업 정리"; }
+  else if ((m = t.match(/^lesson (\d\d:\d\d)/i))) { icon = "📚"; name = `수업 ${m[1]}`; }
+  else if (/^mistakes drill/i.test(t)) { icon = "✏️"; name = "실수 연습"; }
+  else if (/^homework/i.test(t)) { icon = "📝"; name = "숙제"; }
+  const extra = [gui ? "GUI" : "", late ? `${DAY_KO[late] || late}에 함` : "", opt ? "선택" : ""].filter(Boolean).join(" · ");
+  return { icon, name, detail, extra, opt };
+}
+const niceHtml = (b) => { const n = niceBlock(b.text);
+  return `${n.icon} <b>${esc(n.name)}</b>${n.detail ? ` <span class="nb-d">${esc(n.detail)}</span>` : ""}${n.extra ? ` <span class="small">(${esc(n.extra)})</span>` : ""}`; };
 // "podcast v1: my month + weekend plans (1–2 min) 🖥️" → {label, detail, cat, short}
 function blockInfo(b) {
   let t = b.text.replace(/🖥️/g, "").trim();
@@ -510,24 +550,23 @@ function realBlocks(row) {
 function todayPlan() {
   const today = ymd(new Date());
   const row = scheduleRow(today);
-  const blocks = realBlocks(row).map(blockInfo);
+  const blocks = realBlocks(row).map((b) => ({ ...blockInfo(b), text: b.text }));
   const main = blocks.filter((b) => !b.optional);
   const done = main.filter((b) => b.state === "done").length;
   const items = blocks.map((b) => `
     <li class="tp-row tp-${b.state}${b.optional ? " tp-opt" : ""}">
       <span class="tp-mark">${STATE_MARK[b.state] || "·"}</span>
-      <span class="tp-text"><b>${esc(b.label)}</b>${b.optional ? ' <span class="small">(선택)</span>' : ""}
-        ${b.detail ? `<span class="tp-detail small">${esc(b.detail)}</span>` : ""}</span>
+      <span class="tp-text">${niceHtml(b)}</span>
     </li>`).join("");
   const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-  const next = realBlocks(scheduleRow(ymd(tomorrow))).map(blockInfo).filter((b) => !b.optional);
+  const next = realBlocks(scheduleRow(ymd(tomorrow))).map((b) => ({ ...blockInfo(b), text: b.text })).filter((b) => !b.optional);
   const cd = lessonCountdown();
   return `
     <section class="box ac-blue today-plan">
       <div class="box-title">▣ 오늘 할 일 <span class="small">· ${done} / ${main.length} 끝${cd ? ` · 다음 수업 ${cd.label}` : ""}</span></div>
       <div class="box-body">
         ${row ? `<p class="bar tp-bar">${bar(done, main.length, 20)}</p><ul class="tp-list">${items}</ul>` : '<p class="small">오늘 계획이 없어요.</p>'}
-        ${next.length ? `<p class="small tp-next">내일: ${next.map((b) => esc(b.label + (b.short ? " " + b.short : ""))).join(" · ")}</p>` : ""}
+        ${next.length ? `<p class="small tp-next">내일: ${next.map((b) => { const n = niceBlock(b.text); const st = (n.detail.match(/^(\d단계)/) || [])[1]; return esc(n.name + (st ? " " + st : /다시 듣기/.test(n.detail) ? " (다시)" : "")); }).join(" · ")}</p>` : ""}
         <p class="small tp-note">계획 파일(weeks/)에서 읽어요. 끝난 것은 세션이 끝나면 ✓가 돼요.</p>
       </div>
     </section>`;
@@ -1036,7 +1075,7 @@ function viewWeek() {
   const rows = w.schedule.map((r) => `
       <tr class="${r.date === today ? "today" : ""}${r.optional ? " optional" : ""}">
         <th>${DAY_KO[r.day] || r.day}<br><span class="small">${r.date.slice(5).replace("-", ".")}</span></th>
-        <td>${r.blocks.map((b) => `<span class="blk ${b.state}">${BLOCK_ICON[b.state]} ${esc(b.text)}</span>`).join("")}</td>
+        <td>${r.blocks.map((b) => `<span class="blk ${b.state}">${BLOCK_ICON[b.state]} ${niceHtml(b)}</span>`).join("")}</td>
       </tr>`).join("");
   const nw = w.new.filter((g) => g.n);
   const listen = S.listening;
