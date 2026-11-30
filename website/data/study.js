@@ -145,8 +145,8 @@ const STUDY = {
       "text": "listening: step 4 (shadowing)"
      },
      {
-      "state": "todo",
-      "text": "podcast v2: month recap + weekend story, record, mark 1–2 unsure lines"
+      "state": "done",
+      "text": "podcast v2: month recap + weekend story, record, mark 1–2 unsure lines (3:00)"
      },
      {
       "state": "done",
@@ -218,7 +218,7 @@ const STUDY = {
    }
   ],
   "blocks": {
-   "done": 18,
+   "done": 19,
    "planned": 33
   },
   "report": ""
@@ -1323,7 +1323,7 @@ const STUDY = {
     "어휘": 7
    },
    "blocks": {
-    "done": 18,
+    "done": 19,
     "planned": 33
    }
   }
