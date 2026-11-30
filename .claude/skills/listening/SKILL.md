@@ -127,6 +127,6 @@ Source: <channel>, <title> (<section>) · <YouTube link with &t=> · ~92% known 
 ## Finish each step
 
 - If the newest `weeks/` plan has a Schedule row for today, tick the listening block (`☐ listening` → `☑ listening`).
-- Commit only what this step changed (`git add Listening/ progress/notes.md weeks/`), message like `Listening 2026-11-05: step 1, <slug>`. Don't push. Give the short hash in one line.
+- Commit only what this step changed (`git add Listening/ progress/notes.md weeks/`), message like `Listening 2026-11-05: step 1, <slug>`. Then also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30). Give the short hash in one line.
 
 When this runs as a block of `/korean-mentor`, skip the commit above: korean-mentor ticks the block and commits at the end of the run.

@@ -62,7 +62,7 @@ When the words are done or the user stops, recap in a few lines: the words that 
 
 Don't update **Session log**: `practice-mistakes` treats any line dated today as a reason not to raise its counts. Don't update `progress/grammar.md`, `sessions/` or the website.
 
-Then commit only that file (`git add progress/`), with a message like the one below, and don't push:
+Then commit only that file (`git add progress/`), with a message like the one below, and also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30):
 
 ```
 Pinned words 2026-10-31

@@ -714,11 +714,13 @@ function mistakesMini(n) {
   const day = mistakeDays()[0];
   if (!day) return "";
   const today = ymd(new Date());
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const when = day.date === today ? "오늘" : day.date === ymd(y) ? "어제" : "최근";   // 2026-11-30: no "어제" for older days
   const rows = day.mistakes.slice(0, n);
   const rest = day.mistakes.length + day.natural.length - rows.length;
   return `
     <section class="box ac-mistake">
-      <div class="box-title">▣ ${day.date === today ? "오늘" : "어제"}의 실수 <span class="small">· ${dayLabel(day.date)} · ✏️ ${day.mistakes.length} · 💡 ${day.natural.length}</span> <a class="title-link" href="#/mistakes">전체 보기 »</a></div>
+      <div class="box-title">▣ ${when}의 실수 <span class="small">· ${dayLabel(day.date)} · ✏️ ${day.mistakes.length} · 💡 ${day.natural.length}</span> <a class="title-link" href="#/mistakes">전체 보기 »</a></div>
       <div class="box-body"><ul class="mm-list">${rows.map((r) => `<li><span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span></li>`).join("")}</ul>
         ${rest > 0 ? `<p class="all"><a href="#/mistakes">→ ${rest}개 더 보기</a></p>` : ""}</div>
     </section>`;
@@ -1076,8 +1078,13 @@ function viewListening(folder) {
   // 놓친 부분 → 그 시간에 시작하는 줄에 표시
   const why = {};
   const missedLine = new Set();
-  for (const [a, b, , reason] of c.missed || []) {
+  for (const [a, b, , reason, ids] of c.missed || []) {
     let first = -1;
+    if (ids && ids.length) {   // line numbers from the notes: exact
+      ids.filter((i) => i >= 0 && i < c.lines.length).forEach((i) => { missedLine.add(i); if (first < 0) first = i; });
+      if (first >= 0 && reason) why[first] = (why[first] ? why[first] + " / " : "") + reason;
+      continue;
+    }
     c.lines.forEach(([st], i) => {
       if (st >= a - 1.5 && st <= Math.max(a, b) + 1.5) {
         missedLine.add(i);
@@ -1122,9 +1129,31 @@ function viewListening(folder) {
       <p class="script-tools"${scriptHidden ? " hidden" : ""}><button type="button" class="en-toggle" id="script-all">모두 보기</button></p>
       <ol class="lines blur"${scriptHidden ? " hidden" : ""} id="lines">${lines}</ol>`);
 
+  // 말투 패턴 (reorganized 2026-11-29): ★ my picks as cards in story order, then the rest by kind
   if (c.patterns && c.patterns.length) {
-    html += box("▣ 말투 패턴 (팟캐스트에 써 보기)", `<table class="gtable"><tr><th>종류</th><th>패턴</th><th>디디의 문장</th></tr>${c.patterns.map((x) => `
-        <tr><td class="small">${esc(x.kind)}</td><td>${esc(x.pattern)}</td><td>${esc(x.sentence)}<br><span class="small">${esc(x.does)}</span></td></tr>`).join("")}</table>`);
+    const KIND = { Opener: "시작", Connector: "연결", Ending: "어미", Softener: "부드럽게", "Fillers & softeners": "부드럽게",
+                   Aside: "혼잣말", "Reactions & asides": "반응", Reaction: "반응", Story: "이야기", Closer: "마무리" };
+    const kindKo = (k) => KIND[k] || k;
+    const picks = c.patterns.filter((x) => x.borrow);
+    const rest = c.patterns.filter((x) => !x.borrow);
+    const card = (x, n) => `
+      <div class="pat-card">
+        <div class="pat-head"><span class="pat-n">${n}</span><span class="tag">${esc(kindKo(x.kind))}</span><b>${esc(x.pattern)}</b></div>
+        ${x.mine ? `<p class="pat-mine">🎙 ${esc(x.mine)}</p>` : ""}
+        <p class="pat-clip">🎧 ${esc(x.sentence)}${x.en ? `<br><i>${esc(x.en)}</i>` : ""}</p>
+        <p class="small">${esc(x.does)}</p>
+      </div>`;
+    if (picks.length) {
+      html += box(`★ 이번 주 내 패턴 (${picks.length})`,
+        `<p class="small">팟캐스트 v2 이야기 순서 · 🎙 내 문장 · 🎧 클립 문장</p>${picks.map((x, k) => card(x, k + 1)).join("")}`, "ac-yellow");
+    }
+    if (rest.length) {
+      const kinds = [...new Set(rest.map((x) => kindKo(x.kind)))];
+      html += box(picks.length ? `▣ 다른 말투 패턴 (${rest.length})` : "▣ 말투 패턴 (팟캐스트에 써 보기)",
+        kinds.map((k) => `<p class="pat-kind">${esc(k)}</p>` + rest.filter((x) => kindKo(x.kind) === k)
+          .map((x) => ko(`${x.pattern} · ${x.sentence}`, [x.en, x.does].filter(Boolean).join(" · "))).join("")).join("") +
+        `<p class="small hover-tip">눌러서 뜻 보기</p>`);
+    }
   }
   if (c.sentences.length) {
     html += box("▣ 문장", c.sentences.map((x) => ko(`${x.ko}${/^#/.test(x.n) ? "  " + x.n : ""}`, x.why)).join(""));

@@ -117,7 +117,7 @@ lesson-intake also gets the rest of the week ready, so nothing waits for its day
 
 Tell the user in a few lines: the 2 new points (one-line English meaning each), how many reviews are due this week, mistakes added, questions answered, the light week if it is one, and the setup: Anki file (imported or not), the clip picked, the podcast topic.
 
-Then commit only what this skill changed, and don't push:
+Then commit only what this skill changed, and also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30):
 
 ```bash
 git add Grammar/ Homework/README.md progress/ weeks/ Listening/ anki/*.csv

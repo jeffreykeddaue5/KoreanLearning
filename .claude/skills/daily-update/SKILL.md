@@ -22,4 +22,4 @@ If it prints an Anki error, the rest of the site still updates; say so in one li
 
 ## Check
 
-Run `node --check website/data/today.js` and `node --check website/data/study.js`. Don't stage or commit anything in `website/` (`progress/stats.json` goes in with the calling skill's `progress/` commit). Don't push. Then tell the user what changed in a few lines (pinned words count, streak).
+Run `node --check website/data/today.js` and `node --check website/data/study.js`. The calling skill commits `website/` with its own commit and pushes (2026-11-30); run on its own, commit `website/` + `progress/stats.json` and push. Then tell the user what changed in a few lines (pinned words count, streak).

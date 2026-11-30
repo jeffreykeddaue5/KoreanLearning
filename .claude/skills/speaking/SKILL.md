@@ -78,6 +78,6 @@ The weekend rehearsal for the tutor. The user tells the story with no notes (typ
 ## Finish
 
 - Tick the version's block (`☐ podcast v2` → `☑ podcast v2`) in the plan's Schedule row for today (or the day it was planned, marked `☑ (Tue)` if done later).
-- Commit (`git add Speaking/ weeks/`), message like `Podcast 2026-11-09: 내 주말, 3:10`. Don't push.
+- Commit (`git add Speaking/ weeks/`), message like `Podcast 2026-11-09: 내 주말, 3:10`. Then also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30).
 
 When this runs as a block of `/korean-mentor`, skip the commit: korean-mentor ticks the block and commits at the end of the run.

@@ -118,12 +118,13 @@ python3 -I .claude/skills/korean-mentor/check.py
 ```
 
    It checks (read-only): today's plan row, the daily mistakes log, grammar.md intervals, mistakes.md limits/tags/duplicates, that study.js is newer than progress/ and weeks/, today's today.js entry and 회화 post, listening Progress vs the plan, the newest Anki CSV imported with audio, and what's left uncommitted. Fix every ⚠ that this run caused (rebuild, tick, log, fix the interval) and run it again; a ⚠ that needs the user (import Anki, Naver has no 회화 yet) goes in the recap as one line. Then check by eye what the script can't: every block done this run is ☑ in the plan (and nothing else was ticked), every correction this run is in `progress/daily/`, the levels moved the way the feedback said (✔ up, ✏️ down), and the plan's sections still agree with each other (new grammar ↔ schedule, Podcast ↔ listening patterns). Say `Checked: all coherent` (or what you fixed) in the recap.
-4. **Commit** everything this run changed, in one commit, and don't push:
+4. **Commit** everything this run changed, in one commit, **including the rebuilt `website/`**, then **push** so the live site is current for the next morning (asked 2026-11-30):
 
 ```bash
-git add progress/ sessions/ weeks/ Listening/ Speaking/ Grammar/ Homework/README.md anki/*.csv .claude/skills/
+git add progress/ sessions/ weeks/ Listening/ Speaking/ Grammar/ Homework/README.md anki/*.csv .claude/skills/ website/ gui/
 git commit -m "Day 2026-11-05: grammar (new #57, #58), listening step 1"
+git push
 ```
 
-   The second line, if useful, matches the Session log entry. Never stage `website/` (daily-update leaves it for the user) or `anki/pending.json`.
+   The second line, if useful, matches the Session log entry. Never stage `anki/pending.json`. Rebuild (`python3 -I website/build_data.py`) right before `git add` so `study.js` is the last thing written. If the push fails, say so in the recap with the error.
 5. Tell the user the short commit hash, what's next (`Tomorrow: grammar review, listening step 2`), and how many Anki changes are queued, if any.

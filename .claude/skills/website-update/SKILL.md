@@ -81,4 +81,4 @@ Follow `.claude/skills/daily-update/SKILL.md` (the `study.js` rebuild).
 
 ## Check
 
-Run `node --check` on `website/data/today.js` and on any new post. Don't stage or commit anything in `website/`. Don't push. Tell the user what changed in a few lines.
+Run `node --check` on `website/data/today.js` and on any new post. Commit `website/` and `git push` (2026-11-30), unless run from korean-mentor / lesson-intake / weekly-check, which commit and push it themselves. Tell the user what changed in a few lines.

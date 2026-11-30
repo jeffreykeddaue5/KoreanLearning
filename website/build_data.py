@@ -175,8 +175,27 @@ def clip(folder):
     missed = []
     for r in _table(txt, "Missed"):
         times = re.findall(r"\d+:\d\d", r[0]) if r else []
-        if times:
-            missed.append([_secs(times[0]), _secs(times[-1]), r[1] if len(r) > 1 else "", r[2] if len(r) > 2 else ""])
+        if times:   # [n] = line numbers in lines.tsv (exact; times are rounded down, so they hit the line before)
+            ids = [int(n) - 1 for n in re.findall(r"\[(\d+)\]", r[0])]
+            missed.append([_secs(times[0]), _secs(times[-1]), r[1] if len(r) > 1 else "", r[2] if len(r) > 2 else "", ids])
+    # ## Patterns to borrow: "- pattern (kind) → my example" (asked 2026-11-29: ★ them on the 듣기 page)
+    m = re.search(r"^## Patterns to borrow[^\n]*\n(.*?)(?=^## |\Z)", txt, re.M | re.S)
+    borrow = []
+    for l in (m.group(1).splitlines() if m else []):
+        b = re.match(r"^- (.+?)(?: \(([^)]*)\))?(?: → (.+))?$", l.strip())
+        if b:
+            borrow.append({"pattern": b.group(1).strip(), "example": (b.group(3) or "").strip()})
+    key = lambda t: re.sub(r"[\s~]", "", t)[:6]
+    patterns = []
+    for r in _table(txt, "Speech patterns"):
+        if len(r) < 2:
+            continue
+        hit = next((b for b in borrow if key(b["pattern"]) == key(r[1])), None)
+        order = borrow.index(hit) if hit else len(borrow)   # story order of the borrow list
+        patterns.append({"kind": r[0], "pattern": r[1], "sentence": r[2] if len(r) > 2 else "",
+                         "does": r[3] if len(r) > 3 else "", "en": r[4] if len(r) > 4 else "", "borrow": bool(hit),
+                         "mine": hit["example"] if hit else "", "order": order})
+    patterns.sort(key=lambda x: x["order"])
     return {
         "folder": folder, "title": meta.get("title"), "channel": meta.get("channel"),
         "url": meta.get("webpage_url"), "id": meta.get("id"), "section": section,
@@ -185,8 +204,7 @@ def clip(folder):
         "lines": lines, "missed": missed,
         "sentences": [{"n": r[0], "ko": r[1], "why": r[2] if len(r) > 2 else ""} for r in _table(txt, "문장") if len(r) > 1],
         "words": [{"word": r[0], "meaning": r[1], "example": r[2] if len(r) > 2 else ""} for r in _table(txt, "단어") if len(r) > 1],
-        "patterns": [{"kind": r[0], "pattern": r[1], "sentence": r[2] if len(r) > 2 else "", "does": r[3] if len(r) > 3 else ""}
-                     for r in _table(txt, "Speech patterns") if len(r) > 1],
+        "patterns": patterns,
     }
 
 
@@ -212,6 +230,28 @@ def speaking():
 
 
 # ---------- anki ----------
+def anki_dates():
+    """ISO dates (Anki days, after the rollover hour) with at least one review."""
+    spec = importlib.util.spec_from_file_location("anki", ROOT / ".claude/skills/_shared/anki.py")
+    A = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(A)
+    crt = A.crt()
+    return {date.fromtimestamp(crt + int((rid / 1000 - crt) // 86400) * 86400).isoformat()
+            for (rid,) in A.db().execute("select id from revlog")}
+
+
+def tick_anki(wk):
+    """An Anki block counts as done when Anki has reviews that day, even if the plan wasn't ticked (2026-11-30)."""
+    try:
+        days = anki_dates()
+    except Exception:
+        return
+    for r in (wk or {}).get("schedule", []):
+        for b in r["blocks"]:
+            if b["state"] == "todo" and b["text"].strip().lower().startswith("anki") and r["date"] in days:
+                b["state"] = "done"
+
+
 def anki():
     spec = importlib.util.spec_from_file_location("anki", ROOT / ".claude/skills/_shared/anki.py")
     A = importlib.util.module_from_spec(spec)
@@ -354,6 +394,7 @@ def daily_mistakes(days=14):
 
 def main():
     wk = week()
+    tick_anki(wk)
     pts = grammar()
     items, by_type = mistakes()
     try:

@@ -92,7 +92,7 @@ Write the 주간 정리 post (format in `.claude/skills/website-update/SKILL.md`
 
 - Tick `☐ weekly test` → `☑ weekly test` in today's Schedule row (old plans: `weekly check`).
 - Recap in a few lines: the score, points that moved up or down, the report line, and the questions for tomorrow.
-- Commit, don't push:
+- Commit, also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30):
 
 ```bash
 git add progress/ weeks/

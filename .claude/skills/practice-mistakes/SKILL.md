@@ -42,7 +42,7 @@ Counts go up at most once a day. If **Session log** already has a line dated tod
 
 Don't update `progress/grammar.md`, `sessions/` or the website.
 
-Then commit only that file (`git add progress/`), with a message like the one below, and don't push:
+Then commit only that file (`git add progress/`), with a message like the one below, and also `git add website/` (after `python3 -I website/build_data.py`) and `git push` so the live site is current (2026-11-30):
 
 ```
 Practice mistakes 2026-10-30
