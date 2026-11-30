@@ -58,7 +58,7 @@ Every 4th week is light: no new grammar. Grammar points have levels 0–5 with s
 | `pinned-words` | Drill on the week's pinned Anki words |
 | `anki-vocab` | 70 conversational words a week as a CSV for Anki |
 | `daily-update` | Website: rebuilds `website/data/study.js` after **every** korean-mentor session (gold rule; the GUI server also rebuilds after each turn) |
-| `website-update` | Website: the weekly 오늘 list (써먹을 표현, mood), post formats |
+| `website-update` | Website: the weekly 오늘 list (mood), post formats |
 | `daily-article` | Website: a 기사 post built from my grammar and mistakes, only on request |
 | `gui/` | Browser GUI for the timed blocks (`gui/start.sh`, design in `gui/DESIGN.md`), plus the 🎮 어제 실수 game: yesterday's `progress/daily/` rows as a 2-round quiz, no Claude needed |
 | `_shared/daily-mistakes.md` | Every block logs every fix and 💡 to `progress/daily/<date>.md` with an example sentence (website 오늘의 실수: cards grouped by type/kind, GUI 세션 노트 folded) |

@@ -105,6 +105,10 @@ Listen + record every day (asked 2026-11-26, for consistency): each day has one 
 
 Write the 수업 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the lesson file, fill the 오늘 panel's list for Thursday through the next Wednesday from the new plan (same file, step 1), then run `python3 -I website/build_data.py` so the 이번 주 page shows the new plan. Don't stage `website/`.
 
+## 6a. 오늘의 패턴 for the week (asked 2026-11-30)
+
+In `progress/patterns.md`: add 2–4 new patterns to the **Bank** from this lesson (tutor fixes → the right form, homework, new grammar) and the past week's 💡 lines and listening patterns (format and rules: korean-mentor `session.md` → 오늘의 패턴). Then fill the **Plan** for Thu → next Wed: one pattern per day, each for **2 days in a row**, one pattern from 3–5 days earlier coming back, a second pattern on a day only as a repeat of an easy one; Sun = past-tense story patterns (feeds podcast v2); Tue (weekly test) = two of the week's patterns; owned patterns once in the week. These replace the old 써먹을 표현 list (website-update step 1 now only adds 오늘의 기분).
+
 ## 6b. New-week setup (asked 2026-11-26)
 
 lesson-intake also gets the rest of the week ready, so nothing waits for its day:

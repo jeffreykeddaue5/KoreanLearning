@@ -1,625 +1,411 @@
-// 오늘 페이지 (#/today) 와 지난 표현 (#/phrases). 매주 수요일 lesson-intake 가 website-update 로 다음 7일치 (목–수) 를 days 에 더한다.
-// 지난 날짜는 지우지 않는다: 지난 표현 페이지가 그걸 보여 준다.
-// 페이지는 오늘 날짜의 항목을 보여 준다. 오늘 항목이 없으면 그 전의 마지막 항목을 보여 준다.
+// 오늘 페이지 (#/today): 오늘의 기분 (days) + 날씨 표현 (weather). 매주 website-update 가 다음 7일치 기분을 더한다.
+// 써먹을 표현은 2026-11-30에 없앴다: 오늘의 패턴 (progress/patterns.md → study.js) 이 대신한다.
 // 날씨는 페이지가 Open-Meteo 에서 바로 가져오고, 표현은 아래 weather 모음에서 날씨에 맞게 고른다.
 // 한국어 줄마다 *_en 이 있어야 한다 (흐리게 보이다가 누르면 보인다).
 const TODAY = {
-  week: "2026-11-26 ~ 2026-12-02",
-  days: {
+  "week": "2026-11-26 ~ 2026-12-02",
+  "days": {
     "2026-11-07": {
-      mood: {
-        face: "( ˘▽˘)っ♨",
-        word: "개운하다",
-        meaning: "refreshed, feeling clean and light (after sleep, a bath, a good cry)",
-        sentence: "푹 자고 일어나서 몸이 개운해요",
-        sentence_en: "I slept deeply and woke up, so my body feels refreshed",
-      },
-      phrase: {
-        grammar: 58,
-        text: "일하느라 정신이 없었어요",
-        text_en: "I was so busy working I didn't know which way was up",
-        example: "어제 버그 고치느라 점심도 못 먹었어요",
-        example_en: "Yesterday I was so busy fixing a bug I couldn't even eat lunch",
-        when: "바빠서 다른 걸 못 했을 때 써요. 내가 A를 하느라 B를 못 했어요.",
-        when_en: "Use it when you were too busy to do something else: I was busy doing A, so I couldn't do B.",
-        fix: "✕ 동료가 이야기해서 방해되느라고 → ○ 일하느라고 칼퇴를 못 했어요",
-        fix_en: "-느라(고) needs something I was doing, not something that happened to me.",
-        tip: "-느라(고) 다음에는 보통 못 했어요, 늦었어요, 바빴어요가 와요.",
-        tip_en: "After -느라(고) you usually get 'couldn't', 'was late' or 'was busy'.",
-      },
+      "mood": {
+        "face": "( ˘▽˘)っ♨",
+        "word": "개운하다",
+        "meaning": "refreshed, feeling clean and light (after sleep, a bath, a good cry)",
+        "sentence": "푹 자고 일어나서 몸이 개운해요",
+        "sentence_en": "I slept deeply and woke up, so my body feels refreshed"
+      }
     },
     "2026-11-08": {
-      mood: {
-        face: "(っ˘ω˘ς )",
-        word: "포근하다",
-        meaning: "cozy, soft and warm (a blanket, a mild winter day, a hug)",
-        sentence: "이불이 포근해서 일어나기 싫어요",
-        sentence_en: "The blanket is so cozy I don't want to get up",
-      },
-      phrase: {
-        grammar: 57,
-        text: "오랜만에 푹 쉬었더니 살 것 같아요",
-        text_en: "I finally rested properly, and now I feel alive again",
-        example: "주말에 피클볼을 쳤더니 온몸이 쑤셔요",
-        example_en: "I played pickleball on the weekend, and now my whole body aches",
-        when: "내가 뭘 했고, 그 결과가 지금 어떤지 말할 때 써요.",
-        when_en: "Use it to say what you did and how things turned out because of it.",
-        fix: "✕ 4시간이나 운동했더니 내일 피곤할 거예요 → ○ 운동했더니 피곤해요",
-        fix_en: "The result after -았/었더니 already happened, so no future tense.",
-        tip: "-았/었더니 + 결과 (지금이나 과거). 미래는 안 돼요.",
-        tip_en: "-았/었더니 + a result (now or past). Never the future.",
-      },
+      "mood": {
+        "face": "(っ˘ω˘ς )",
+        "word": "포근하다",
+        "meaning": "cozy, soft and warm (a blanket, a mild winter day, a hug)",
+        "sentence": "이불이 포근해서 일어나기 싫어요",
+        "sentence_en": "The blanket is so cozy I don't want to get up"
+      }
     },
     "2026-11-09": {
-      mood: {
-        face: "(・_・;)",
-        word: "막막하다",
-        meaning: "at a loss, not knowing where to even start",
-        sentence: "숙제가 너무 많아서 어디서부터 시작해야 할지 막막해요",
-        sentence_en: "There's so much homework I don't know where to start",
-      },
-      phrase: {
-        grammar: 21,
-        text: "벌써 세 시간이나 지났어요",
-        text_en: "Three whole hours have already gone by",
-        example: "어젯밤에 드라마를 다섯 편이나 봤어요",
-        example_en: "Last night I watched five whole episodes of a drama",
-        when: "생각보다 많을 때 숫자 뒤에 (이)나를 붙여요.",
-        when_en: "Put (이)나 after a number when it's more than you expected.",
-        fix: "✕ 많이나 먹었어요 → ○ 세 그릇이나 먹었어요",
-        fix_en: "(이)나 goes after a number or amount, not after 많이.",
-        tip: "받침 있으면 이나, 없으면 나: 세 시간이나, 두 번이나.",
-        tip_en: "이나 after a consonant, 나 after a vowel.",
-      },
+      "mood": {
+        "face": "(・_・;)",
+        "word": "막막하다",
+        "meaning": "at a loss, not knowing where to even start",
+        "sentence": "숙제가 너무 많아서 어디서부터 시작해야 할지 막막해요",
+        "sentence_en": "There's so much homework I don't know where to start"
+      }
     },
     "2026-11-10": {
-      mood: {
-        face: "(ﾉ≧∀≦)ﾉ",
-        word: "짜릿하다",
-        meaning: "thrilling, a tingly rush of excitement",
-        sentence: "롤러코스터가 떨어질 때 정말 짜릿했어요",
-        sentence_en: "When the roller coaster dropped, it was a real thrill",
-      },
-      phrase: {
-        grammar: 5,
-        text: "가격은 비싼 반면에 맛은 최고예요",
-        text_en: "It's expensive, but on the other hand the taste is the best",
-        example: "재택근무는 편한 반면에 좀 외로워요",
-        example_en: "Working from home is comfortable, but on the other hand a bit lonely",
-        when: "한 가지의 좋은 점과 나쁜 점을 비교할 때 써요.",
-        when_en: "Use it to compare a good side and a bad side of one thing.",
-        fix: "✕ 게임은 씌우는 반면에 → ○ 게임은 쉬운 반면에",
-        fix_en: "쉽다 is an adjective → 쉬운 반면에. (씌우다 means 'to cover'.)",
-        tip: "형용사는 -(으)ㄴ 반면에, 동사는 -는 반면에.",
-        tip_en: "Adjective → -(으)ㄴ 반면에, verb → -는 반면에.",
-      },
+      "mood": {
+        "face": "(ﾉ≧∀≦)ﾉ",
+        "word": "짜릿하다",
+        "meaning": "thrilling, a tingly rush of excitement",
+        "sentence": "롤러코스터가 떨어질 때 정말 짜릿했어요",
+        "sentence_en": "When the roller coaster dropped, it was a real thrill"
+      }
     },
     "2026-11-11": {
-      mood: {
-        face: "ヽ(°〇°)ﾉ",
-        word: "들뜨다",
-        meaning: "to be excited and restless, hard to sit still",
-        sentence: "오늘 수업이 있어서 아침부터 마음이 들떠요",
-        sentence_en: "I have a lesson today, so I've been excited since morning",
-      },
-      phrase: {
-        grammar: 55,
-        text: "익숙해지기까지 시간이 좀 걸릴 거예요",
-        text_en: "It'll take a little while to get used to it",
-        example: "한국어로 편하게 말하기까지 시간이 꽤 걸릴 거예요",
-        example_en: "It'll take quite a while until I can speak Korean comfortably",
-        when: "어떤 일이 될 때까지 얼마나 걸리는지 말할 때 써요.",
-        when_en: "Use it to say how long it takes until something happens.",
-        fix: "✕ 풀리기까지 2달이 걸려요 → ○ 풀리기까지 2달이 걸릴 거예요",
-        fix_en: "If it hasn't happened yet, use the future: 걸릴 거예요.",
-        tip: "-기까지 + 기간 + 걸렸어요 (과거) / 걸릴 거예요 (미래).",
-        tip_en: "-기까지 + time + took (past) / will take (future).",
-      },
+      "mood": {
+        "face": "ヽ(°〇°)ﾉ",
+        "word": "들뜨다",
+        "meaning": "to be excited and restless, hard to sit still",
+        "sentence": "오늘 수업이 있어서 아침부터 마음이 들떠요",
+        "sentence_en": "I have a lesson today, so I've been excited since morning"
+      }
     },
     "2026-11-12": {
-      mood: {
-        face: "(´ρ`)",
-        word: "출출하다",
-        meaning: "a little hungry, peckish (wanting a snack)",
-        sentence: "저녁 먹은 지 좀 돼서 출출해요",
-        sentence_en: "It's been a while since dinner, so I'm a bit peckish",
-      },
-      phrase: {
-        grammar: 59,
-        text: "알람이 안 울리는 바람에 늦잠을 잤어요",
-        text_en: "My alarm didn't go off, so I overslept",
-        example: "갑자기 회의가 잡히는 바람에 점심을 못 먹었어요",
-        example_en: "A meeting suddenly got scheduled, so I couldn't eat lunch",
-        when: "갑자기 생긴 일 때문에 (보통 안 좋은) 결과가 생겼을 때 써요.",
-        when_en: "Use it when something sudden or unexpected caused a (usually bad) result.",
-        fix: "✕ 비가 온 바람에 → ○ 비가 오는 바람에",
-        fix_en: "It's always -는 바람에, even for the past; the end of the sentence shows the time.",
-        tip: "-는 바람에 뒤에는 이미 일어난 일이 와요 (-았/었어요).",
-        tip_en: "After -는 바람에 comes something that already happened (-았/었어요).",
-      },
+      "mood": {
+        "face": "(´ρ`)",
+        "word": "출출하다",
+        "meaning": "a little hungry, peckish (wanting a snack)",
+        "sentence": "저녁 먹은 지 좀 돼서 출출해요",
+        "sentence_en": "It's been a while since dinner, so I'm a bit peckish"
+      }
     },
     "2026-11-13": {
-      mood: {
-        face: "(ᴗ˳ᴗ)",
-        word: "노곤하다",
-        meaning: "pleasantly tired and drowsy (after a long week, a warm bath)",
-        sentence: "한 주가 끝나서 몸이 노곤해요",
-        sentence_en: "The week is over, so I feel tired and drowsy",
-      },
-      phrase: {
-        grammar: 60,
-        text: "벌써 다 먹어 버렸어요",
-        text_en: "I already ate it all",
-        example: "게임하다가 주말이 다 지나 버렸어요",
-        example_en: "I was playing games and the whole weekend just went by",
-        when: "어떤 일이 완전히 끝났을 때, 아쉽거나 후련한 느낌으로 써요.",
-        when_en: "Use it when something happened completely, with a feeling of regret (oops) or relief (finally).",
-        fix: "✕ 먹어 버려었어요 → ○ 먹어 버렸어요",
-        fix_en: "버리다 + 었어요 = 버렸어요.",
-        tip: "잊어버리다, 잃어버리다는 붙여 써요.",
-        tip_en: "잊어버리다 (forget) and 잃어버리다 (lose) are written as one word.",
-      },
+      "mood": {
+        "face": "(ᴗ˳ᴗ)",
+        "word": "노곤하다",
+        "meaning": "pleasantly tired and drowsy (after a long week, a warm bath)",
+        "sentence": "한 주가 끝나서 몸이 노곤해요",
+        "sentence_en": "The week is over, so I feel tired and drowsy"
+      }
     },
     "2026-11-14": {
-      mood: {
-        face: "(-_-;)",
-        word: "찌뿌둥하다",
-        meaning: "stiff and heavy, not feeling right (body after sleeping badly, or gloomy weather)",
-        sentence: "어제 피클볼을 쳐서 그런지 몸이 찌뿌둥해요",
-        sentence_en: "Maybe because I played pickleball yesterday, my body feels stiff",
-      },
-      phrase: {
-        grammar: 34,
-        text: "어른이라도 어려운 건 어려워요",
-        text_en: "Even for an adult, hard things are hard",
-        example: "프로그래머라도 컴퓨터 고치는 건 잘 몰라요",
-        example_en: "Even as a programmer, I don't really know how to fix computers",
-        when: "N이어도 결과가 달라지지 않을 때 써요. (적어도 N이라는 뜻도 있어요.)",
-        when_en: "Use it for 'even if it's N, the result doesn't change'. (It can also mean 'at least N'.)",
-        fix: "✕ 어른이아도 → ○ 어른이라도",
-        fix_en: "Nouns take (이)라도, not -아도 (from lesson 20).",
-        tip: "받침 있으면 이라도, 없으면 라도: 어른이라도, 프로그래머라도.",
-        tip_en: "After a consonant 이라도, after a vowel 라도.",
-      },
+      "mood": {
+        "face": "(-_-;)",
+        "word": "찌뿌둥하다",
+        "meaning": "stiff and heavy, not feeling right (body after sleeping badly, or gloomy weather)",
+        "sentence": "어제 피클볼을 쳐서 그런지 몸이 찌뿌둥해요",
+        "sentence_en": "Maybe because I played pickleball yesterday, my body feels stiff"
+      }
     },
     "2026-11-15": {
-      mood: {
-        face: "(・・ ) ?",
-        word: "싱숭생숭하다",
-        meaning: "restless and unsettled, can't focus (mixed feelings, often on a Sunday evening)",
-        sentence: "주말이 끝나 가니까 마음이 싱숭생숭해요",
-        sentence_en: "The weekend is ending, so I feel restless",
-      },
-      phrase: {
-        grammar: 28,
-        text: "지금 후회한들 소용없어요",
-        text_en: "Even if I regret it now, it's no use",
-        example: "지금 연습한들 내일 경기까지 실력이 늘겠어요?",
-        example_en: "Even if I practice now, will I get better by tomorrow's game?",
-        when: "해 봤자 결과가 안 바뀐다고 강하게 말할 때 써요.",
-        when_en: "Use it to say strongly that doing it won't change anything.",
-        fix: "✕ 후회하는들 → ○ 후회한들",
-        fix_en: "Stem + (으)ㄴ들, with no 는.",
-        tip: "그냥 '-아/어도'보다 더 강하고 회의적인 느낌이에요.",
-        tip_en: "It sounds stronger and more skeptical than a plain -아/어도 (tutor, lesson 20).",
-      },
+      "mood": {
+        "face": "(・・ ) ?",
+        "word": "싱숭생숭하다",
+        "meaning": "restless and unsettled, can't focus (mixed feelings, often on a Sunday evening)",
+        "sentence": "주말이 끝나 가니까 마음이 싱숭생숭해요",
+        "sentence_en": "The weekend is ending, so I feel restless"
+      }
     },
     "2026-11-16": {
-      mood: {
-        face: "(｡•̀ᴗ-)",
-        word: "시원섭섭하다",
-        meaning: "bittersweet: relieved and a little sad at the same time (finishing something)",
-        sentence: "드라마를 다 봐서 시원섭섭해요",
-        sentence_en: "I finished the drama, so I feel relieved and a bit sad",
-      },
-      phrase: {
-        grammar: 21,
-        text: "피클볼을 세 시간이나 쳤어요",
-        text_en: "I played pickleball for a whole three hours",
-        example: "버그 하나 고치는 데 하루나 걸렸어요",
-        example_en: "Fixing one bug took a whole day",
-        when: "생각보다 많을 때 숫자 뒤에 써요.",
-        when_en: "Use it after a number when it's more than you expected.",
-        fix: "✕ 1달이나 걸렸어요 (짧을 때) → ○ 1달밖에 안 걸렸어요",
-        fix_en: "(이)나 means 'a lot'; for 'only', use 밖에 + a negative.",
-        tip: "많다 → (이)나, 적다 → 밖에 + 안/없다.",
-        tip_en: "A lot → (이)나; only a little → 밖에 + 안/없다.",
-      },
+      "mood": {
+        "face": "(｡•̀ᴗ-)",
+        "word": "시원섭섭하다",
+        "meaning": "bittersweet: relieved and a little sad at the same time (finishing something)",
+        "sentence": "드라마를 다 봐서 시원섭섭해요",
+        "sentence_en": "I finished the drama, so I feel relieved and a bit sad"
+      }
     },
     "2026-11-17": {
-      mood: {
-        face: "(°ー°〃)",
-        word: "조마조마하다",
-        meaning: "nervous, on edge (waiting for a result, watching something risky)",
-        sentence: "시험 결과가 나올 때까지 조마조마해요",
-        sentence_en: "I'm on edge until the test results come out",
-      },
-      phrase: {
-        grammar: 57,
-        text: "일찍 잤더니 컨디션이 좋아요",
-        text_en: "I went to bed early, and now I feel great",
-        example: "코드를 다시 실행했더니 에러가 사라졌어요",
-        example_en: "I ran the code again, and the error was gone",
-        when: "내가 어떤 행동을 했는데, 그래서 알게 된 것이나 결과를 말할 때 써요.",
-        when_en: "Use it for something you did, and what you found or what happened because of it.",
-        fix: "✕ 집에 왔더니 바로 잠들었어요 → ○ 집에 오자마자 잠들었어요",
-        fix_en: "-았/었더니 is 'I did A and found B', not just 'then'.",
-        tip: "내 행동 + 발견한 것: 문을 열었더니, 확인했더니.",
-        tip_en: "My action + what I found: I opened the door and…, I checked and…",
-      },
+      "mood": {
+        "face": "(°ー°〃)",
+        "word": "조마조마하다",
+        "meaning": "nervous, on edge (waiting for a result, watching something risky)",
+        "sentence": "시험 결과가 나올 때까지 조마조마해요",
+        "sentence_en": "I'm on edge until the test results come out"
+      }
     },
     "2026-11-18": {
-      mood: {
-        face: "(〃▽〃)",
-        word: "기대되다",
-        meaning: "to look forward to, can't wait",
-        sentence: "오늘 수업이 기대돼요",
-        sentence_en: "I'm looking forward to today's lesson",
-      },
-      phrase: {
-        grammar: 12,
-        text: "이게 맞는지 모르겠어요",
-        text_en: "I'm not sure if this is right",
-        example: "제 문장이 자연스러운지 모르겠어요",
-        example_en: "I'm not sure if my sentence sounds natural",
-        when: "확실하지 않을 때, 특히 질문할 때 써요.",
-        when_en: "Use it when you're not sure, especially when asking a question.",
-        fix: "✕ 왜 통화는지 모르겠어요 → ○ 왜 통화하는지 모르겠어요",
-        fix_en: "Keep 하: 통화하다 → 통화하는지.",
-        tip: "동사는 -는지, 형용사는 -(으)ㄴ지: 맞는지, 자연스러운지.",
-        tip_en: "Verbs take -는지, adjectives -(으)ㄴ지.",
-      },
+      "mood": {
+        "face": "(〃▽〃)",
+        "word": "기대되다",
+        "meaning": "to look forward to, can't wait",
+        "sentence": "오늘 수업이 기대돼요",
+        "sentence_en": "I'm looking forward to today's lesson"
+      }
     },
     "2026-11-19": {
-      mood: {
-        face: "(*´▽`*)",
-        word: "설레다",
-        meaning: "to feel excited, fluttery (about something new)",
-        sentence: "새로운 걸 배울 때 설레요",
-        sentence_en: "I get excited when I learn something new",
-      },
-      phrase: {
-        grammar: 27,
-        text: "아직 많이 부족한걸요",
-        text_en: "Oh, I still have a long way to go",
-        example: "저도 아직 헷갈리는걸요",
-        example_en: "I still get it mixed up too, though",
-        when: "선생님이 칭찬해 줄 때 겸손하게 대답할 때 써요.",
-        when_en: "Use it to answer modestly when your tutor praises you.",
-        fix: "✕ 아직 많이 부족하는걸요 → ○ 부족한걸요",
-        fix_en: "부족하다 is an adjective, so it takes -(으)ㄴ걸요.",
-        tip: "동사는 -는걸요, 형용사는 -(으)ㄴ걸요.",
-        tip_en: "Verbs take -는걸요, adjectives -(으)ㄴ걸요.",
-      },
+      "mood": {
+        "face": "(*´▽`*)",
+        "word": "설레다",
+        "meaning": "to feel excited, fluttery (about something new)",
+        "sentence": "새로운 걸 배울 때 설레요",
+        "sentence_en": "I get excited when I learn something new"
+      }
     },
     "2026-11-20": {
-      mood: {
-        face: "ヽ(>∀<☆)ノ",
-        word: "신나다",
-        meaning: "to be excited, in high spirits",
-        sentence: "금요일이라서 신나요",
-        sentence_en: "It's Friday, so I'm in a great mood",
-      },
-      phrase: {
-        grammar: 24,
-        text: "이렇게 말해도 되죠?",
-        text_en: "It's OK to say it like this, right?",
-        example: "지난 일이니까 과거형으로 써야 되죠?",
-        example_en: "It's a past event, so I should use the past tense, right?",
-        when: "내가 맞는 것 같은데 선생님한테 확인하고 싶을 때 써요.",
-        when_en: "Use it when you think you're right but want your tutor to confirm.",
-        fix: "✕ 이렇게 말해도 돼죠? → ○ 되죠?",
-        fix_en: "되 + -지요 = 되죠 (돼 = 되어, not here).",
-        tip: "-죠? = 확인하는 질문. 끝을 올려서 말해요.",
-        tip_en: "-죠? checks something you think is true. Say it with rising intonation.",
-      },
+      "mood": {
+        "face": "ヽ(>∀<☆)ノ",
+        "word": "신나다",
+        "meaning": "to be excited, in high spirits",
+        "sentence": "금요일이라서 신나요",
+        "sentence_en": "It's Friday, so I'm in a great mood"
+      }
     },
     "2026-11-21": {
-      mood: {
-        face: "(￣ー￣)ゞ",
-        word: "귀찮다",
-        meaning: "to be a hassle, can't be bothered",
-        sentence: "추운 날에는 밖에 나가기 귀찮아요",
-        sentence_en: "On cold days I can't be bothered to go out",
-      },
-      phrase: {
-        grammar: 61,
-        text: "이번 주에는 매일 녹음하기로 했어요",
-        text_en: "I decided to record myself every day this week",
-        example: "다음 수업 전까지 숙제를 보내기로 했어요",
-        example_en: "I agreed to send the homework before the next lesson",
-        when: "이미 정한 계획을 말할 때 써요. 선생님한테 이번 주 계획을 말할 때 좋아요.",
-        when_en: "Use it for a plan that's already decided, like telling your tutor your plan for the week.",
-        fix: "✕ 내일 친구를 만나기로 해요 → ○ 만나기로 했어요",
-        fix_en: "The decision is already made, so 했어요 even for a future plan.",
-        tip: "결정은 끝났으니까 거의 항상 -기로 했어요.",
-        tip_en: "The decision is done, so it's almost always -기로 했어요.",
-      },
+      "mood": {
+        "face": "(￣ー￣)ゞ",
+        "word": "귀찮다",
+        "meaning": "to be a hassle, can't be bothered",
+        "sentence": "추운 날에는 밖에 나가기 귀찮아요",
+        "sentence_en": "On cold days I can't be bothered to go out"
+      }
     },
     "2026-11-22": {
-      mood: {
-        face: "(｀へ´)",
-        word: "답답하다",
-        meaning: "to feel stuck, frustrated (can't get it out)",
-        sentence: "하고 싶은 말이 안 나와서 답답해요",
-        sentence_en: "The words I want to say won't come out, so it's frustrating",
-      },
-      phrase: {
-        grammar: 32,
-        text: "제 문장이 좀 어색할지도 몰라요",
-        text_en: "My sentence might sound a bit awkward",
-        example: "다음 주 수업에 조금 늦을지도 몰라요",
-        example_en: "I might be a little late to next week's lesson",
-        when: "확실하지 않은 일을 미리 말할 때 써요. 문장을 말하기 전에 쓰면 좋아요.",
-        when_en: "Use it to warn about something that might happen, e.g. before you read out a sentence.",
-        fix: "✕ 늦을 지도 몰랐어요 (지금 하는 추측) → ○ 늦을지도 몰라요",
-        fix_en: "A guess you're making now stays in the present: 몰라요.",
-        tip: "지금 추측하면 몰라요, 붙여 써요: -(으)ㄹ지도.",
-        tip_en: "A guess made now → 몰라요, and write -(으)ㄹ지도 as one word.",
-      },
+      "mood": {
+        "face": "(｀へ´)",
+        "word": "답답하다",
+        "meaning": "to feel stuck, frustrated (can't get it out)",
+        "sentence": "하고 싶은 말이 안 나와서 답답해요",
+        "sentence_en": "The words I want to say won't come out, so it's frustrating"
+      }
     },
     "2026-11-23": {
-      mood: {
-        face: "(´-ω-`)",
-        word: "지치다",
-        meaning: "to be worn out, exhausted",
-        sentence: "월요일에는 쉽게 지쳐요",
-        sentence_en: "I get worn out easily on Mondays",
-      },
-      phrase: {
-        grammar: 62,
-        text: "이번 숙제는 할 만했어요",
-        text_en: "This week's homework was doable",
-        example: "추천해 주신 드라마 볼 만했어요",
-        example_en: "The drama you recommended was worth watching",
-        when: "어렵지 않았다거나 해 볼 가치가 있다고 말할 때 써요. 숙제나 추천 얘기할 때 좋아요.",
-        when_en: "Use it to say something was doable or worth it, e.g. homework or a recommendation.",
-        fix: "✕ 그 드라마는 볼 만한 거예요 → ○ 볼 만해요",
-        fix_en: "만하다 is the ending itself: 볼 만해요, 볼 만한 드라마.",
-        tip: "항상 -(으)ㄹ + 만하다: 할 만해요, 먹을 만해요.",
-        tip_en: "Always -(으)ㄹ before 만하다.",
-      },
+      "mood": {
+        "face": "(´-ω-`)",
+        "word": "지치다",
+        "meaning": "to be worn out, exhausted",
+        "sentence": "월요일에는 쉽게 지쳐요",
+        "sentence_en": "I get worn out easily on Mondays"
+      }
     },
     "2026-11-24": {
-      mood: {
-        face: "(•̀ᴗ•́)و",
-        word: "뿌듯하다",
-        meaning: "to feel proud, satisfied (with what you did)",
-        sentence: "숙제를 다 끝내면 뿌듯해요",
-        sentence_en: "I feel proud when I finish all my homework",
-      },
-      phrase: {
-        grammar: 13,
-        text: "조금만 천천히 말해 주시면 좋겠어요",
-        text_en: "I'd appreciate it if you could speak a little more slowly",
-        example: "제 발음도 고쳐 주시면 좋겠어요",
-        example_en: "I'd like you to correct my pronunciation too",
-        when: "선생님한테 정중하게 부탁할 때 써요.",
-        when_en: "Use it to ask your tutor for something politely.",
-        fix: "✕ 천천히 말해 주면 좋겠어요 (선생님한테) → ○ 말해 주시면",
-        fix_en: "To your tutor, add -시-: 주시면.",
-        tip: "부탁: -아/어 주시면 좋겠어요.",
-        tip_en: "Polite request: -아/어 주시면 좋겠어요.",
-      },
+      "mood": {
+        "face": "(•̀ᴗ•́)و",
+        "word": "뿌듯하다",
+        "meaning": "to feel proud, satisfied (with what you did)",
+        "sentence": "숙제를 다 끝내면 뿌듯해요",
+        "sentence_en": "I feel proud when I finish all my homework"
+      }
     },
     "2026-11-25": {
-      mood: {
-        face: "(´・ω・`)",
-        word: "아쉽다",
-        meaning: "to be a shame, wish there were more",
-        sentence: "수업이 한 시간밖에 안 돼서 아쉬워요",
-        sentence_en: "It's a shame the lesson is only an hour",
-      },
-      phrase: {
-        grammar: 22,
-        text: "아, 그런 뜻이군요!",
-        text_en: "Oh, so that's what it means!",
-        example: "아, 그래서 보이길래를 쓰는군요",
-        example_en: "Oh, so that's why you use 보이길래",
-        when: "선생님 설명을 듣고 새로 알게 됐을 때 써요.",
-        when_en: "Use it when your tutor explains something and you get it.",
-        fix: "✕ 그래서 보이길래를 쓰군요 → ○ 쓰는군요",
-        fix_en: "Verbs take -는군요; nouns and adjectives take -군요.",
-        tip: "들은 걸 이제 알았을 때: -군요. 내가 본 건: -네요.",
-        tip_en: "Learned it from someone just now → -군요. Saw it yourself → -네요.",
-      },
+      "mood": {
+        "face": "(´・ω・`)",
+        "word": "아쉽다",
+        "meaning": "to be a shame, wish there were more",
+        "sentence": "수업이 한 시간밖에 안 돼서 아쉬워요",
+        "sentence_en": "It's a shame the lesson is only an hour"
+      }
     },
     "2026-11-26": {
-      mood: {
-        face: "(˘ω˘)🏕",
-        word: "아늑하다",
-        meaning: "cozy, snug (a small warm room, a tent)",
-        sentence: "작은 방이지만 아늑해서 좋아요",
-        sentence_en: "It's a small room, but I like it because it's cozy",
-      },
-      phrase: {
-        grammar: 58,
-        text: "숙제하느라 늦게 잤어요",
-        text_en: "I went to bed late because I was busy doing my homework",
-        example: "어제 버그 잡느라 드라마를 못 봤어요",
-        example_en: "Yesterday I was busy fixing a bug, so I couldn't watch my drama",
-        when: "선생님한테 왜 피곤한지, 왜 못 했는지 말할 때 써요.",
-        when_en: "Use it to tell your tutor why you're tired or why you couldn't do something.",
-        fix: "✕ 제가 청소하느라고 남편이 요리했어요 → ○ 제가 청소하느라고 요리를 못 했어요",
-        fix_en: "Both halves of -느라(고) need the same person.",
-        tip: "-느라(고) 다음에는 보통 못 했어요, 늦었어요, 바빴어요.",
-        tip_en: "After -느라(고): usually couldn't, was late, or was busy.",
-      },
+      "mood": {
+        "face": "(˘ω˘)🏕",
+        "word": "아늑하다",
+        "meaning": "cozy, snug (a small warm room, a tent)",
+        "sentence": "작은 방이지만 아늑해서 좋아요",
+        "sentence_en": "It's a small room, but I like it because it's cozy"
+      }
     },
     "2026-11-27": {
-      mood: {
-        face: "(￣ー￣;)",
-        word: "뻐근하다",
-        meaning: "stiff and sore (shoulders, neck, back)",
-        sentence: "오래 앉아 있었더니 어깨가 뻐근해요",
-        sentence_en: "I sat for a long time, and now my shoulders are stiff",
-      },
-      phrase: {
-        grammar: 57,
-        text: "자막 없이 봤더니 생각보다 많이 들렸어요",
-        text_en: "I watched it without subtitles, and I could hear more than I expected",
-        example: "매일 녹음했더니 말이 조금 빨라졌어요",
-        example_en: "I recorded every day, and now I speak a bit faster",
-        when: "내가 해 본 연습과 그 결과를 선생님한테 말할 때 써요.",
-        when_en: "Use it to tell your tutor what practice you did and what came of it.",
-        fix: "✕ 자막 없이 봤더니 내일 더 잘 들릴 거예요 → ○ 봤더니 더 잘 들렸어요",
-        fix_en: "The result after -았/었더니 already happened, so no future.",
-        tip: "-았/었더니 + 결과 (과거나 지금).",
-        tip_en: "-았/었더니 + a result (past or now).",
-      },
+      "mood": {
+        "face": "(￣ー￣;)",
+        "word": "뻐근하다",
+        "meaning": "stiff and sore (shoulders, neck, back)",
+        "sentence": "오래 앉아 있었더니 어깨가 뻐근해요",
+        "sentence_en": "I sat for a long time, and now my shoulders are stiff"
+      }
     },
     "2026-11-28": {
-      mood: {
-        face: "(´-ω-`)",
-        word: "허전하다",
-        meaning: "to feel empty, like something is missing",
-        sentence: "수업이 없는 주말은 좀 허전해요",
-        sentence_en: "A weekend without a lesson feels a bit empty",
-      },
-      phrase: {
-        grammar: 59,
-        text: "말이 막히는 바람에 다시 녹음했어요",
-        text_en: "I got stuck mid-sentence, so I had to record it again",
-        example: "알람이 안 울리는 바람에 늦잠을 잤어요",
-        example_en: "My alarm didn't go off, so I overslept",
-        when: "갑자기 생긴 일 때문에 계획대로 안 됐을 때 써요.",
-        when_en: "Use it when something unexpected messed up what you were doing.",
-        fix: "✕ 머리가 아프는 바람에 → ○ 두통이 생기는 바람에",
-        fix_en: "-는 바람에 goes on verbs (things that happen), not adjectives.",
-        tip: "-는 바람에 뒤는 보통 안 좋은 결과예요.",
-        tip_en: "What follows -는 바람에 is usually a bad result.",
-      },
+      "mood": {
+        "face": "(´-ω-`)",
+        "word": "허전하다",
+        "meaning": "to feel empty, like something is missing",
+        "sentence": "수업이 없는 주말은 좀 허전해요",
+        "sentence_en": "A weekend without a lesson feels a bit empty"
+      }
     },
     "2026-11-29": {
-      mood: {
-        face: "(´；ω；`)",
-        word: "뭉클하다",
-        meaning: "touched, a lump in your throat",
-        sentence: "드라마 마지막 장면이 너무 뭉클했어요",
-        sentence_en: "The last scene of the drama was so touching",
-      },
-      phrase: {
-        grammar: 60,
-        text: "외운 표현을 다 잊어버렸어요",
-        text_en: "I completely forgot the expressions I memorized",
-        example: "주말에 드라마를 다 봐 버렸어요",
-        example_en: "I ended up watching the whole drama on the weekend",
-        when: "뭔가 완전히 끝나 버렸을 때, 특히 아쉬울 때 써요.",
-        when_en: "Use it when something got completely done or gone, often with regret.",
-        fix: "✕ 다 잊어버려요 (어제 일) → ○ 다 잊어버렸어요",
-        fix_en: "It already happened, so past tense.",
-        tip: "-아/어 버리다 = 완전히 + 아쉽거나 후련하게.",
-        tip_en: "-아/어 버리다 = completely, with regret or relief.",
-      },
+      "mood": {
+        "face": "(´；ω；`)",
+        "word": "뭉클하다",
+        "meaning": "touched, a lump in your throat",
+        "sentence": "드라마 마지막 장면이 너무 뭉클했어요",
+        "sentence_en": "The last scene of the drama was so touching"
+      }
     },
     "2026-11-30": {
-      mood: {
-        face: "(；・∀・)",
-        word: "찝찝하다",
-        meaning: "uneasy, not quite right (a doubt that won't go away; also sticky, unclean)",
-        sentence: "숙제를 다 안 해서 좀 찝찝해요",
-        sentence_en: "I didn't finish my homework, so I feel a bit uneasy",
-      },
-      phrase: {
-        grammar: 61,
-        text: "이번 주에는 자막 없이 보기로 했어요",
-        text_en: "This week I decided to watch without subtitles",
-        example: "웬만하면 밤에는 게임을 안 하기로 했어요",
-        example_en: "I decided not to play games at night if I can help it",
-        when: "내가 정한 계획이나 약속을 말할 때 써요.",
-        when_en: "Use it to say a plan or rule you've settled on.",
-        fix: "✕ 자막을 못 켜기로 했어요 → ○ 안 켜기로 했어요",
-        fix_en: "-기로 하다 is a choice, so use 안, not 못.",
-        tip: "-기로 했어요 = 이미 정했어요.",
-        tip_en: "-기로 했어요 = it's already decided.",
-      },
+      "mood": {
+        "face": "(；・∀・)",
+        "word": "찝찝하다",
+        "meaning": "uneasy, not quite right (a doubt that won't go away; also sticky, unclean)",
+        "sentence": "숙제를 다 안 해서 좀 찝찝해요",
+        "sentence_en": "I didn't finish my homework, so I feel a bit uneasy"
+      }
     },
     "2026-12-01": {
-      mood: {
-        face: "(＞﹏＜)",
-        word: "벅차다",
-        meaning: "overwhelming, a lot to handle",
-        sentence: "이번 주는 일이 많아서 좀 벅차요",
-        sentence_en: "There's a lot of work this week, so it's a bit overwhelming",
-      },
-      phrase: {
-        grammar: 62,
-        text: "이 표현은 외울 만해요?",
-        text_en: "Is this expression worth memorizing?",
-        example: "그 드라마는 자막 없이 볼 만해요",
-        example_en: "That drama is easy enough to watch without subtitles",
-        when: "선생님한테 표현이나 드라마가 배울 만한지 물어볼 때 써요.",
-        when_en: "Use it to ask your tutor whether something is worth learning or doable.",
-        fix: "✕ 이 표현은 외우는 만해요? → ○ 외울 만해요?",
-        fix_en: "It's always V-(으)ㄹ 만하다.",
-        tip: "볼 만해요, 먹을 만해요, 할 만해요.",
-        tip_en: "Worth watching, worth eating, doable.",
-      },
+      "mood": {
+        "face": "(＞﹏＜)",
+        "word": "벅차다",
+        "meaning": "overwhelming, a lot to handle",
+        "sentence": "이번 주는 일이 많아서 좀 벅차요",
+        "sentence_en": "There's a lot of work this week, so it's a bit overwhelming"
+      }
     },
     "2026-12-02": {
-      mood: {
-        face: "(°ロ°;)",
-        word: "긴장되다",
-        meaning: "to feel nervous",
-        sentence: "수업 전에는 아직도 조금 긴장돼요",
-        sentence_en: "I still get a little nervous before the lesson",
+      "mood": {
+        "face": "(°ロ°;)",
+        "word": "긴장되다",
+        "meaning": "to feel nervous",
+        "sentence": "수업 전에는 아직도 조금 긴장돼요",
+        "sentence_en": "I still get a little nervous before the lesson"
+      }
+    }
+  },
+  "weather": {
+    "sun": [
+      {
+        "phrase": "하늘이 맑아서 기분이 좋아요",
+        "en": "The sky is clear, so I'm in a good mood",
+        "note": "맑다: 구름이 없다",
+        "meaning": "clear (sky)"
       },
-      phrase: {
-        grammar: 16,
-        text: "이 부분이 좀 어렵거든요",
-        text_en: "This part is a bit hard for me, you see",
-        example: "그래서 한 번 더 설명해 주시면 좋겠어요",
-        example_en: "So I'd like you to explain it one more time",
-        when: "질문하기 전에 이유를 부드럽게 말할 때 써요. 다음 문장이 이어져요.",
-        when_en: "Use it to give a soft reason before you ask something; another sentence follows.",
-        fix: "✕ 한국 곱창이 훨씬 맛있어요. 더 먹을걸 그랬어요 → ○ 맛있거든요",
-        fix_en: "When the sentence explains the next one, -거든요 sounds natural (L22).",
-        tip: "-거든요 = 상대가 모르는 이유. 아는 이유는 -잖아요.",
-        tip_en: "-거든요 = a reason they don't know; one they know → -잖아요.",
+      {
+        "phrase": "날씨가 선선해요",
+        "en": "The weather is cool and pleasant",
+        "note": "선선하다 (Anki)",
+        "meaning": "cool, pleasantly fresh"
       },
-    },
+      {
+        "phrase": "날씨가 많이 풀렸어요",
+        "en": "The weather has warmed up a lot",
+        "note": "풀리다 (Anki): 추운 날씨가 따뜻해지다",
+        "meaning": "(weather) to ease, warm up"
+      },
+      {
+        "phrase": "일교차가 크니까 옷을 챙기세요",
+        "en": "Big difference between day and night, so bring a layer",
+        "note": "일교차, 챙기다 (Anki)",
+        "meaning": "daily temperature range · bring along"
+      }
+    ],
+    "cloud": [
+      {
+        "phrase": "하늘이 좀 흐려요",
+        "en": "The sky is a bit cloudy",
+        "note": "흐리다 (Anki)",
+        "meaning": "cloudy, overcast"
+      },
+      {
+        "phrase": "날씨가 습해서 답답해요",
+        "en": "It's humid, so it feels stuffy",
+        "note": "습하다, 답답하다 (Anki)",
+        "meaning": "humid · stuffy, frustrating"
+      },
+      {
+        "phrase": "흐리고 쌀쌀해요",
+        "en": "It's cloudy and chilly",
+        "note": "흐리다, 쌀쌀하다 (Anki)",
+        "meaning": "cloudy · chilly"
+      }
+    ],
+    "rain": [
+      {
+        "phrase": "비가 쏟아져요",
+        "en": "It's pouring",
+        "note": "쏟아지다 (Anki)",
+        "meaning": "to pour down"
+      },
+      {
+        "phrase": "비가 곧 그쳤으면 좋겠어요",
+        "en": "I hope the rain stops soon",
+        "note": "그치다 (Anki)",
+        "meaning": "(rain) to stop"
+      },
+      {
+        "phrase": "비 때문에 길이 미끄러워요",
+        "en": "The roads are slippery because of the rain",
+        "note": "미끄럽다 (Anki)",
+        "meaning": "slippery"
+      }
+    ],
+    "snow": [
+      {
+        "phrase": "길이 얼어서 미끄러워요",
+        "en": "The roads are frozen and slippery",
+        "note": "얼다, 미끄럽다 (Anki)",
+        "meaning": "to freeze · slippery"
+      },
+      {
+        "phrase": "눈이 오니까 옷을 껴입으세요",
+        "en": "It's snowing, so wear extra layers",
+        "note": "껴입다 (Anki)",
+        "meaning": "to bundle up, wear layers"
+      }
+    ],
+    "fog": [
+      {
+        "phrase": "하늘이 흐려서 앞이 잘 안 보여요",
+        "en": "It's so hazy I can't see well ahead",
+        "note": "흐리다 (Anki)",
+        "meaning": "cloudy, hazy"
+      }
+    ],
+    "storm": [
+      {
+        "phrase": "비가 쏟아지고 바람이 많이 불어요",
+        "en": "It's pouring and very windy",
+        "note": "쏟아지다 (Anki)",
+        "meaning": "to pour down"
+      }
+    ],
+    "cold": [
+      {
+        "phrase": "날씨가 쌀쌀해요",
+        "en": "The weather is chilly",
+        "note": "쌀쌀하다 (Anki)",
+        "meaning": "chilly"
+      },
+      {
+        "phrase": "기온이 많이 떨어졌어요",
+        "en": "The temperature has dropped a lot",
+        "note": "기온, 떨어지다 (Anki)",
+        "meaning": "temperature · to drop"
+      },
+      {
+        "phrase": "추우니까 따뜻하게 껴입으세요",
+        "en": "It's cold, so bundle up warmly",
+        "note": "껴입다 (Anki)",
+        "meaning": "to bundle up, wear layers"
+      },
+      {
+        "phrase": "너무 추워서 난방을 틀었어요",
+        "en": "It was so cold I turned on the heating",
+        "note": "난방 (Anki)",
+        "meaning": "heating"
+      }
+    ]
   },
-
-  // 날씨 표현 모음: 날씨 종류마다 몇 개. 날마다 돌아가면서 하나를 보여 준다.
-  weather: {
-    // Anki 단어 + 기본 단어만 (2026-11-18). note = 어떤 Anki 단어를 쓰는지.
-    sun: [
-      { phrase: "하늘이 맑아서 기분이 좋아요", en: "The sky is clear, so I'm in a good mood", note: "맑다: 구름이 없다", meaning: "clear (sky)" },
-      { phrase: "날씨가 선선해요", en: "The weather is cool and pleasant", note: "선선하다 (Anki)", meaning: "cool, pleasantly fresh" },
-      { phrase: "날씨가 많이 풀렸어요", en: "The weather has warmed up a lot", note: "풀리다 (Anki): 추운 날씨가 따뜻해지다", meaning: "(weather) to ease, warm up" },
-      { phrase: "일교차가 크니까 옷을 챙기세요", en: "Big difference between day and night, so bring a layer", note: "일교차, 챙기다 (Anki)", meaning: "daily temperature range · bring along" },
-    ],
-    cloud: [
-      { phrase: "하늘이 좀 흐려요", en: "The sky is a bit cloudy", note: "흐리다 (Anki)", meaning: "cloudy, overcast" },
-      { phrase: "날씨가 습해서 답답해요", en: "It's humid, so it feels stuffy", note: "습하다, 답답하다 (Anki)", meaning: "humid · stuffy, frustrating" },
-      { phrase: "흐리고 쌀쌀해요", en: "It's cloudy and chilly", note: "흐리다, 쌀쌀하다 (Anki)", meaning: "cloudy · chilly" },
-    ],
-    rain: [
-      { phrase: "비가 쏟아져요", en: "It's pouring", note: "쏟아지다 (Anki)", meaning: "to pour down" },
-      { phrase: "비가 곧 그쳤으면 좋겠어요", en: "I hope the rain stops soon", note: "그치다 (Anki)", meaning: "(rain) to stop" },
-      { phrase: "비 때문에 길이 미끄러워요", en: "The roads are slippery because of the rain", note: "미끄럽다 (Anki)", meaning: "slippery" },
-    ],
-    snow: [
-      { phrase: "길이 얼어서 미끄러워요", en: "The roads are frozen and slippery", note: "얼다, 미끄럽다 (Anki)", meaning: "to freeze · slippery" },
-      { phrase: "눈이 오니까 옷을 껴입으세요", en: "It's snowing, so wear extra layers", note: "껴입다 (Anki)", meaning: "to bundle up, wear layers" },
-    ],
-    fog: [
-      { phrase: "하늘이 흐려서 앞이 잘 안 보여요", en: "It's so hazy I can't see well ahead", note: "흐리다 (Anki)", meaning: "cloudy, hazy" },
-    ],
-    storm: [
-      { phrase: "비가 쏟아지고 바람이 많이 불어요", en: "It's pouring and very windy", note: "쏟아지다 (Anki)", meaning: "to pour down" },
-    ],
-    cold: [
-      { phrase: "날씨가 쌀쌀해요", en: "The weather is chilly", note: "쌀쌀하다 (Anki)", meaning: "chilly" },
-      { phrase: "기온이 많이 떨어졌어요", en: "The temperature has dropped a lot", note: "기온, 떨어지다 (Anki)", meaning: "temperature · to drop" },
-      { phrase: "추우니까 따뜻하게 껴입으세요", en: "It's cold, so bundle up warmly", note: "껴입다 (Anki)", meaning: "to bundle up, wear layers" },
-      { phrase: "너무 추워서 난방을 틀었어요", en: "It was so cold I turned on the heating", note: "난방 (Anki)", meaning: "heating" },
-    ],
-  },
-
-  // 이미 쓴 것 (다시 쓰지 않는다). days 가 생기기 전 표현은 여기에만 있다.
-  past: {
-    mood: ["상쾌하다", "후련하다", "흐뭇하다", "보람차다", "든든하다", "느긋하다", "산뜻하다", "홀가분하다", "차분하다", "나른하다", "흡족하다", "아리송하다", "대견하다", "개운하다", "포근하다", "막막하다", "짜릿하다", "들뜨다", "출출하다", "노곤하다", "찌뿌둥하다", "싱숭생숭하다", "시원섭섭하다", "조마조마하다", "두근거리다", "기대되다", "설레다", "신나다", "귀찮다", "답답하다", "지치다", "뿌듯하다", "아쉽다", "아늑하다", "뻐근하다", "허전하다", "뭉클하다", "찝찝하다", "벅차다", "긴장되다"],
-    phrase: ["하마터면 큰일 날 뻔했어요", "한번 도전해 볼게요", "막상 해 보니까 괜찮더라고요", "어쩐지 사람이 많더라고요", "영화에 푹 몰입했나 봐요", "진작 할걸 그랬어요", "일하느라 정신이 없었어요", "오랜만에 푹 쉬었더니 살 것 같아요", "벌써 세 시간이나 지났어요", "가격은 비싼 반면에 맛은 최고예요", "익숙해지기까지 시간이 좀 걸릴 거예요", "알람이 안 울리는 바람에 늦잠을 잤어요", "벌써 다 먹어 버렸어요", "어른이라도 어려운 건 어려워요", "지금 후회한들 소용없어요", "피클볼을 세 시간이나 쳤어요", "일찍 잤더니 컨디션이 좋아요", "이게 맞는지 모르겠어요", "아직 많이 부족한걸요", "이렇게 말해도 되죠?", "이번 주에는 매일 녹음하기로 했어요", "제 문장이 좀 어색할지도 몰라요", "이번 숙제는 할 만했어요", "조금만 천천히 말해 주시면 좋겠어요", "아, 그런 뜻이군요!", "숙제하느라 늦게 잤어요", "자막 없이 봤더니 생각보다 많이 들렸어요", "말이 막히는 바람에 다시 녹음했어요", "외운 표현을 다 잊어버렸어요", "이번 주에는 자막 없이 보기로 했어요", "이 표현은 외울 만해요?", "이 부분이 좀 어렵거든요"],
-  },
+  "past": {
+    "mood": [
+      "상쾌하다",
+      "후련하다",
+      "흐뭇하다",
+      "보람차다",
+      "든든하다",
+      "느긋하다",
+      "산뜻하다",
+      "홀가분하다",
+      "차분하다",
+      "나른하다",
+      "흡족하다",
+      "아리송하다",
+      "대견하다",
+      "개운하다",
+      "포근하다",
+      "막막하다",
+      "짜릿하다",
+      "들뜨다",
+      "출출하다",
+      "노곤하다",
+      "찌뿌둥하다",
+      "싱숭생숭하다",
+      "시원섭섭하다",
+      "조마조마하다",
+      "두근거리다",
+      "기대되다",
+      "설레다",
+      "신나다",
+      "귀찮다",
+      "답답하다",
+      "지치다",
+      "뿌듯하다",
+      "아쉽다",
+      "아늑하다",
+      "뻐근하다",
+      "허전하다",
+      "뭉클하다",
+      "찝찝하다",
+      "벅차다",
+      "긴장되다"
+    ]
+  }
 };

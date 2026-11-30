@@ -9,7 +9,7 @@
 | `script.js` | Clock, ticker, side panels (D-n, 진도, Anki, 까먹는 단어, 틀리는 문법, 실수 종류) |
 | `blog.js` | Blog engine: posts, routing, the 오늘 page `#/today` (with live weather) and its one-line box on 홈, the 듣기 page `#/listening` (this week's clip section played from YouTube, transcript with tap-to-reveal and 🔁 line loop, 문장/단어; past clips at `#/listening/<folder>`) and its box on 홈, and the 홈 / 이번 주 / 문법 / 단어 카드 pages. Categories at the top (`CATEGORIES`) |
 | `data/study.js` | **Generated** by `build_data.py` from `weeks/`, `progress/`, `Grammar/`, `Listening/` and Anki. Don't edit |
-| `data/today.js` | The 오늘 panel: a week of mood + 써먹을 표현 (with grammar point) by date, and weather phrases. Filled weekly by `/lesson-intake` → `/website-update`. Weather itself is fetched live |
+| `data/today.js` | The 오늘 panel: a week of mood by date (오늘의 패턴 comes from progress/patterns.md → study.js), and weather phrases. Filled weekly by `/lesson-intake` → `/website-update`. Weather itself is fetched live |
 | `build_data.py` | `python3 -I website/build_data.py` from the repo root rebuilds `data/study.js` |
 | `posts/list.js` | **Which posts are live** |
 | `posts/*.js` | One file per post |
@@ -86,7 +86,7 @@ post({
 ### Other things to update
 - **까먹는 단어 / 틀리는 문법 / 단어 카드 / D-n / 진도 / 문법 레벨:** all come from `data/study.js`. Change the source (Anki, `progress/`, `weeks/`) and rerun `build_data.py`.
 - **단어 카드** shows up to 5 focus words: today's pins ranked by misses today → trouble → pin count (no pins → this week's most missed). To hand-pick them, write `progress/focus-words.txt` (first line today's date, then one word per line). The page has 한→영 / 영→한 (typed check), 🔊 (browser TTS), cf) pairs, Space/1/2 keys, and remembers "알아요" for the day in this browser.
-- **기분 / 날씨 / 써먹을 표현:** `data/today.js`, one entry per date in `days`. Every Korean line needs an `_en` line: it stays blurred until hover (or tap on a phone), or 영어 모두 보기.
+- **기분 / 날씨:** `data/today.js`, one entry per date in `days`. Every Korean line needs an `_en` line: it stays blurred until hover (or tap on a phone), or 영어 모두 보기.
 - **New category:** add it to `CATEGORIES` in `blog.js` and add a menu link in `index.html` (`#/category/키`).
 
 ---

@@ -27,6 +27,10 @@ Same as every other review block, no game wrapping (no story, hearts, boss or st
 - No `game` field in the GUI. In the terminal, the usual one-line feedback.
 - The test ends with the homework cards, then a summary (the 어제 실수 game runs before it, on the page).
 
+## 오늘의 패턴 (asked 2026-11-30)
+
+The test uses that day's Plan row in `progress/patterns.md` (two of the week's patterns) like any GUI session: every prompt carries `patterns`, the first has `"intro": true`, frames and model answers use them (korean-mentor `session.md` → 오늘의 패턴). Log uses; the weekly report adds one line: patterns this week, uses without the hint, newly owned.
+
 ## How it runs
 
 Same as a grammar session (`.claude/skills/korean-mentor/session.md`: prompt card, speak.sh + timer started before the card, say it → `.` → type it), with these differences:

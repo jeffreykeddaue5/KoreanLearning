@@ -73,6 +73,19 @@ Keep setup to a few lines on screen; don't show the files you read.
 
 **No warm-up** (removed 2026-11-25, asked by the user): the session goes straight into the questions.
 
+## 오늘의 패턴 (asked 2026-11-30)
+
+The user gets overwhelmed choosing how to answer and speaks best from what they've memorized, so **every answer in a session uses today's 1–2 patterns** from `progress/patterns.md` (the **Plan** row for today; no row → the newest row before today, and add today's row). Applies to every GUI block: grammar, review, weekend session, weekly test, lesson review.
+- **Questions:** pick or bend the week's questions so today's pattern fits the natural answer (follow-ups can change; keep the question bank's ids and history). Every answer, even when it's a stretch: memorizing is the goal.
+- **Answer shape:** one short direct answer + one pattern sentence (the bank's `shape`). That's the guide; more is fine but never needed.
+- **Format hint (`frame`)** = today's pattern fitted to this question (blanks labelled as usual). Never a different structure. With 2 patterns, alternate them and say which in the frame.
+- **Model answers, fixes and 💡** are written in today's pattern (the `better` side uses it). Fixes outside the pattern still get fixed, but the model sentence is the pattern one.
+- **Feedback:** `note` says `✔ pattern` / `pattern not used → <the pattern sentence>`.
+- **Logging:** one line per answer under **Uses** in patterns.md: `- MM-DD · P1 · ✔/✏️ · hint/no hint · sentence` (hint = the format hint was opened). 3 ✔ no-hint uses on different days → `status: owned <date>`.
+- **First prompt** carries `"intro": true` (gui-mode.md): the patterns big, with the shape and one example each. No separate setup screen.
+- **Tomorrow (end of every run):** if today's pattern isn't solid yet (fewer than 2 ✔ no-hint uses today), make tomorrow's Plan row repeat it; else keep the planned row. A second pattern joins only when the first was ✔ no-hint today. Owned patterns come back once a week (Tuesday test or a review day). The website shows tomorrow's row the next morning (rebuild + push).
+- **Adding patterns:** good 💡 lines, fixed mistakes (the right form), new grammar, homework and listening patterns go into the **Bank** (`### Pn · frame`, with meaning, shape, from, example, status). Only grammar and words the user knows.
+
 ## How to run it
 
 - Polite 해요체, short turns (1–2 sentences) so the user talks more than you.

@@ -266,3 +266,13 @@ button.link { border: none; background: none; color: var(--accent); text-decorat
 #story .me.star { border: 1px solid #f2c14e; }
 table.beat { margin: 4px 0 14px; border-collapse: collapse; }
 table.beat td { padding: 3px 14px 3px 0; }
+
+/* 오늘의 패턴 (2026-11-30) */
+.patBar { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.patBar span { background: var(--me); color: var(--accent); border-radius: 8px; padding: 3px 10px; font-size: 14px; }
+.patIntro { background: var(--me); border-radius: 10px; padding: 10px 14px; margin: 4px 0 12px; }
+.patIntro .head { color: var(--accent); font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+.patIntro .pat { margin: 6px 0 10px; }
+.patIntro .frame { font-size: 20px; }
+.patIntro .shape, .patIntro .ex { font-size: 15px; }
+.patIntro .note { font-size: 13px; color: var(--dim); }

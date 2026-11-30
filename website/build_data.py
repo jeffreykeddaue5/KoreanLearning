@@ -323,6 +323,38 @@ def snapshot(wk, pts, by_type):
     return [{"week": k, **v} for k, v in sorted(hist.items())]
 
 
+# ---------- 오늘의 패턴 (progress/patterns.md, since 2026-11-30) ----------
+def patterns():
+    """Plan (date → pattern ids), bank (id → frame, meaning, shape, examples, status, uses without hint)."""
+    f = ROOT / "progress/patterns.md"
+    if not f.exists():
+        return None
+    t = f.read_text()
+    plan = {}
+    for r in _table(t, "Plan"):
+        if len(r) > 1 and re.match(r"\d{4}-\d\d-\d\d", r[0]):
+            plan[r[0]] = re.findall(r"P\d+", r[1])
+    bank = {}
+    for m in re.finditer(r"^### (P\d+) · (.+?)\n(.*?)(?=^##|\Z)", t, re.M | re.S):
+        e = {"id": m[1], "frame": m[2].strip(), "meaning": "", "shape": "", "from": "", "examples": [], "status": "learning"}
+        for l in m[3].splitlines():
+            k = re.match(r"^- (meaning|shape|from|example|status): (.+)", l.strip())
+            if k:
+                if k[1] == "example":
+                    e["examples"].append(k[2].strip())
+                else:
+                    e[k[1]] = k[2].strip()
+        bank[m[1]] = e
+    uses = re.findall(r"^- (\d\d-\d\d|\d{4}-\d\d-\d\d) · (P\d+) · (✔|✏️) · (no hint|hint)", section(t, "Uses") or "", re.M)
+    for d, pid, res, hint in uses:
+        if pid in bank:
+            b = bank[pid]
+            b["used"] = b.get("used", 0) + 1
+            if res == "✔" and hint == "no hint":
+                b["no_hint"] = b.get("no_hint", 0) + 1
+    return {"plan": plan, "bank": bank}
+
+
 # ---------- daily mistakes (sessions/*.md) ----------
 def session_notes(txt):
     """'## 📝 세션 노트' blocks the GUI writes at its final page: one '### <title>' per session,
@@ -411,6 +443,7 @@ def main():
         "clips": clips(),
         "speaking": speaking(),
         "daily_mistakes": daily_mistakes(),
+        "patterns": patterns(),
         "anki": ak,
         "lessons": len(list((ROOT / "Homework").glob("[0-9][0-9]-*.md"))),
     }

@@ -101,6 +101,12 @@ check(sj.exists() and sj.stat().st_mtime >= newest[0], "website: study.js is new
 tj = Path("website/data/today.js").read_text() if Path("website/data/today.js").exists() else ""
 check(f'"{T}"' in tj, "website: today.js has an entry for today",
       "website: no today.js entry for today (website-update step 1: fill the week's list)")
+# 오늘의 패턴: tomorrow has a Plan row (2026-11-30)
+_pt = Path("progress/patterns.md").read_text() if Path("progress/patterns.md").exists() else ""
+_tm = (datetime.date.fromisoformat(T) + datetime.timedelta(days=1)).isoformat()
+check(f"| {_tm} |" in _pt, f"patterns: tomorrow ({_tm}) has a 오늘의 패턴 row",
+      f"patterns: no Plan row for {_tm} in progress/patterns.md → add one (session.md → 오늘의 패턴)")
+
 # 이번 주 회화: made on Monday, used Mon–Fri (2026-11-30)
 _d = datetime.date.fromisoformat(T)
 if _d.weekday() < 5:

@@ -1,0 +1,57 @@
+# Patterns (오늘의 패턴)
+
+1–2 sentence patterns a day. Every answer in that day's GUI session uses them (format hint, model answers, fixes), and the website's 오늘의 패턴 card shows them. Rules: `.claude/skills/korean-mentor/session.md` → **오늘의 패턴**. Started 2026-11-30.
+
+- Each pattern runs **2 days in a row**, then comes back a few days later (and in the weekly test).
+- A second pattern only joins once the first is easy.
+- **Owned (내 패턴):** used right **without the format hint** 3 times (on different days) → `status: owned <date>`; comes back once a week as a check.
+- Sources: homework, new grammar, due review, a fixed mistake (the right form), a 💡 line, listening patterns.
+
+## Plan
+Filled for Thu–Wed by lesson-intake; each korean-mentor run checks tomorrow's row at the end (repeat a pattern that isn't solid yet, else keep the plan).
+
+| Date | Patterns |
+|---|---|
+| 2026-12-01 | P1 · P2 |
+| 2026-12-02 | P1 · P2 |
+
+## Bank
+
+### P1 · 막상 ___(V)-아/어 봤더니 생각보다 ___(A)-더라고요
+- meaning: When I actually tried V, it turned out more A than I expected
+- shape: 네, ___(short answer). 막상 ___ 봤더니 생각보다 ___더라고요.
+- from: #57 -았/었더니 · 💡 Q4/Q5 (11-28, 11-29) · listening 계절
+- example: 막상 보기 시작했더니 생각보다 재미있더라고요.
+- example: 막상 가 봤더니 말차가 생각보다 훨씬 맛있더라고요.
+- status: learning
+
+### P2 · 보통 ___(V)-는데, 요즘은 ___(N)에도 도전하고 있어요
+- meaning: I usually do V, but these days I'm also trying N
+- shape: 보통 ___는데, 요즘은 ___에도 도전하고 있어요. (+ one line on how it's going)
+- from: 💡 Q6 (11-28) · habit → present (Q6 ✏️ 한데 → 하는데)
+- example: 보통 한국어를 공부하는데, 요즘은 3D 모델링에도 도전하고 있어요.
+- status: learning
+
+### P3 · ___(V)-느라고 ___(V)-지 못했어요 / 정신이 없었어요
+- meaning: I was busy doing V, so I couldn't do the other thing / I was swamped
+- shape: 요즘 좀 바빴어요. ___느라고 ___ 못 했어요.
+- from: #58 -느라(고) · Q2 (11-29) · 회화 11-30
+- example: 칠면조를 굽느라고 감자를 못 으깼어요.
+- status: learning
+
+### P4 · 원래는 ___(V)-기로 했는데, 다시 생각해 보니까 ___더라고요
+- meaning: I'd originally decided to V, but when I thought it over, …
+- shape: 원래는 ___기로 했는데, 다시 생각해 보니까 ___ 것 같더라고요. 그래서 ___기로 했어요.
+- from: #61 -기로 하다 · listening 계절 (opener) · Q1 (11-29)
+- example: 원래는 쇼핑하기로 했는데, 다시 생각해 보니까 가게가 너무 북적일 것 같더라고요.
+- status: learning
+
+### P5 · 그냥 ___(으)ㄹ 거라고 생각했는데 ___(으)ㄴ/는 거예요!
+- meaning: I thought it would just be …, but it turned out …! (story surprise)
+- shape: 그냥 ___ㄹ 거라고 생각했는데 진짜 ___는 거예요!
+- from: listening 계절 (story) · 회화 11-30
+- example: 그냥 그럴 거라고 생각했는데 진짜 맛있는 거예요!
+- status: learning
+
+## Uses
+One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.

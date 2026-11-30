@@ -30,10 +30,11 @@ Use that time as the answer's time for feedback, history lines and levels.
  "scene": "🍻🍻🍻 → 🌙3:00 → 🛏️", "speaker": "😵"}
 ```
 
+- `patterns` (**every prompt**, since 2026-11-30): today's 1–2 patterns from `progress/patterns.md` as `[{"frame": "막상 ___(V)-아/어 봤더니 생각보다 ___(A)-더라고요", "shape": "네, ___. 막상 ___ 봤더니 생각보다 ___더라고요.", "example": "막상 보기 시작했더니 생각보다 재미있더라고요."}]`. The page shows them as an always-visible bar. **The first prompt of a session adds `"intro": true`**: the page shows them big with the shape and example (the "how to answer" guide; the user says each example once). Rules in session.md → **오늘의 패턴**.
 - `label`: `Q8 · 3/8` (question id · turn/total); weekly test `Test n/7`, then `Homework n/5`.
 - `extra`: related forms or the explain-word's English gloss.
 - **Hints (asked 2026-11-24):** every prompt carries both, hidden behind two buttons the user opens only if needed. The point is to answer in Korean patterns instead of translating from English.
-  - `frame` (💬 Format): a whole-sentence frame made of natural chunks: an opener, the grammar point the question targets, a natural ending (막상, 은근히, 생각보다, 그냥, -더라고요, -거든요…). Blanks only for the user's own content, and **every blank says what goes in it** (asked 2026-11-24): `___(word)` for one word, `___(phrase)` for a few words or a clause, e.g. `여자친구가 ___(phrase) 삐질까 봐`, `여자친구가 ___(word)를 좋아해서`. The grammar and chunks stay written out. Only grammar and chunks the user already knows (progress/grammar.md, the week's listening patterns). E.g. `처음엔 그냥 ___(phrase)는데, 보다 보니까 은근히 ___(word)더라고요.`
+  - `frame` (💬 Format): **today's pattern fitted to this question** (session.md → 오늘의 패턴; never a different structure). A whole-sentence frame made of natural chunks: an opener, the grammar point the question targets, a natural ending (막상, 은근히, 생각보다, 그냥, -더라고요, -거든요…). Blanks only for the user's own content, and **every blank says what goes in it** (asked 2026-11-24): `___(word)` for one word, `___(phrase)` for a few words or a clause, e.g. `여자친구가 ___(phrase) 삐질까 봐`, `여자친구가 ___(word)를 좋아해서`. The grammar and chunks stay written out. Only grammar and chunks the user already knows (progress/grammar.md, the week's listening patterns). E.g. `처음엔 그냥 ___(phrase)는데, 보다 보니까 은근히 ___(word)더라고요.`
   - `trap` (🔁 Past mistake): the one item from `progress/mistakes.md` this question is most likely to trigger (Recurring first, then Practice; e.g. a past-trip question → the tense item), as the user's own old sentence → the fix, `why` in English, `date` MM-DD. `null` when nothing fits.
   - Every block gets both hints: grammar, review, the weekly test (since 2026-11-25; no `game` field any more), and lesson review.
 - `scene`: 2–6 emoji (plus a short number or time if needed) that show the situation without giving away the Korean words. `speaker`: one face for the person talking (😆 😮 😢 🤔 😴 🥶 😵 🙂).
@@ -65,6 +66,7 @@ Same cards as above, one `prompt` per item **with both hints** (`frame` and `tra
 
 ```gui
 {"type": "summary", "rows": [{"q": "Q1 주말에 뭐 했어요?", "then": "1:02 ✔", "now": "0:28 ✔"}],
+ "patterns": [{"frame": "막상 ___ 봤더니 생각보다 ___더라고요", "used": "5/6 · 3 without the hint"}],
  "avg": "1:12 → 0:38", "first_try": "6/8", "smooth": 2,
  "keep": ["미국 곱창이랑 비교하면 한국 곱창이 훨씬 맛있어요."], "next": "실력 vs 솜씨"}
 ```

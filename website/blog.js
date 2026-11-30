@@ -268,6 +268,26 @@ function fillWeather() {
   });
 }
 
+// 오늘의 패턴 (S.patterns from progress/patterns.md, 2026-11-30): today's 1–2 patterns, else the next planned day
+function patternDay() {
+  const P = S.patterns;
+  if (!P || !P.plan) return null;
+  const today = ymd(new Date());
+  const date = P.plan[today] ? today : Object.keys(P.plan).filter((d) => d > today).sort()[0];
+  if (!date) return null;
+  return { date, isToday: date === today, list: P.plan[date].map((id) => P.bank[id]).filter(Boolean) };
+}
+const ownedMark = (b) => /^owned/.test(b.status || "") ? "내 패턴 ✓" : `힌트 없이 ${Math.min(b.no_hint || 0, 3)}/3`;
+function patternBox(b) {
+  return `
+    <div class="pattern">
+      ${ko(b.frame, b.meaning, "big-phrase")}
+      ${b.shape ? `<h4>이렇게 대답해요</h4><p class="pat-shape">${esc(b.shape)}</p>` : ""}
+      ${b.examples.length ? `<h4>예</h4>${b.examples.map((x) => `<p class="example">${esc(x)}</p>`).join("")}` : ""}
+      <p class="small">${esc(b.from || "")} · ${ownedMark(b)}</p>
+    </div>`;
+}
+
 function grammarOf(p) {
   return p && p.grammar ? (S.grammar || []).find((x) => x.n === p.grammar) || { n: p.grammar, point: "" } : null;
 }
@@ -276,15 +296,15 @@ function grammarOf(p) {
 function todayLink() {
   const d = todayEntry();
   const m = d && d.mood;
-  const p = d && d.phrase;
+  const pd = patternDay();
   const peek = [
-    p ? `「${esc(p.text)}」` : "",
+    pd && pd.list[0] ? `「${esc(pd.list[0].frame)}」` : "",
     m ? `${esc(m.face)} ${esc(m.word)}` : "",
     `<span id="peek-weather">…</span>`,
   ].filter(Boolean).join(" · ");
   return `
     <a class="box today-link ac-orange" href="#/today">
-      <div class="box-title">▼ 오늘 <span class="title-link">표현 · 기분 · 날씨 »</span></div>
+      <div class="box-title">▼ 오늘 <span class="title-link">패턴 · 기분 · 날씨 »</span></div>
       <div class="box-body"><p class="today-peek">${peek}</p></div>
     </a>`;
 }
@@ -306,23 +326,12 @@ function weekDates() {
 function viewToday() {
   const d = todayEntry();
   const m = d && d.mood;
-  const p = d && d.phrase;
-  const g = grammarOf(p);
+  const pd = patternDay();
 
-  const phraseHtml = p ? `
+  const phraseHtml = pd ? `
     <div class="box ac-orange">
-      <div class="box-title">▼ 써먹을 표현</div>
-      <div class="box-body today-phrase">
-        ${ko(`「${p.text}」`, p.text_en, "big-phrase")}
-        ${g ? `<p class="gram-chip"><span>오늘의 문법</span> <a href="#/grammar/${g.n}">#${g.n} ${esc(g.point)}</a></p>` : ""}
-        ${p.example ? `<h4>이렇게 말해 봐요</h4>${koPlain(p.example, p.example_en, "example")}` : ""}
-        <h4>언제 써요?</h4>
-        ${koPlain(p.when, p.when_en)}
-        <h4>이렇게 고쳐요</h4>
-        ${koPlain(p.fix, p.fix_en, "fix")}
-        <h4>기억하기</h4>
-        ${koPlain(p.tip, p.tip_en)}
-      </div>
+      <div class="box-title">▼ ${pd.isToday ? "오늘의 패턴" : `다음 패턴 · ${dayLabel(pd.date)}`} <span class="small">· 오늘 GUI 대답은 전부 이 패턴으로</span></div>
+      <div class="box-body today-phrase">${pd.list.map(patternBox).join("")}</div>
     </div>` : "";
 
   const moodHtml = m ? `
@@ -341,16 +350,10 @@ function viewToday() {
       <div class="box-body today-center" id="today-weather"><p class="small">불러오는 중...</p></div>
     </div>`;
 
-  const days = allDays();
-  const rows = weekDates().map((date) => {
-    const x = days[date].phrase || {};
-    const gx = grammarOf(x);
-    return `<tr class="${d && date === d.date ? "today" : ""}">
-      <th>${dayLabel(date)}</th>
-      <td>「${esc(x.text || "")}」</td>
-      <td class="small">${gx ? `<a href="#/grammar/${gx.n}">#${gx.n} ${esc(gx.point)}</a>` : ""}</td>
-    </tr>`;
-  }).join("");
+  const P = S.patterns || { plan: {}, bank: {} };
+  const rows = Object.keys(P.plan || {}).sort().slice(-7).map((date) => `<tr class="${date === ymd(new Date()) ? "today" : ""}">
+      <th>${dayLabel(date)}</th><td>${P.plan[date].map((id) => `「${esc((P.bank[id] || {}).frame || id)}」`).join("<br>")}</td></tr>`).join("");
+  const owned = Object.values(P.bank || {}).filter((b) => /^owned/.test(b.status || ""));
 
   return {
     title: "오늘",
@@ -361,9 +364,10 @@ function viewToday() {
         ${phraseHtml}
         <div class="today-pair">${moodHtml}${weatherHtml}</div>
         ${rows ? `<div class="box ac-orange">
-          <div class="box-title">▼ 이번 주 표현 <a class="title-link" href="#/phrases">지난 표현 »</a></div>
+          <div class="box-title">▼ 패턴 계획</div>
           <div class="box-body">
             <table class="sched today-week">${rows}</table>
+            <p class="small">내 패턴 (힌트 없이 3번): ${owned.length ? owned.map((b) => `「${esc(b.frame)}」`).join(" · ") : "아직 없어요"}</p>
           </div>
         </div>` : ""}
         <p class="today-foot small">
@@ -381,49 +385,6 @@ function viewToday() {
 
       fillWeather();
     },
-  };
-}
-
-// 지난 표현 (#/phrases): 오늘 전 날짜의 표현을 최신 순으로. 누르면 펼쳐진다.
-function viewPhrases() {
-  const today = ymd(new Date());
-  const days = allDays();
-  const dates = Object.keys(days).filter((x) => x < today).sort().reverse();
-  const items = dates.map((date) => {
-    const p = days[date].phrase || {};
-    const m = days[date].mood;
-    const g = grammarOf(p);
-    return `
-      <details class="past-item">
-        <summary><span class="past-date">${dayLabel(date)}</span> 「${esc(p.text || "")}」
-          ${g ? `<span class="small">#${g.n} ${esc(g.point)}</span>` : ""}</summary>
-        <div class="past-body today-phrase">
-          ${ko(p.text, p.text_en, "small")}
-          ${g ? `<p class="small">문법: <a href="#/grammar/${g.n}">#${g.n} ${esc(g.point)}</a></p>` : ""}
-          ${p.example ? `<h4>이렇게 말해 봐요</h4>${koPlain(p.example, p.example_en, "example")}` : ""}
-          <h4>언제 써요?</h4>${koPlain(p.when, p.when_en)}
-          <h4>이렇게 고쳐요</h4>${koPlain(p.fix, p.fix_en, "fix")}
-          <h4>기억하기</h4>${koPlain(p.tip, p.tip_en)}
-          ${m ? `<h4>그날의 기분</h4>${koPlain(`${m.face} ${m.word}`, m.meaning)}` : ""}
-        </div>
-      </details>`;
-  }).join("");
-
-  const inDays = new Set(Object.values(days).map((x) => x.phrase && x.phrase.text));
-  const older = (((typeof TODAY !== "undefined" && TODAY.past) || {}).phrase || []).filter((t) => !inDays.has(t));
-
-  return {
-    title: "지난 표현",
-    html: `
-      <div class="today-page">
-        <div class="box ac-orange">
-          <div class="box-title">▼ 지난 표현 (${dates.length}) <a class="title-link" href="#/today">오늘 »</a></div>
-          <div class="box-body">
-            ${items || `<p class="small">아직 지난 표현이 없어요.</p>`}
-            ${older.length ? `<h4>예전 표현</h4><ul class="older">${older.map((t) => `<li>「${esc(t)}」</li>`).join("")}</ul>` : ""}
-          </div>
-        </div>
-      </div>`,
   };
 }
 
@@ -538,16 +499,16 @@ function weekGlance() {
     </section>`;
 }
 
-// 읽을 것: 써먹을 표현 · 오늘의 회화 · 어제 실수 (짧게)
+// 읽을 것: 오늘의 패턴 · 이번 주 회화 · 어제 실수 (짧게)
 function todayPhraseCard() {
-  const d = todayEntry();
-  const p = d && d.phrase;
-  const m = d && d.mood;
-  if (!p) return todayLink();
+  const pd = patternDay();
+  const m = (todayEntry() || {}).mood;
+  if (!pd || !pd.list.length) return todayLink();
   return `
     <a class="box today-link ac-orange" href="#/today">
-      <div class="box-title">▼ 써먹을 표현 <span class="title-link">#${p.grammar} · 기분 · 날씨 »</span></div>
-      <div class="box-body"><p class="today-peek"><b>${esc(p.text)}</b></p><p class="small">${esc(p.text_en || "")}${m ? ` · 기분: ${esc(m.word)}` : ""}</p></div>
+      <div class="box-title">▼ ${pd.isToday ? "오늘의 패턴" : `다음 패턴 · ${dayLabel(pd.date)}`} <span class="title-link">예 · 기분 · 날씨 »</span></div>
+      <div class="box-body">${pd.list.map((b) => `<p class="today-peek"><b>${esc(b.frame)}</b></p><p class="small">${esc(b.examples[0] || b.meaning)}</p>`).join("")}
+        ${m ? `<p class="small">기분: ${esc(m.word)}</p>` : ""}</div>
     </a>`;
 }
 
@@ -1362,7 +1323,6 @@ function route() {
     cards: viewCards,
     week: viewWeek,
     today: viewToday,
-    phrases: viewPhrases,
     mistakes: viewMistakes,
     grammar: () => viewGrammar(param),
     listening: () => viewListening(param),

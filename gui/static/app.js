@@ -339,6 +339,17 @@ const shownKo = (text) => `<p class="ko shown" data-hide="ko" title="Hide the Ko
 // The Korean line starts covered (listening first); `used` remembers what was opened on this question.
 // Hints: `frame` (format to answer with; old `hint` field as a fallback) and `trap` (a past mistake).
 const speakerBtn = (text, title) => `<button class="replay" data-say="${attr(text)}" aria-label="${attr(title)}" title="${attr(title)}">${ICON.speaker}</button>`;
+// 오늘의 패턴 (2026-11-30): `patterns` = today's 1–2 [{frame, shape, example}], always visible as a bar;
+// `intro: true` (first prompt) shows them big with the answer shape and "say each once".
+function patternHtml(b) {
+  const ps = b.patterns || [];
+  if (!ps.length) return "";
+  if (b.intro) return `<div class="patIntro"><div class="head">Today's pattern${ps.length > 1 ? "s" : ""}: answer every question with ${ps.length > 1 ? "one of these" : "this"}</div>
+      ${ps.map((x) => `<div class="pat"><div class="frame">${esc(x.frame)} ${speakerBtn(x.example || "", "Hear the example")}</div>
+        ${x.shape ? `<div class="shape">Answer shape: ${esc(x.shape)}</div>` : ""}${x.example ? `<div class="ex">예) ${esc(x.example)}</div>` : ""}</div>`).join("")}
+      <div class="note">Say each example out loud once, then answer.</div></div>`;
+  return `<div class="patBar">${ps.map((x) => `<span>${esc(x.frame)}</span>`).join("")}</div>`;
+}
 function promptHtml(b, label, used) {
   used = used || {};
   const frame = b.frame || b.hint || "";
@@ -355,6 +366,7 @@ function promptHtml(b, label, used) {
       ${trap ? `<button class="trap${used.trapOpen ? " on" : ""}" data-hint="trap" aria-expanded="${!!used.trapOpen}">${ICON.trap} Past mistake <kbd>Alt 2</kbd></button>` : ""}
     </div>${frame ? frameBox : ""}${trapBox}` : "";
   return `<div class="label">${esc(label || b.label || "")}</div>
+    ${patternHtml(b)}
     <div class="koRow">${ko} ${speakerBtn(b.ko || "", "Play the question again (Alt+P)")}</div>
     ${b.word ? `<div class="word">단어: <b>${esc(b.word)}</b> — ${esc(b.gloss || "")}${b.extra ? ` <span class="dim">· ${esc(b.extra)}</span>` : ""}</div>` : ""}
     ${hints}`;
@@ -407,6 +419,7 @@ function summaryHtml(b) {
       <div class="tile"><div class="k">Hints used</div><div class="v">${frames} format · ${traps} mistake</div></div>
     </div>
     <div class="label">Then → now</div><div style="overflow-x:auto"><table>${rows}</table></div>
+    ${(b.patterns || []).length ? `<div class="label">Today's patterns</div>${b.patterns.map((x) => `<p><b>${esc(x.frame)}</b> <span class="dim">· ${esc(x.used || "")}</span></p>`).join("")}` : ""}
     ${b.smooth != null ? `<p class="dim">Smooth this week: ${b.smooth}</p>` : ""}
     ${(b.keep || []).map((k) => `<p>Keep: <b>${esc(k)}</b></p>`).join("")}
     ${b.next ? `<p class="dim">Next time: ${esc(b.next)}</p>` : ""}`;
