@@ -825,7 +825,7 @@ function viewCards(deck = "") {
   const isToday = focus.date === ymd(new Date());
   const title = isPinned ? `📌 고정한 단어 (${pw.days}일)` : isToday ? "오늘의 단어" : `${normDate(focus.date)} 단어`;
   const tabs = `<p class="deck-tabs"><a href="#/cards" class="${isPinned ? "" : "on"}">오늘 집중 ${today5.words.length}</a>
-    <a href="#/cards/pinned" class="${isPinned ? "on" : ""}">📌 고정한 단어 ${pw.words.length} <span class="small">(${pw.days}일)</span></a></p>`;
+    <a href="#/cards/pinned" class="${isPinned ? "on" : ""}">📌 고정한 단어 top ${pw.words.length} <span class="small">(${pw.days}일)</span></a></p>`;
   return {
     title,
     html: `
