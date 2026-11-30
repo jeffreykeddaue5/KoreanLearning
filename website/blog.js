@@ -815,16 +815,23 @@ function speakKo(text) {
   speechSynthesis.speak(u);
 }
 
-function viewCards() {
+// deck "" = 오늘 집중 (최대 5개) · "pinned" = 📌 최근 7일 동안 고정한 단어 전부 (asked 2026-11-30)
+function viewCards(deck = "") {
   const fallback = { date: pinnedWords.date, words: pinnedWords.words };
-  const focus = (S.anki && S.anki.focus && S.anki.focus.words.length) ? S.anki.focus : fallback;
+  const today5 = (S.anki && S.anki.focus && S.anki.focus.words.length) ? S.anki.focus : fallback;
+  const pw = (S.anki && S.anki.pinned_week) || { date: "", days: 7, words: [] };
+  const isPinned = deck === "pinned";
+  const focus = isPinned ? pw : today5;
   const isToday = focus.date === ymd(new Date());
-  const title = isToday ? "오늘의 단어" : `${normDate(focus.date)} 단어`;
+  const title = isPinned ? `📌 고정한 단어 (${pw.days}일)` : isToday ? "오늘의 단어" : `${normDate(focus.date)} 단어`;
+  const tabs = `<p class="deck-tabs"><a href="#/cards" class="${isPinned ? "" : "on"}">오늘 집중 ${today5.words.length}</a>
+    <a href="#/cards/pinned" class="${isPinned ? "on" : ""}">📌 고정한 단어 ${pw.words.length} <span class="small">(${pw.days}일)</span></a></p>`;
   return {
     title,
     html: `
+      ${tabs}
       <div class="box ac-green">
-        <div class="box-title">▣ ${title} · 집중 ${focus.words.length}개</div>
+        <div class="box-title">▣ ${title} · ${isPinned ? "많이 고정한 순" : "집중"} ${focus.words.length}개</div>
         <div class="box-body">
           <div class="card-top">
             <div class="card-mode" role="group" aria-label="방향">
@@ -851,7 +858,7 @@ function viewCards() {
       const card = $c("card"), count = $c("card-count"), grade = $c("card-grade");
       const typeForm = $c("card-type"), input = $c("card-input");
       const total = focus.words.length;
-      const knownKey = "cards-known";
+      const knownKey = isPinned ? "cards-known-pinned" : "cards-known";
       let mode = cardStore.get("cards-mode", "ko");
       let queue, flipped, typed;
 
@@ -863,7 +870,7 @@ function viewCards() {
 
       function badges(w) {
         const b = [];
-        if (w.again) b.push(`<span class="badge bad">✕${w.again} 오늘 틀림</span>`);
+        if (w.again) b.push(`<span class="badge bad">✕${w.again} ${isPinned ? "이번 주" : "오늘"} 틀림</span>`);
         if (w.trouble) b.push(`<span class="badge warn">trouble</span>`);
         if (w.pins > 1) b.push(`<span class="badge">📌${w.pins}</span>`);
         return b.length ? `<span class="card-badges">${b.join("")}</span>` : "";
@@ -1320,7 +1327,7 @@ function route() {
     category: () => viewCategory(param),
     tag: () => viewTag(param),
     post: () => viewPost(param),
-    cards: viewCards,
+    cards: () => viewCards(param),
     week: viewWeek,
     today: viewToday,
     mistakes: viewMistakes,
@@ -1339,6 +1346,7 @@ function route() {
   let current = view ? `#/${view}${arg ? "/" + arg : ""}` : "#/";
   if (view === "grammar") current = "#/grammar";
   if (view === "listening") current = "#/listening";
+  if (view === "cards") current = "#/cards";
   if (view === "post") {
     const p = allPosts.find((x) => x.id === param);
     if (p) current = `#/category/${p.category}`;

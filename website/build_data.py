@@ -269,7 +269,19 @@ def anki():
     trouble = [w["word"] for w in A.tagged(A.T1)]
     return {"streak": streak, "reviewed_today": reviewed, "notes": db.execute("select count(*) from notes").fetchone()[0],
             "pinned": {"date": date.today().isoformat(), "words": pins}, "forgotten": forgot, "trouble": trouble,
-            "focus": focus(A)}
+            "focus": focus(A), "pinned_week": pinned_week(A)}
+
+
+def pinned_week(A, days=7):
+    """📌 고정한 단어 deck on the cards page (asked 2026-11-30): every word pinned in the last 7 days,
+    most pins first, then most misses in those days."""
+    out = []
+    for w in A.pinned(days):
+        cf = re.search(r"cf\)\s*(.+)$", w.get("note", ""))
+        out.append({"word": w["word"], "meaning": w["meaning"], "example": w["example"], "translation": w["translation"],
+                    "cf": cf.group(1).strip() if cf else "", "again": w.get("again", 0), "pins": w.get("pins", 0),
+                    "trouble": A.T1 in w.get("tags", []), "source": "pinned"})
+    return {"date": date.today().isoformat(), "days": days, "words": out}
 
 
 # ---------- 단어 카드: 오늘 집중할 단어 (최대 FOCUS_N개) ----------
