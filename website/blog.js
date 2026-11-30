@@ -3,7 +3,7 @@ const CATEGORIES = {
   // daily: { name: "일상", color: "yellow" },  // 일상 숨김 (2026-11-18)
   lesson: { name: "수업", color: "blue" },
   // article: { name: "기사", color: "orange" },  // 기사 숨김 → 오늘의 회화 (2026-11-19)
-  conversation: { name: "회화", color: "orange" },  // 네이버 오늘의 회화 (fetch_conversation.py, 2026-11-19)
+  conversation: { name: "회화", color: "orange" },  // 이번 주 회화: our own, every Monday (make_conversation.py, 2026-11-30)
   podcast: { name: "팟캐스트 노트", color: "green" },  // 주간 팟캐스트 노트 (2026-11-24)
   // weekly: { name: "주간 정리", color: "green" },  // 주간 정리 숨김 → 오늘의 실수 (2026-11-18)
 };
@@ -86,7 +86,16 @@ function renderBlock(b) {
       <li>${l.src ? `<button class="play" data-src="${l.src.join(" ")}" title="듣기">▶</button>` : ""}
         <span class="line-text"><span>${l.who ? `<span class="who">${escapeHtml(l.who)}</span>` : ""}<span class="ko">${escapeHtml(l.ko)}</span></span>
         ${l.en ? `<span class="en" title="눌러서 번역 보기">${escapeHtml(l.en)}</span>` : ""}</span></li>`;
-    return `<ul class="lines">${b.lines.map(row).join("")}</ul>`;
+    const list = `<ul class="lines">${b.lines.map(row).join("")}</ul>`;
+    // hide: true → 한국어 숨기기 button (ladder step 2), Korean blurred until tapped
+    return b.hide ? `<p class="hide-tools"><button type="button" class="ko-toggle">한국어 숨기기</button></p>${list}` : list;
+  }
+  // ladder: Mon–Fri steps of the week's 회화, today's step highlighted (read-only)
+  if (b.ladder) {
+    const today = ymd(new Date());
+    return `<ol class="ladder">${b.ladder.map((s) => `
+      <li class="${s.date === today ? "ld-today" : s.date < today ? "ld-past" : ""}"><b>${s.day} · ${s.step}단계 ${escapeHtml(s.name)}</b>${s.date === today ? " <span class=\"small\">· 오늘</span>" : ""}
+        <span class="small">${escapeHtml(s.do)}</span></li>`).join("")}</ol>`;
   }
   if (b.youtube) {
     return figure(
@@ -447,7 +456,7 @@ const BLOCK_KO = [
   [/^weekly test|^weekly check/i, "주간 테스트", "grammar"], [/^grammar/i, "문법", "grammar"],
   [/^mistakes drill/i, "실수 연습", "grammar"], [/^listening/i, "듣기", "listen"],
   [/^podcast/i, "녹음 · 팟캐스트", "record"], [/^recording/i, "녹음", "record"],
-  [/^회화 recording/i, "회화 녹음", "record"], [/^homework/i, "숙제", "grammar"],
+  [/^회화$/, "회화", "talk"], [/^homework/i, "숙제", "grammar"],
 ];
 const STATE_MARK = { done: "✓", todo: "○", skip: "–", note: "·" };
 // "podcast v1: my month + weekend plans (1–2 min) 🖥️" → {label, detail, cat, short}
@@ -468,6 +477,7 @@ function blockInfo(b) {
 // 표 칸용 아주 짧은 이름
 function shortKo(head, s) {
   if (/^recording/i.test(head)) return "1분 메모";
+  if (/^회화/.test(head)) return /new/i.test(s) ? "새 회화" : s.replace(/step (\d)/i, "$1단계");
   if (/^weekly test|^weekly check/i.test(head)) return "테스트";
   if (/^lesson review/i.test(head)) return "수업 복습";
   if (/^mistakes drill/i.test(head)) return "실수 연습";
@@ -513,10 +523,10 @@ function weekGlance() {
   const sched = (S.week && S.week.schedule) || [];
   if (!sched.length) return "";
   const today = ymd(new Date());
-  const cats = [["anki", "Anki"], ["grammar", "문법"], ["listen", "듣기"], ["record", "녹음"]];
+  const cats = [["anki", "Anki"], ["grammar", "문법"], ["listen", "듣기"], ["record", "녹음"], ["talk", "회화"]];
   const head = sched.map((r) => `<th class="${r.date === today ? "wg-today" : ""}">${"일월화수목금토"[new Date(r.date + "T00:00").getDay()]} ${r.date.slice(5).replace("-", "/")}${r.date === today ? " · 오늘" : ""}${r.blocks.some((b) => /^lesson \d/.test(b.text)) ? " · 수업" : ""}</th>`).join("");
   const body = cats.map(([key, name]) => `<tr><th class="wg-cat">${name}</th>${sched.map((r) => {
-    const bs = realBlocks(r).map(blockInfo).filter((b) => b.cat === key && !(key === "record" && b.label === "회화 녹음"));
+    const bs = realBlocks(r).map(blockInfo).filter((b) => b.cat === key);
     const cell = bs.map((b) => `<span class="wg-${b.state}${b.optional ? " wg-opt" : ""}">${STATE_MARK[b.state]} ${esc(key === "anki" ? (b.optional ? "선택" : "") : (b.label.match(/\b(v\d)\b/) || [])[1] || b.short)}</span>`).join("<br>");
     return `<td class="${r.date === today ? "wg-today" : ""}">${cell || '<span class="wg-none">–</span>'}</td>`;
   }).join("")}</tr>`).join("");
@@ -524,7 +534,7 @@ function weekGlance() {
     <section class="box ac-blue">
       <div class="box-title">▣ 이번 주 한눈에 <span class="small">· ✓ 끝 · ○ 남음 · – 없음</span> <a class="title-link" href="#/week">계획 »</a></div>
       <div class="box-body wg-wrap"><table class="wg">${"<tr><th></th>" + head + "</tr>" + body}</table>
-        <p class="small">회화 녹음은 월–목 선택이라 표에 안 넣어요.</p></div>
+</div>
     </section>`;
 }
 
@@ -557,7 +567,7 @@ function viewHome() {
 
   html += sectionHead("지난 글", "");
   for (const [key, cat] of Object.entries(CATEGORIES)) {
-    const inCat = posts.filter((p) => p.category === key && p !== lesson && !(key === "conversation" && p.date === today));
+    const inCat = posts.filter((p) => p.category === key && p !== lesson && !(key === "conversation" && p === posts.find((x) => x.category === "conversation")));
     const more = `<p class="all"><a href="#/category/${key}">→ 전체 보기 (${posts.filter((p) => p.category === key).length})</a></p>`;
     html += listBox(`▣ ${cat.name}`, inCat.slice(0, HOME_POSTS_PER_CATEGORY), more, acOf(key), true);
   }
@@ -598,14 +608,15 @@ function pinnedBox() {
     </section>`;
 }
 
-// 오늘의 회화 (없으면 가장 최근 회화)
+// 이번 주 회화 (월요일에 새로, 월–금 녹음) + 오늘 단계
 function todayArticle(posts) {
   const p = posts.find((x) => x.category === "conversation");
   if (!p) return "";
-  const isToday = normDate(p.date) === normDate(ymd(new Date()));
+  const ladder = ((p.content || []).find((b) => b.ladder) || {}).ladder || [];
+  const step = ladder.find((s) => s.date === ymd(new Date()));
   return `
     <a class="box today-link ${acOf("conversation")}" href="#/post/${p.id}">
-      <div class="box-title">▼ ${isToday ? "오늘의 회화" : "최근 회화"} <span class="title-link">${esc((p.tags || [])[0] || "")} · 듣기 »</span></div>
+      <div class="box-title">▼ 이번 주 회화${step ? ` · 오늘 ${step.step}단계 ${esc(step.name)}` : ""} <span class="title-link">${esc((p.tags || [])[0] || "")} · 듣기 »</span></div>
       <div class="box-body"><p class="today-peek"><b>${p.title}</b></p><p class="small">${esc(p.summary || "")}</p></div>
     </a>`;
 }
@@ -1398,6 +1409,15 @@ linePlayer.addEventListener("ended", () => playingBtn && playingBtn.classList.re
 document.addEventListener("click", (e) => {
   const en = e.target.closest(".lines .en");
   if (en) { en.classList.toggle("show"); return; }
+  const tog = e.target.closest("button.ko-toggle");
+  if (tog) {
+    const ul = tog.parentElement.nextElementSibling;
+    const on = ul.classList.toggle("ko-hidden");
+    tog.textContent = on ? "한국어 보기" : "한국어 숨기기";
+    return;
+  }
+  const ko = e.target.closest(".lines.ko-hidden .ko");
+  if (ko) { ko.classList.toggle("show"); return; }
   const btn = e.target.closest("button.play");
   if (!btn) return;
   const srcs = btn.dataset.src.split(" ");

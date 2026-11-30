@@ -387,7 +387,7 @@ a.today-link:hover .box-title { filter: brightness(1.08); }
 .today-week th { white-space: nowrap; width: 1%; }
 .today-stale { margin: 0 0 6px !important; }
 .today-foot { margin-top: 4px !important; }
-.en-toggle {
+.en-toggle, .ko-toggle {
   font-family: var(--font-ko); font-size: 12px; cursor: pointer; margin-right: 6px;
   background: var(--deep); color: var(--text); border: 1px solid var(--line); padding: 2px 8px;
 }
@@ -789,3 +789,12 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .pat-clip i { color: var(--dim); }
 .pat-kind { margin: 12px 0 2px; font-size: 13px; font-weight: bold; color: var(--accent-text); }
 .pat-kind:first-child { margin-top: 0; }
+
+/* 이번 주 회화 (2026-11-30): ladder + 한국어 숨기기 */
+.post-content ol.ladder { list-style: none; padding: 0; margin: 0 0 12px; }
+.post-content ol.ladder li { padding: 6px 8px; border-left: 3px solid var(--line); margin: 4px 0; display: flex; flex-direction: column; gap: 2px; }
+.post-content ol.ladder li.ld-past { opacity: 0.55; }
+.post-content ol.ladder li.ld-today { border-left-color: var(--orange, #e8833a); background: rgba(232, 131, 58, 0.08); }
+.post-content .hide-tools { margin: 4px 0; }
+.post-content .lines.ko-hidden .ko { filter: blur(6px); cursor: pointer; transition: filter 0.15s; }
+.post-content .lines.ko-hidden .ko.show { filter: none; }

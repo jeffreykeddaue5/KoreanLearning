@@ -26,7 +26,7 @@ Say **그만** to stop; the next run picks up at the next block. Prompts are in 
 | Mon | Anki · listening 4 (shadowing) · **podcast v1** on my own (my weekend answers as one story, 3 min+) + 일상 post |
 | Tue | Anki · **weekly test** (fun mode: one story with the tutor, no hints, boss round, homework sentences as ★ lines, + podcast unsure sentences) · podcast v2 |
 
-Optional every day: 회화 recording (memorize the day's Naver 오늘의 회화 and record it). One loop a week: questions → podcast → test → lesson.
+Mon–Fri: 회화 — a new 6-line conversation every Monday (own audio, from the week's grammar + listening patterns), recorded daily with a ladder (shadow → Korean hidden → English only → role play → make it yours). One loop a week: questions → podcast → test → lesson.
 
 Every 4th week is light: no new grammar. Grammar points have levels 0–5 with spaced review (1 → 3 → 7 → 14 → 30 → 60 days); only the weekly check promotes to 3+.
 
@@ -58,7 +58,7 @@ Every 4th week is light: no new grammar. Grammar points have levels 0–5 with s
 | `pinned-words` | Drill on the week's pinned Anki words |
 | `anki-vocab` | 70 conversational words a week as a CSV for Anki |
 | `daily-update` | Website: rebuilds `website/data/study.js` after **every** korean-mentor session (gold rule; the GUI server also rebuilds after each turn) |
-| `website-update` | Website: the weekly 오늘 list (써먹을 표현, mood), post formats, 오늘의 회화 fetch |
+| `website-update` | Website: the weekly 오늘 list (써먹을 표현, mood), post formats |
 | `daily-article` | Website: a 기사 post built from my grammar and mistakes, only on request |
 | `gui/` | Browser GUI for the timed blocks (`gui/start.sh`, design in `gui/DESIGN.md`), plus the 🎮 어제 실수 game: yesterday's `progress/daily/` rows as a 2-round quiz, no Claude needed |
 | `_shared/daily-mistakes.md` | Every block logs every fix and 💡 to `progress/daily/<date>.md` with an example sentence (website 오늘의 실수: cards grouped by type/kind, GUI 세션 노트 folded) |

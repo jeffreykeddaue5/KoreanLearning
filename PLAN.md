@@ -14,7 +14,7 @@
 | **Mon** | 2–2.5 h | Anki · listening: shadowing + final % · **podcast v1** on my own (weekend answers linked into one story) + 일상 post |
 | **Tue** | 1.5 h | Anki · **weekly test** (the week's questions, no hints) + podcast unsure sentences · homework (feedback right away) · podcast v2 |
 
-Optional daily: 회화 recording. Since 2026-11-18 one loop a week: questions (Thu–Sun) → podcast (Mon–Wed) → test (Tue) → lesson.
+Mon–Fri: 회화 (one conversation a week, recorded daily, ladder steps 1–5). Since 2026-11-18 one loop a week: questions (Thu–Sun) → podcast (Mon–Wed) → test (Tue) → lesson.
 
 - Every 4th week is a **light week**: no new grammar, review the month's 8 points, longer podcast.
 - Missed days don't pile up: the next day folds in the due reviews.

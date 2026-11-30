@@ -5,13 +5,13 @@ description: Updates the Korean blog in website/ — the weekly list for the 오
 
 # Website update
 
-The site is in `website/` (see `website/notes.md`). Posts are one JS file each in `website/posts/`, listed in `website/posts/list.js`. Categories: `lesson` 수업 · `weekly` 주간 정리 · `daily` 일상 · `conversation` 회화 (from `fetch_conversation.py`) · `article` 기사 (daily-article skill, on request). · `podcast` 팟캐스트 노트 (menu group 매일): notes for every recording, two posts a week: `<date>-podcast-week-<MM-DD>.js` (podcast v1–v4, speaking skill) and `<date>-memo-week-<MM-DD>.js` (1-min voice memos, korean-mentor), each updated in place, never one post per day (2026-11-28). (대화 was removed on 2026-11-06.) There is **no** per-session post: a normal study day only changes the panels.
+The site is in `website/` (see `website/notes.md`). Posts are one JS file each in `website/posts/`, listed in `website/posts/list.js`. Categories: `lesson` 수업 · `weekly` 주간 정리 · `daily` 일상 · `conversation` 회화 (이번 주 회화: korean-mentor makes it on Monday with `make_conversation.py`) · `article` 기사 (daily-article skill, on request). · `podcast` 팟캐스트 노트 (menu group 매일): notes for every recording, two posts a week: `<date>-podcast-week-<MM-DD>.js` (podcast v1–v4, speaking skill) and `<date>-memo-week-<MM-DD>.js` (1-min voice memos, korean-mentor), each updated in place, never one post per day (2026-11-28). (대화 was removed on 2026-11-06.) There is **no** per-session post: a normal study day only changes the panels.
 
 Keep everything short and simple: this is a personal blog, not study notes. Posts are in simple Korean, 반말 diary style like the existing ones.
 
-With no arguments, do step 1 (only if the list has run out or the user asks), step 3, and the 회화 fetch below.
+With no arguments, do step 1 (only if the list has run out or the user asks) and step 3.
 
-**오늘의 회화** (`conversation`): if `website/posts/<today>-conversation.js` doesn't exist, run `python3 -I website/fetch_conversation.py`. If it prints `NEED NOTE: <title>`, write the note as in korean-mentor step 5 (key = the title exactly; `form`, `meaning`, 2–4 `notes` in English) and run it again. Do step 2 only when called for a post (by lesson-intake, weekly-check, or the user).
+**이번 주 회화** (`conversation`): made by korean-mentor's Monday 회화 block with `website/make_conversation.py` (own conversation + mp3s, since 2026-11-30); this skill doesn't touch it. Do step 2 only when called for a post (by lesson-intake, weekly-check, or the user).
 
 ## 1. 오늘 panel: the weekly list (`website/data/today.js`)
 

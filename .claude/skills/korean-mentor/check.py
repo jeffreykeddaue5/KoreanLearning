@@ -11,6 +11,7 @@ import json
 import re
 import subprocess
 from datetime import date, datetime, timedelta
+import datetime
 from pathlib import Path
 
 today = date.today()
@@ -100,9 +101,12 @@ check(sj.exists() and sj.stat().st_mtime >= newest[0], "website: study.js is new
 tj = Path("website/data/today.js").read_text() if Path("website/data/today.js").exists() else ""
 check(f'"{T}"' in tj, "website: today.js has an entry for today",
       "website: no today.js entry for today (website-update step 1: fill the week's list)")
-conv = Path(f"website/posts/{T}-conversation.js")
-check(conv.exists(), "website: today's 회화 post exists",
-      "website: no 회화 post for today yet → python3 -I website/fetch_conversation.py (fine if Naver has none)")
+# 이번 주 회화: made on Monday, used Mon–Fri (2026-11-30)
+_d = datetime.date.fromisoformat(T)
+if _d.weekday() < 5:
+    _mon = (_d - datetime.timedelta(days=_d.weekday())).isoformat()
+    check(Path(f"website/posts/{_mon}-conversation.js").exists(), f"website: this week's 회화 post exists ({_mon})",
+          f"website: no 회화 for the week of {_mon} → write website/conversations/{_mon}.json, run website/make_conversation.py")
 
 # ---------- listening: notes progress matches the plan ----------
 if plan:
