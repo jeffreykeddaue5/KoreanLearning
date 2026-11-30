@@ -114,6 +114,8 @@ function renderTalk(t) {
 function renderBlock(b) {
   if (typeof b === "string") return `<p>${b}</p>`;
   if (b.heading) return `<h4>${b.heading}</h4>`;
+  // fold: a tap-to-open section (2026-11-30, 팟캐스트 earlier versions): { fold: "summary", open?: true, content: [...] }
+  if (b.fold) return `<details class="fold"${b.open ? " open" : ""}><summary>${b.fold}</summary><div class="fold-body">${(b.content || []).map(renderBlock).join("\n")}</div></details>`;
   if (b.quote) return `<blockquote>${b.quote}</blockquote>`;
   if (b.image) {
     return figure(
