@@ -120,26 +120,16 @@ def main():
     monday = datetime.date.fromisoformat(day)
     ladder = [{"date": (monday + datetime.timedelta(days=k)).isoformat(), "day": d, "step": n, "name": name, "do": do}
               for k, (d, n, name, do) in enumerate(LADDER)]
-    content = [
-        {"ladder": ladder},
-        {"listen": [f"{rel}/all.mp3"], "caption": "전체 듣기"},
-        {"listen": [f"{rel}/slow.mp3"], "caption": "천천히 (월: 따라 하기)"},
-        {"heading": "대화"},
-        {"lines": lines, "hide": True},
-        {"heading": "역할 연습 (목)"},
-        {"listen": [f"{rel}/role-B.mp3"], "caption": "내가 B: A가 말하고, 빈 곳에서 내가 B"},
-        {"listen": [f"{rel}/role-A.mp3"], "caption": "내가 A: B가 말하고, 빈 곳에서 내가 A"},
-    ]
-    if words:
-        content += [{"heading": "단어"}, {"lines": words}]
+    grammar = []
     for g, gr in enumerate(spec.get("grammar", []), 1):
-        explain = (f'<p><b>Form:</b> {gr["form"]}<br><b>Meaning:</b> {gr["meaning"]}</p>'
-                   + "".join(f"<p>{n}</p>" if n.startswith("❌") else f"<p>✔ {n}</p>" for n in gr.get("notes", [])))
-        content += [{"heading": f"문법 · {gr['title']}"}, {"html": explain}]
-        ex = gr.get("examples", [])
-        if ex:
-            content += [{"lines": [{"ko": e["ko"], "en": e["en"], "src": say(e["ko"], f"g{g}_{k:02d}.mp3", "B")}
-                                   for k, e in enumerate(ex, 1)]}]
+        grammar.append({"title": gr["title"], "form": gr["form"], "meaning": gr["meaning"], "notes": gr.get("notes", []),
+                        "kind": "listen" if gr["title"].startswith("듣기") else "grammar",
+                        "examples": [{"ko": e["ko"], "en": e["en"], "src": say(e["ko"], f"g{g}_{k:02d}.mp3", "B")}
+                                     for k, e in enumerate(gr.get("examples", []), 1)]})
+    # one "talk" block: blog.js renderTalk() lays it out (오늘 step → 대화 → 역할 → 단어 → 문법), 2026-11-30
+    content = [{"talk": {"ladder": ladder, "lines": lines, "words": words, "grammar": grammar,
+                         "audio": {k: f"{rel}/{f}.mp3" for k, f in
+                                   (("all", "all"), ("slow", "slow"), ("roleA", "role-A"), ("roleB", "role-B"))}}}]
 
     post = {"title": spec["title"], "date": day, "category": "conversation",
             "tags": [t for t in [spec.get("theme"), "이번 주 회화"] if t],

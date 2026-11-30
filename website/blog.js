@@ -60,6 +60,57 @@ function figure(inner, caption) {
   return `<figure>${inner}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
 }
 
+// ===== 이번 주 회화 (make_conversation.py → one "talk" block), reorganized 2026-11-30 =====
+// 오늘 step (with only the audio that step needs) → 대화 (view: 모두 · 한국어 가리기 · 영어만) → 역할 연습 → 단어 → 문법 · 패턴 (folded)
+const TALK_MODES = [["all", "모두"], ["hide", "한국어 가리기"], ["en", "영어만"]];
+function renderTalk(t) {
+  const today = ymd(new Date());
+  const step = t.ladder.find((s) => s.date === today);
+  const A = t.audio || {};
+  const play = (src, label) => src ? `<button class="play wide" data-src="${src}">▶ ${label}</button>` : "";
+  const stepAudio = { 1: [[A.slow, "천천히"], [A.all, "전체"]], 2: [[A.all, "전체"]], 3: [[A.all, "전체"]],
+                      4: [[A.roleB, "내가 B"], [A.roleA, "내가 A"]], 5: [[A.all, "전체 (한 번만)"]] };
+  const mode = step && step.step === 2 ? "hide" : step && step.step === 3 ? "en" : "all";
+  const strip = t.ladder.map((s) => `<li class="${s.date === today ? "on" : s.date < today ? "past" : ""}" title="${escapeHtml(s.do)}">
+      <span class="d">${s.day}</span><span class="n">${s.step}</span><span class="nm">${escapeHtml(s.name)}</span></li>`).join("");
+  const todayBox = `
+    <section class="talk-today">
+      ${step ? `<div class="tt-head">오늘 · ${step.step}단계 <b>${escapeHtml(step.name)}</b></div>
+        <p class="tt-do">${escapeHtml(step.do)}</p>
+        <p class="tt-audio">${stepAudio[step.step].map(([src, l]) => play(src, l)).join("")}</p>`
+      : `<div class="tt-head">주말: 쉬어요 · 월요일에 새 회화</div>`}
+      <ol class="talk-strip">${strip}</ol>
+      <details class="small"><summary>단계 설명 모두 보기</summary>
+        <ul class="tt-all">${t.ladder.map((s) => `<li><b>${s.day} · ${s.step} ${escapeHtml(s.name)}</b> — ${escapeHtml(s.do)}</li>`).join("")}</ul></details>
+    </section>`;
+  const row = (l) => `
+      <li><button class="play" data-src="${l.src.join(" ")}" title="듣기">▶</button>
+        <span class="line-text"><span>${l.who ? `<span class="who">${escapeHtml(l.who)}</span>` : ""}<span class="ko">${escapeHtml(l.ko)}</span></span>
+        ${l.en ? `<span class="en" title="눌러서 번역 보기">${escapeHtml(l.en)}</span>` : ""}</span></li>`;
+  const dialogue = `
+    <h4>대화</h4>
+    <div class="talk-tools">${play(A.all, "전체")}${play(A.slow, "천천히")}
+      <span class="talk-modes" role="group">${TALK_MODES.map(([k, l]) => `<button type="button" data-talkmode="${k}" aria-pressed="${k === mode}">${l}</button>`).join("")}</span></div>
+    <ul class="lines talk-lines m-${mode}">${t.lines.map(row).join("")}</ul>`;
+  const roles = `
+    <h4>역할 연습 <span class="small">· 빈 곳에서 내가 말해요</span></h4>
+    <p class="talk-tools">${play(A.roleB, "내가 B (A가 말해요)")}${play(A.roleA, "내가 A (B가 말해요)")}</p>`;
+  const words = t.words.length ? `
+    <h4>단어</h4>
+    <ul class="talk-words">${t.words.map((w) => `<li><button class="play" data-src="${w.src.join(" ")}" title="듣기">▶</button>
+      <span class="tw"><b>${escapeHtml(w.ko)}</b><span class="meaning">${escapeHtml(w.en)}</span></span></li>`).join("")}</ul>` : "";
+  const gram = (g) => `
+    <details class="talk-g"><summary><b>${escapeHtml(g.title.replace(/^듣기 패턴 · /, ""))}</b> <span class="small">— ${escapeHtml(g.meaning)}</span></summary>
+      <p><b>Form:</b> ${escapeHtml(g.form)}</p>
+      ${g.notes.map((n) => `<p>${n.startsWith("❌") ? "" : "✔ "}${escapeHtml(n)}</p>`).join("")}
+      ${g.examples.length ? `<ul class="lines">${g.examples.map(row).join("")}</ul>` : ""}</details>`;
+  const gs = t.grammar.filter((g) => g.kind !== "listen"), ls = t.grammar.filter((g) => g.kind === "listen");
+  const grammar = `
+    ${gs.length ? `<h4>이번 주 문법 <span class="small">· 눌러서 펼치기</span></h4>${gs.map(gram).join("")}` : ""}
+    ${ls.length ? `<h4>듣기 패턴 <span class="small">· 계절 클립에서</span></h4>${ls.map(gram).join("")}` : ""}`;
+  return `<div class="talk">${todayBox}${dialogue}${roles}${words}${grammar}</div>`;
+}
+
 function renderBlock(b) {
   if (typeof b === "string") return `<p>${b}</p>`;
   if (b.heading) return `<h4>${b.heading}</h4>`;
@@ -90,6 +141,7 @@ function renderBlock(b) {
     // hide: true → 한국어 숨기기 button (ladder step 2), Korean blurred until tapped
     return b.hide ? `<p class="hide-tools"><button type="button" class="ko-toggle">한국어 숨기기</button></p>${list}` : list;
   }
+  if (b.talk) return renderTalk(b.talk);
   // ladder: Mon–Fri steps of the week's 회화, today's step highlighted (read-only)
   if (b.ladder) {
     const today = ymd(new Date());
@@ -1377,6 +1429,16 @@ linePlayer.addEventListener("ended", () => playingBtn && playingBtn.classList.re
 document.addEventListener("click", (e) => {
   const en = e.target.closest(".lines .en");
   if (en) { en.classList.toggle("show"); return; }
+  const tm = e.target.closest("button[data-talkmode]");
+  if (tm) {
+    const ul = tm.closest(".talk").querySelector(".talk-lines");
+    ul.className = `lines talk-lines m-${tm.dataset.talkmode}`;
+    ul.querySelectorAll(".show").forEach((x) => x.classList.remove("show"));
+    tm.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === tm)));
+    return;
+  }
+  const tko = e.target.closest(".talk-lines.m-hide .ko, .talk-lines.m-en .ko");
+  if (tko) { tko.classList.toggle("show"); return; }
   const tog = e.target.closest("button.ko-toggle");
   if (tog) {
     const ul = tog.parentElement.nextElementSibling;
