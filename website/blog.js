@@ -4,7 +4,7 @@ const CATEGORIES = {
   lesson: { name: "수업", color: "blue" },
   // article: { name: "기사", color: "orange" },  // 기사 숨김 → 오늘의 회화 (2026-11-19)
   conversation: { name: "회화", color: "orange" },  // 이번 주 회화: our own, every Monday (make_conversation.py, 2026-11-30)
-  podcast: { name: "팟캐스트 노트", color: "green" },  // 주간 팟캐스트 노트 (2026-11-24)
+  podcast: { name: "팟캐스트", color: "green" },  // 주간 팟캐스트 노트 (2026-11-24; menu name 팟캐스트 since 2026-11-30)
   // weekly: { name: "주간 정리", color: "green" },  // 주간 정리 숨김 → 오늘의 실수 (2026-11-18)
 };
 // 카테고리 색 (style.css의 .ac-*)
