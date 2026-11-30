@@ -1,0 +1,9 @@
+{
+  "promptSuggestionEnabled": false,
+  "permissions": {
+    "allow": [
+      "Bash(git push)",
+      "Bash(git push origin main)"
+    ]
+  }
+}
