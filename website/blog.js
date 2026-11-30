@@ -476,9 +476,10 @@ const BLOCK_KO = [
 const STATE_MARK = { done: "✓", todo: "○", skip: "–", note: "·" };
 // Plain names for plan blocks (asked 2026-11-30: "make these steps simpler and easier to read").
 // The plan files keep their English (the skills read them); the site shows icon · Korean name · a few words.
-const LISTEN_STEP = { 1: "스크립트 없이 듣기", 2: "스크립트로 확인", 3: "말투 패턴 찾기", 4: "따라 말하기", 5: "마지막 듣기 (%)" };
-const POD_V = { 1: "주말 계획 (짧게)", 2: "이야기 녹음", 3: "고쳐서 다시 녹음", 4: "노트 없이 말하기" };
-const TALK_STEP = { 1: "따라 하기", 2: "한국어 가리기", 3: "영어만 보고", 4: "역할 연습", 5: "내 이야기로" };
+const LISTEN_STEP = { 1: "listen, no transcript", 2: "check the transcript", 3: "find speech patterns", 4: "shadowing", 5: "final listen (%)" };
+const POD_V = { 1: "weekend plans (short)", 2: "record the story", 3: "fix it + re-record", 4: "tell it with no notes" };
+const TALK_STEP = { 1: "shadow", 2: "Korean hidden", 3: "English only", 4: "role play", 5: "make it yours" };
+const DAY_EN = { Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu", Fri: "Fri", Sat: "Sat", Sun: "Sun" };
 function niceBlock(raw) {
   let t = raw.replace(/🖥️/g, "").trim();
   const opt = /^optional:?\s*/i.test(t) || /optional/i.test(raw);
@@ -490,26 +491,26 @@ function niceBlock(raw) {
   let icon = "•", name = t, detail = "", m;
   if (/^anki/i.test(t)) { icon = "🃏"; name = "Anki"; }
   else if ((m = t.match(/^grammar:\s*(.*)/i))) {
-    icon = "💬"; name = "문법";
-    detail = /^new/i.test(m[1]) ? "새 질문 세트" : /weekend|longer/i.test(m[1]) ? "주말 이야기" : "복습";
+    icon = "💬"; name = "Grammar";
+    detail = /^new/i.test(m[1]) ? "new question set" : /weekend|longer/i.test(m[1]) ? "weekend story" : "review";
   } else if (/^listening/i.test(t)) {
-    icon = "🎧"; name = "듣기";
-    if ((m = t.match(/step (\d)/i))) detail = `${m[1]}단계 · ${LISTEN_STEP[m[1]] || ""}`;
-    else detail = /no transcript/i.test(t) ? "다시 듣기 (스크립트 없이, 5분)" : "다시 듣기 (스크립트 보며, 5분)";
-  } else if ((m = t.match(/^podcast v(\d)/i))) { icon = "🎙"; name = `팟캐스트 ${m[1]}차`; detail = POD_V[m[1]] || ""; }
+    icon = "🎧"; name = "Listening";
+    if ((m = t.match(/step (\d)/i))) detail = `step ${m[1]} · ${LISTEN_STEP[m[1]] || ""}`;
+    else detail = /no transcript/i.test(t) ? "re-listen, no transcript (5 min)" : "re-listen with transcript (5 min)";
+  } else if ((m = t.match(/^podcast v(\d)/i))) { icon = "🎙"; name = `Podcast v${m[1]}`; detail = POD_V[m[1]] || ""; }
   else if (/^recording/i.test(t)) {
-    icon = "🎙"; name = "1분 메모";
+    icon = "🎙"; name = "1-min memo";
     const q = paren.split("→")[0].trim();
-    detail = /[가-힣]/.test(q) ? q : "이번 주 질문 하나";
-  } else if ((m = t.match(/^회화:\s*step (\d)/))) { icon = "🗣"; name = "회화"; detail = `${m[1]}단계 · ${TALK_STEP[m[1]] || ""}`; }
-  else if (/^회화 recording/.test(t)) { icon = "🗣"; name = "회화 녹음"; }
-  else if (/^weekly (test|check)/i.test(t)) { icon = "💬"; name = "주간 테스트"; detail = "이번 주 질문 + 숙제 5문장"; }
-  else if (/^lesson review|^lesson prep/i.test(t)) { icon = "💬"; name = "수업 복습"; detail = "지난 수업 단어 + 고친 문장"; }
-  else if (/^lesson-intake/i.test(t)) { icon = "📝"; name = "수업 정리"; }
-  else if ((m = t.match(/^lesson (\d\d:\d\d)/i))) { icon = "📚"; name = `수업 ${m[1]}`; }
-  else if (/^mistakes drill/i.test(t)) { icon = "✏️"; name = "실수 연습"; }
-  else if (/^homework/i.test(t)) { icon = "📝"; name = "숙제"; }
-  const extra = [gui ? "GUI" : "", late ? `${DAY_KO[late] || late}에 함` : "", opt ? "선택" : ""].filter(Boolean).join(" · ");
+    detail = /[가-힣]/.test(q) ? q : "one of this week's questions";
+  } else if ((m = t.match(/^회화:\s*step (\d)/))) { icon = "🗣"; name = "회화"; detail = `step ${m[1]} · ${TALK_STEP[m[1]] || ""}`; }
+  else if (/^회화 recording/.test(t)) { icon = "🗣"; name = "회화 recording"; }
+  else if (/^weekly (test|check)/i.test(t)) { icon = "💬"; name = "Weekly test"; detail = "week's questions + 5 homework sentences"; }
+  else if (/^lesson review|^lesson prep/i.test(t)) { icon = "💬"; name = "Lesson review"; detail = "last lesson's words + fixes"; }
+  else if (/^lesson-intake/i.test(t)) { icon = "📝"; name = "Lesson intake"; }
+  else if ((m = t.match(/^lesson (\d\d:\d\d)/i))) { icon = "📚"; name = `Lesson ${m[1]}`; }
+  else if (/^mistakes drill/i.test(t)) { icon = "✏️"; name = "Mistakes drill"; }
+  else if (/^homework/i.test(t)) { icon = "📝"; name = "Homework"; }
+  const extra = [gui ? "GUI" : "", late ? `done ${DAY_EN[late] || late}` : "", opt ? "optional" : ""].filter(Boolean).join(" · ");
   return { icon, name, detail, extra, opt };
 }
 const niceHtml = (b) => { const n = niceBlock(b.text);
@@ -566,7 +567,7 @@ function todayPlan() {
       <div class="box-title">▣ 오늘 할 일 <span class="small">· ${done} / ${main.length} 끝${cd ? ` · 다음 수업 ${cd.label}` : ""}</span></div>
       <div class="box-body">
         ${row ? `<p class="bar tp-bar">${bar(done, main.length, 20)}</p><ul class="tp-list">${items}</ul>` : '<p class="small">오늘 계획이 없어요.</p>'}
-        ${next.length ? `<p class="small tp-next">내일: ${next.map((b) => { const n = niceBlock(b.text); const st = (n.detail.match(/^(\d단계)/) || [])[1]; return esc(n.name + (st ? " " + st : /다시 듣기/.test(n.detail) ? " (다시)" : "")); }).join(" · ")}</p>` : ""}
+        ${next.length ? `<p class="small tp-next">내일: ${next.map((b) => { const n = niceBlock(b.text); const st = (n.detail.match(/^(step \d)/) || [])[1]; return esc(n.name + (st ? " " + st : /re-listen/.test(n.detail) ? " (re-listen)" : "")); }).join(" · ")}</p>` : ""}
         <p class="small tp-note">계획 파일(weeks/)에서 읽어요. 끝난 것은 세션이 끝나면 ✓가 돼요.</p>
       </div>
     </section>`;
