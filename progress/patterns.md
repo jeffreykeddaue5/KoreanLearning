@@ -65,3 +65,6 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-01 · P2 · ✏️ · no hint · 보통 주말에는 쇼핑하는데, 요즘은 … 게임에 도전하고 있어요 (past question → P2 didn't fit; 도전하다 ✗ for games)
 - 12-01 · P1 · ✔ · no hint · 막상 가 봤더니 생각보다 텐트가 아늑하더라고요. (homework 1)
 - 12-01 · P1 · ✔ · no hint · 막상 자막을 가려 봤더니 생각보다 많이 이해되더라고요. (homework 2)
+- 12-01 · P1 · ✔ · no hint · 자막을 꺼 봤더니 생각보다 많이 이해되더라고요. (podcast v3, 막상 dropped)
+- 12-01 · P1 · ✔ · no hint · 칠면조를 구워 봤더니 생각보다 너무 쉽더라고요. (podcast v3, 막상 dropped)
+- 12-01 · P2 · ✏️ · no hint · 요즘 한국어 공부에 도전하고 있어요. (podcast v3, 보통 ~는데 half missing)

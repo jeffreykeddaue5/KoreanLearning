@@ -1,5 +1,6 @@
 # Speaking log
 
+2026-12-01 · podcast v3 · 이번 달 + 추수감사절 주말 (감기 → 드라마 → 칠면조; no 말차/3D/ending) · 3:00 · self 3 (overall; "definitely improved, had a pattern loaded when needed") · Clova Note transcript · stay at 3:00 for now · unsure: —
 2026-11-30 · podcast v2 · 이번 달 + 추수감사절 주말 · 3:00 · self 2 (overall) · unsure: 드라마를 보는 시간이 별로 없어요. 게임을 하는 시간이 없어요. (fixed: 게임할 시간도 드라마 볼 시간도 별로 없어요)
 2026-11-26 · podcast v1 · 이번 주 + 주말 계획 (parts 1–2 only: 추수감사절, 감기) · 1:00 · self 3 (overall) · unsure: —
 2026-11-25 · podcast v2 take 2 + v3 (no notes) · 내 주말: 계획이 바뀜 (감기 → 집 → 드라마) · length – · self – · unsure: –
