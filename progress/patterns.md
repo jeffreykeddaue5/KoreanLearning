@@ -55,3 +55,13 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run checks tomorrow's 
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
+- 12-01 · P2 · ✔ · no hint · 퇴근하고 나면 보통 3D 모델링을 하는데, 요즘은 한국어 공부에도 도전하고 있어요.
+- 12-01 · P1 · ✔ · no hint · 막상 자막을 꺼 봤더니 생각보다 많이 이해되더라고요.
+- 12-01 · P1 · ✏️ · no hint · not used (→ 막상 푹 쉬어 봤더니 생각보다 빨리 낫더라고요)
+- 12-01 · P2 · ✔ · no hint · 퇴근하고 나면 보통 한국어 공부하는데, 요즘은 자막 없이 드라마를 보는 것에도 도전하고 있어요.
+- 12-01 · P1 · ✔ · no hint · 막상 해 봤더니 생각보다 많이 이해되더라고요.
+- 12-01 · P1 · ✔ · no hint · 자막 없이 드라마를 봤더니 생각보다 쉽더라고요. (막상 dropped)
+- 12-01 · P1 · ✔ · no hint · 막상 칠면조를 구워 봤더니 생각보다 쉽더라고요.
+- 12-01 · P2 · ✏️ · no hint · 보통 주말에는 쇼핑하는데, 요즘은 … 게임에 도전하고 있어요 (past question → P2 didn't fit; 도전하다 ✗ for games)
+- 12-01 · P1 · ✔ · no hint · 막상 가 봤더니 생각보다 텐트가 아늑하더라고요. (homework 1)
+- 12-01 · P1 · ✔ · no hint · 막상 자막을 가려 봤더니 생각보다 많이 이해되더라고요. (homework 2)
