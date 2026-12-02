@@ -14,6 +14,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run checks tomorrow's 
 |---|---|
 | 2026-12-01 | P1 · P2 |
 | 2026-12-02 | P1 · P2 |
+| 2026-12-03 | P1 · P2 |
 
 ## Bank
 
@@ -68,3 +69,9 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-01 · P1 · ✔ · no hint · 자막을 꺼 봤더니 생각보다 많이 이해되더라고요. (podcast v3, 막상 dropped)
 - 12-01 · P1 · ✔ · no hint · 칠면조를 구워 봤더니 생각보다 너무 쉽더라고요. (podcast v3, 막상 dropped)
 - 12-01 · P2 · ✏️ · no hint · 요즘 한국어 공부에 도전하고 있어요. (podcast v3, 보통 ~는데 half missing)
+- 12-02 · P1 · ✔ · no hint · 요즘은 드라마를 볼 때 자막을 꺼 봤더니 생각보다 많이 이해되더라고요. (lesson review 1, 막상 dropped)
+- 12-02 · P1 · ✔ · no hint · 막상 글램핑을 해 봤더니 생각보다 너무 아늑하더라고요. (lesson review 2)
+- 12-02 · P1 · ✔ · no hint · 지난주에 막상 외식당에 가 봤더니 생각보다 너무 맛없더라고요. (lesson review 3; 외식당 → 식당)
+- 12-02 · P1 · ✏️ · no hint · 막상 글램핑을 해 봤더니 생각보다 어이없더라고요. (lesson review 4; pattern forced onto the wrong topic → 막상 우산 없이 나가 봤더니 생각보다 비가 많이 오더라고요)
+- 12-02 · P1 · ✔ · no hint · 막상 가 봤더니 생각보다 독일 빵이 너무 맛있더라고요. (lesson review 5)
+- 12-02 · P2 · ✏️ · no hint · 보통 피곤하면 30분 동안 잠을 자는데 요즘은 한국어를 공부하는 것에 도전하고 있어서… (lesson review 6; habit answer to a 'now' offer → 지금 잠을 더 잔들)

@@ -13,6 +13,7 @@ One line per week, newest first, written by the weekly check.
 
 One line per session, newest first. Keep the last 15 lines; older lines move to `archive.md`.
 
+- 2026-12-02 · lesson review L22 3/6 (GUI) · 가리다, 아늑하다, -(으)ㄹ까 고민하다, 찜찜하다, 처음 가요 (dodged: answered 네), 지금 잔들 (missed: habit answer) · avg 0:59 (no format hints) · patterns P1 4/5 ✔ no hint, P2 0/1 · strong: 막상 텐트에서 자 봤더니 생각보다 너무 아늑하더라고요, 한번 가 볼 만해요 · fix: 외식당 → 식당, 어이없다 misused, answer the 'now' question first
 - 2026-12-01 · weekly test (GUI) 5/7 + homework 5/5 · Q6, yesterday (new), Q3, Q4, 왜 (new), Q2, Q1 past · avg 0:53 (Thu 0:59; last tries 1:41) · patterns P1 6/7, P2 2/3, all without the hint · strong: 어제는 … 몰아봤어요 (past right after a habit Q, 0:24), 달리기를 하는 바람에 (0:56, → L3), 막상 칠면조를 구워 봤더니 생각보다 쉽더라고요 (0:38), 예쁘다던데 (#43, no hint) · fix: 해 볼 만해요 (not 볼 만해요), past weekend Q → past, 게임에 도전 ✕, 피클볼을 치다, 감기가
 - 2026-11-29 · weekend (Sun, GUI) · Q1 past ×2, Q2, Q3, Q4, Q5 (weekend story; frame on all) · avg 1:31 (last 1:02) · strong: 안 하기로 했어요 (choice), 웬만하면 안 나가려고 해요, 굽느라고 못 으깼어요, 쉬었더니 많이 나았어요, 제일 기억에 남는 건 카페에 간 거예요 (both game misses fixed), 많이 이해되더라고요 (cleared) · fix: 사서 데웠어요 (-아/어서, not -고), 어지러워서, 결말에 반전이 있었어요
 - 2026-11-28 · review (Fri catch-up, GUI) · week set Q5, Q7, Q3, Q6, Q4 + Q6 of 11-18 (frame on all) · avg 1:02 (last 0:59) · strong: 달리기를 하는 바람에 (cause right, game miss fixed), 생각보다 잘 이해되더라고요 (game miss fixed), 하는데 (verb) + 느는지, 갈걸 그랬어요, 칠 만한 날씨가 아니에요 · fix: 본 거예요 (past modifier), 기억에 남다, 쉬려고 해요, 모델링에, 그래서 → 안 칠지도
