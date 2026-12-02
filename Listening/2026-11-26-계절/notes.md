@@ -1,7 +1,7 @@
 # 계절 — 문장 & 패턴
 
-**Progress:** 1 ✔ (~25%) · 2 ✔ (missed: ~20 단어, 10 문법, 2 소리, 0 속도) · 3 ✔ (5 patterns) · 4 ✔ (8 lines + passage 118–123) · 5 ☐
-**Listening:** ~25% (recognized ~60% of the words; the hard part is processing the grammar and phrasing at speed) → (final)
+**Progress:** 1 ✔ (~25%) · 2 ✔ (missed: ~20 단어, 10 문법, 2 소리, 0 속도) · 3 ✔ (5 patterns) · 4 ✔ (8 lines + passage 118–123) · 5 ✔ (75–80%)
+**Listening:** ~25% (recognized ~60% of the words; the hard part is processing the grammar and phrasing at speed) → 75–80% (final, Wed 12-02; still weak: 봄을 타다 part, 3:11–3:46)
 Source: Talk To Me In 100% Korean, 내가 싫어하는 계절은... (2:21–10:43) · https://www.youtube.com/watch?v=BsOSdowMzqM&t=141 · ~90% known · Full text: [transcript.md](transcript.md)
 
 Step 1 (what I got): the older speaker dislikes winter (cold, depressing), likes snow, doesn't want to travel somewhere cold; spring and fall are good; summer isn't that bad (things to do, travel). People seem to dislike summer and winter and like spring and fall; mood changes when winter comes.
@@ -60,6 +60,16 @@ Not caught: why 경화 님 likes summer (childhood vacation memories), what 봄�
 | -긴 하다 + -는 것 같아요 | "I do …, at least", softened (들긴 하는 것 같아요 vs 드는 것 같아요) | [12] |
 | -(으)ㄹ 거라고 생각하다 | think that it will … (그럴 거라고 생각했는데 = I thought so, but …) | [121] |
 | 이러면서 | with this thought / going "…" like this (이러다 + -면서; 그러면서 = with that) | [121] |
+| 봄을 타다 · 가을을 타다 | (step 5, 12-02: still weak) be affected by the season: moody, restless, a bit down. 계절을 타다 in general. 저는 가을을 타요 = autumn gets to me | [51]–[54] |
+| N에 대한 정의 | the definition of N (봄을 타고 가을 타는 거에 대한 정의 = what "being affected by spring/autumn" even means) | [51] |
+| 봄 탄다고 | short for 봄 탄다고 해요 / 말해요: "(they) say they're affected by spring" (quoting -는다고, the verb dropped) | [54] |
+| -긴 -는데 | (step 5) "I do X, but…" (타긴 타는데 = I do get spring blues, but…). Same as -긴 하다: 좋긴 좋은데 비싸요 | [55] |
+| -나 봐요, 제가 | (step 5) "I guess I was…", a guess about yourself looking back (생각을 하고 있었나 봐요 = I guess I was thinking). The subject 제가 comes at the end, as an afterthought, which is very spoken | [56], [59] |
+| -지 않나? / -지 않아? | "isn't it that…?", wondering aloud (모두가 봄을 타지 않나? = doesn't everyone get spring blues?). 않나 = to yourself, 않아 = to someone | [57] |
+| 그렇다고 생각하니까 | because I think I'm like that (그렇다 = to be so + -다고 생각하다) | [58] |
+| 원래 이런 거지 | it's just how it is (원래 = by nature, always). 한국의 사계절은 원래 이런 거지 = Korea's four seasons are just like this | [59] |
+| N의 표현에 의하면 | according to how N put it (윤하 님의 표현에 의하면) | [60] |
+| 외로움을 타다 | to get lonely easily (same 타다: be sensitive to something) | [65] |
 
 ## 문장
 | # | 문장 | Why it's useful |
