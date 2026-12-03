@@ -96,8 +96,8 @@ let typeOpen = false;    // "Type instead" pressed while speaking
 let viewUsed = {};       // reveal/hint state of the earlier question on screen (read-only view)
 let bubbleShown = false; // the reaction under the picture was uncovered
 // What the user opened on a question: frame (format hint), trap (past mistake), text (showed the Korean).
-const newUsed = () => ({ frame: false, trap: false, text: false });
-const usedTag = (u) => { const l = ["frame", "trap", "text"].filter((k) => u && u[k]); return l.length ? " · used: " + l.join(", ") : ""; };
+const newUsed = () => ({ frame: false, trap: false, text: false, starter: false });
+const usedTag = (u) => { const l = ["frame", "trap", "text", "starter"].filter((k) => u && u[k]); return l.length ? " · used: " + l.join(", ") : ""; };
 const usedOf = (t) => { const m = t.match(/^⏱[^\n]*· used: ([^\n]+)/m); const u = newUsed(); if (m) for (const k of m[1].split(/,\s*/)) if (k in u) u[k] = true; return u; };
 
 const ICON = {
@@ -344,31 +344,52 @@ const speakerBtn = (text, title) => `<button class="replay" data-say="${attr(tex
 function patternHtml(b) {
   const ps = b.patterns || [];
   if (!ps.length) return "";
-  if (b.intro) return `<div class="patIntro"><div class="head">Today's pattern${ps.length > 1 ? "s" : ""}: answer every question with ${ps.length > 1 ? "one of these" : "this"}</div>
+  if (b.intro) return `<div class="patIntro"><div class="head">Today's pattern${ps.length > 1 ? "s" : ""} · optional: use ${ps.length > 1 ? "one" : "it"} when it fits</div>
       ${ps.map((x) => `<div class="pat"><div class="frame">${esc(x.frame)} ${speakerBtn(x.example || "", "Hear the example")}</div>
         ${x.shape ? `<div class="shape">Answer shape: ${esc(x.shape)}</div>` : ""}${x.example ? `<div class="ex">예) ${esc(x.example)}</div>` : ""}</div>`).join("")}
       <div class="note">Say each example out loud once, then answer.</div></div>`;
-  return `<div class="patBar">${ps.map((x) => `<span>${esc(x.frame)}</span>`).join("")}</div>`;
+  return "";
+}
+// Asked 2026-12-03: one quiet "optional" line = the pattern that fits this question (+ the other one
+// only if it fits too) and a word that fits it. Not using either never costs anything.
+function suggestHtml(b) {
+  const ps = b.intro ? [] : (b.patterns || []);
+  const bits = ps.map((x) => `<span class="sPat">${esc(x.frame)}</span>`);
+  if (b.word) bits.push(`<span class="sWord"><b>${esc(b.word)}</b> ${esc(b.gloss || "")}</span>`);
+  return bits.length ? `<div class="suggest"><span class="sTag">try</span>${bits.join('<span class="sDot">·</span>')}</div>` : "";
+}
+// After 60 s a Korean starter sentence fades in (asked 2026-12-03); it counts as nothing.
+function starterHtml(b, used) {
+  if (!b.starter) return "";
+  return `<div class="starter" data-box="starter"${used.starter ? "" : " hidden"}><span class="sTag">stuck? start with</span> ${esc(b.starter)} ${speakerBtn(b.starter, "Hear it")}</div>`;
+}
+function showStarter() {
+  const box = $("card").querySelector('[data-box="starter"]'), u = curUsed();
+  if (!box || !box.hidden || !u) return;
+  box.hidden = false;
+  if (viewing === null || retry) u.starter = true;
 }
 function promptHtml(b, label, used) {
   used = used || {};
   const frame = b.frame || b.hint || "";
   const trap = b.trap && b.trap.better ? b.trap : null;
   const ko = koShown(used) ? shownKo(b.ko || "")
-    : `<button class="cover" data-reveal="ko" aria-label="Show the Korean sentence (Alt+K)">${ICON.eye} Listen first · tap to show Korean <kbd>Alt K</kbd></button>`;
+    : `<button class="cover" data-reveal="ko" aria-label="Show the Korean sentence (Alt+K)">${ICON.eye} Show Korean</button>`;
   const frameBox = `<div class="hintBox frame" data-box="frame"${used.frameOpen ? "" : " hidden"}><div class="head">Say it with this pattern</div>
-      <div class="body">${esc(frame)}</div><div class="note">No penalty: use it whenever it helps.</div></div>`;
+      <div class="body">${esc(frame)}</div></div>`;
   const trapBox = trap ? `<div class="hintBox trap" data-box="trap"${used.trapOpen ? "" : " hidden"}><div class="head">You said this before${trap.date ? ` (${esc(trap.date)})` : ""}</div>
       <div class="body"><span class="said">${esc(trap.said || "")}</span> → <span class="better">${esc(trap.better)}</span></div>
-      <div class="note">${esc(trap.why || "")}${trap.why ? " · " : ""}Doesn't count as a hint.</div></div>` : "";
+      <div class="note">${esc(trap.why || "")}</div></div>` : "";
   const hints = frame || trap ? `<div class="hints">
-      ${frame ? `<button class="frame${used.frameOpen ? " on" : ""}" data-hint="frame" aria-expanded="${!!used.frameOpen}">${ICON.frame} Format hint <kbd>Alt 1</kbd></button>` : ""}
-      ${trap ? `<button class="trap${used.trapOpen ? " on" : ""}" data-hint="trap" aria-expanded="${!!used.trapOpen}">${ICON.trap} Past mistake <kbd>Alt 2</kbd></button>` : ""}
+      ${frame ? `<button class="frame${used.frameOpen ? " on" : ""}" data-hint="frame" aria-expanded="${!!used.frameOpen}">${ICON.frame} Format</button>` : ""}
+      ${trap ? `<button class="trap${used.trapOpen ? " on" : ""}" data-hint="trap" aria-expanded="${!!used.trapOpen}">${ICON.trap} Past mistake</button>` : ""}
     </div>${frame ? frameBox : ""}${trapBox}` : "";
   return `<div class="label">${esc(label || b.label || "")}</div>
     ${patternHtml(b)}
+    ${b.context ? `<div class="context">${esc(b.context)}</div>` : ""}
     <div class="koRow">${ko} ${speakerBtn(b.ko || "", "Play the question again (Alt+P)")}</div>
-    ${b.word ? `<div class="word">단어: <b>${esc(b.word)}</b> — ${esc(b.gloss || "")}${b.extra ? ` <span class="dim">· ${esc(b.extra)}</span>` : ""}</div>` : ""}
+    ${suggestHtml(b)}
+    ${starterHtml(b, used)}
     ${hints}`;
 }
 
@@ -689,6 +710,7 @@ function tick() {
   const s = seconds();
   $("timer").textContent = fmt(s);
   drawRing(s, s > timer.target ? "over" : "");
+  if (s >= 60) showStarter();
 }
 function pauseTimer() {
   if (!timer.id) return;
@@ -789,7 +811,7 @@ function reveal(which) {
   const btn = $("card").querySelector('[data-reveal="ko"]');
   const shown = $("card").querySelector('[data-hide="ko"]');
   if (btn) { u.text = true; u.shown = true; btn.outerHTML = shownKo(lastKo); }
-  else if (shown) { u.shown = false; shown.outerHTML = `<button class="cover" data-reveal="ko" aria-label="Show the Korean sentence (Alt+K)">${ICON.eye} Listen first · tap to show Korean <kbd>Alt K</kbd></button>`; }
+  else if (shown) { u.shown = false; shown.outerHTML = `<button class="cover" data-reveal="ko" aria-label="Show the Korean sentence (Alt+K)">${ICON.eye} Show Korean</button>`; }
 }
 function toggleHint(kind) {
   const u = curUsed();

@@ -16,6 +16,8 @@ Create the file if missing:
 # 2026-11-19
 
 ## ✏️ 고쳤어요
+**You said = the user's exact words, mistakes included** (12-01 rows logged 가족한테 / 웬만하면, the already-fixed form, so the review game had nothing to underline). Copy the snippet straight out of their answer; never type the corrected form there.
+
 | Block | Type | You said | Better | Why | Example |
 |---|---|---|---|---|---|
 | grammar Q1 | 문법 | 여자친구가 피곤하는 바람에 | 피곤해서 / 과제가 많은 바람에 | -는 바람에 = an event, not a state | 길이 막히는 바람에 늦었어요. |

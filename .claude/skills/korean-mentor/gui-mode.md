@@ -7,7 +7,7 @@ Used when the run started with `/korean-mentor gui-session …`. The browser dra
 **What the user sends:** one message per answer, with the page's time on the first line:
 - `⏱ 24s spoken` + newline + the typed answer: said it aloud, pressed Done, then typed it.
 - `⏱ 1:05 typed` + the answer: typed straight away (no Done).
-- Either first line may end with `· used: frame, trap, text` (any of them): the user opened the format hint, the past-mistake hint, or uncovered the Korean line. **No hint carries a penalty (asked 2026-11-24):** grade a `used: frame` answer exactly like any other (levels, +1, Smooth all as normal); just mark the history line `(frame)` so it's visible. `text` is logged only as a listening note.
+- Either first line may end with `· used: frame, trap, text, starter` (any of them): the user opened the format hint, the past-mistake hint, uncovered the Korean line, or the 60-second starter sentence appeared. **No hint carries a penalty (asked 2026-11-24):** grade a `used: frame` answer exactly like any other (levels, +1, Smooth all as normal); just mark the history line `(frame)` so it's visible. `text` is logged only as a listening note; `starter` carries no penalty either (mark `(starter)` on the history line).
 - `?`, English, or a question about a fix: as in session.md. `ready` = next prompt.
 - `[retry Q4] ⏱ 18s spoken` + newline + the answer: the user went back to an earlier question (e.g. Q4) and tried it again. Reply with **one feedback block** with `"label": "Q4 · retry"` and `last` = their earlier try, fixes as usual. Log it to questions.md as a history line marked `(retry)` and to `progress/daily/` (Block `grammar Q4 retry`); no level change, they had just seen the fix. **Don't send a new prompt**: the live question is still waiting on their screen, and their next message is its answer (or `ready`). `[retry Q4] ?` = stuck: a retry feedback card with the model sentence as `better`.
 Use that time as the answer's time for feedback, history lines and levels.
@@ -15,26 +15,31 @@ Use that time as the answer's time for feedback, history lines and levels.
 **Rules**
 - One block per message, at the very end, valid JSON (double quotes, no comments, no trailing commas).
 - Text outside the block shows as a small note under the card: keep it to answers to the user's questions and the stuck-answer model sentence. Don't repeat what's in the block, and drop `Ready? Send anything…` (the card has a Ready button that sends `ready`).
-- Korean in `ko`, `reaction`, `said`, `better`; English in `gloss`, `why`, `note`. **Every other word you write is English** (notes, answers to questions, status like "Saving…", the recap): Korean only in the card's Korean fields (asked 2026-11-20).
+- Korean in `ko`, `starter`, `reaction`, `said`, `better`; English in `context`, `gloss`, `why`, `note`. **Every other word you write is English** (notes, answers to questions, status like "Saving…", the recap): Korean only in the card's Korean fields (asked 2026-11-20).
 - **No setup or progress text** (asked 2026-11-20): don't show the setup block (week set, points, words, turns, avg), "Setup is done", "Resuming…", or any line about what you're reading or doing. Do the setup silently; the first thing the user sees is the first prompt card. The page shows its own "getting ready" status while you work.
 - The only plain-markdown messages (no block): answers to the user's questions, the stuck model sentence, and the short end-of-run recap after the file updates.
 
 ## prompt: every question
 
 ```gui
-{"type": "prompt", "label": "Q3 · 1/8", "ko": "저 어제 회식 때문에 새벽 세 시에 집에 들어갔어요.",
+{"type": "prompt", "label": "Q3 · 1/8", "context": "Your coworker comes in looking exhausted.",
+ "ko": "저 어제 회식 때문에 새벽 세 시에 집에 들어갔어요.",
  "word": "어쩐지", "gloss": "no wonder", "extra": "",
+ "starter": "어쩐지 피곤해 보이더라고요.",
  "frame": "어쩐지 ___(word)더라고요. ___(phrase)아/어서 그랬구나.",
  "trap": {"said": "요즘 버텼거든요", "better": "요즘 버티고 있거든요", "why": "ongoing now → present, not past", "date": "10-13"},
  "target_s": 30,
  "scene": "🍻🍻🍻 → 🌙3:00 → 🛏️", "speaker": "😵"}
 ```
 
-- `patterns` (**every prompt**, since 2026-11-30): today's 1–2 patterns from `progress/patterns.md` as `[{"frame": "막상 ___(V)-아/어 봤더니 생각보다 ___(A)-더라고요", "shape": "네, ___. 막상 ___ 봤더니 생각보다 ___더라고요.", "example": "막상 보기 시작했더니 생각보다 재미있더라고요."}]`. The page shows them as an always-visible bar. **The first prompt of a session adds `"intro": true`**: the page shows them big with the shape and example (the "how to answer" guide; the user says each example once). Rules in session.md → **오늘의 패턴**.
+- **Nothing under the question gives the answer away (asked 2026-12-03).** The card shows only: label, `context`, the (covered) Korean question, one quiet "try" line (pattern + word), the two hint buttons, and after 60 s the starter. Never put a model answer, an English translation of an answer, or a hint in `extra`, `note` or text outside the block while a prompt is live. `extra` is no longer shown on the prompt card.
+- `context` (English, optional, asked 2026-12-03): one short line that sets the scene when the Korean question alone is ambiguous, e.g. `"You just came inside, soaked from the rain."` for `어머, 비 맞았어요? 괜찮아요?`. No Korean, no answer words. Omit or `""` when the question is clear on its own.
+- `starter` (Korean, **every prompt**, asked 2026-12-03): one natural opening sentence that answers the question directly, shown only if the user is still going at 60 s, e.g. `"아니요, 옷이 비에 다 젖어서 너무 찜찜해요."`. It does **not** need the pattern; it's the first sentence of a good answer so they can keep going.
+- `patterns` (**every prompt**, since 2026-11-30; changed 2026-12-03): **only the pattern that fits this question** (both only when both truly fit), from `progress/patterns.md`, as `[{"frame": "막상 ___(V)-아/어 봤더니 생각보다 ___(A)-더라고요", "shape": "네, ___. 막상 ___ 봤더니 생각보다 ___더라고요.", "example": "막상 보기 시작했더니 생각보다 재미있더라고요."}]`. The page shows them in one small "try" line with the word, marked optional. **Not using the pattern or the word never costs anything** (no ✏️, no lost +1). **The first prompt of a session adds `"intro": true`** with both of today's patterns: the page shows them big with the shape and example (the "how to answer" guide; the user says each example once). Rules in session.md → **오늘의 패턴**.
 - `label`: `Q8 · 3/8` (question id · turn/total); weekly test `Test n/7`, then `Homework n/5`.
-- `extra`: related forms or the explain-word's English gloss.
+- `word` / `gloss`: one word that fits this question, its context and the recommended pattern (an Anki pinned/trouble word when one fits; otherwise any useful word). `extra`: kept for logs only, not shown.
 - **Hints (asked 2026-11-24):** every prompt carries both, hidden behind two buttons the user opens only if needed. The point is to answer in Korean patterns instead of translating from English.
-  - `frame` (💬 Format): **today's pattern fitted to this question** (session.md → 오늘의 패턴; never a different structure). A whole-sentence frame made of natural chunks: an opener, the grammar point the question targets, a natural ending (막상, 은근히, 생각보다, 그냥, -더라고요, -거든요…). Blanks only for the user's own content, and **every blank says what goes in it** (asked 2026-11-24): `___(word)` for one word, `___(phrase)` for a few words or a clause, e.g. `여자친구가 ___(phrase) 삐질까 봐`, `여자친구가 ___(word)를 좋아해서`. The grammar and chunks stay written out. Only grammar and chunks the user already knows (progress/grammar.md, the week's listening patterns). E.g. `처음엔 그냥 ___(phrase)는데, 보다 보니까 은근히 ___(word)더라고요.`
+  - `frame` (💬 Format): **the recommended pattern fitted to this question** (session.md → 오늘의 패턴; never a different structure). A whole-sentence frame made of natural chunks: an opener, the grammar point the question targets, a natural ending (막상, 은근히, 생각보다, 그냥, -더라고요, -거든요…). Blanks only for the user's own content, and **every blank says what goes in it** (asked 2026-11-24): `___(word)` for one word, `___(phrase)` for a few words or a clause, e.g. `여자친구가 ___(phrase) 삐질까 봐`, `여자친구가 ___(word)를 좋아해서`. The grammar and chunks stay written out. Only grammar and chunks the user already knows (progress/grammar.md, the week's listening patterns). E.g. `처음엔 그냥 ___(phrase)는데, 보다 보니까 은근히 ___(word)더라고요.`
   - `trap` (🔁 Past mistake): the one item from `progress/mistakes.md` this question is most likely to trigger (Recurring first, then Practice; e.g. a past-trip question → the tense item), as the user's own old sentence → the fix, `why` in English, `date` MM-DD. `null` when nothing fits.
   - Every block gets both hints: grammar, review, the weekly test (since 2026-11-25; no `game` field any more), and lesson review.
 - `scene`: 2–6 emoji (plus a short number or time if needed) that show the situation without giving away the Korean words. `speaker`: one face for the person talking (😆 😮 😢 🤔 😴 🥶 😵 🙂).
@@ -44,7 +49,7 @@ Use that time as the answer's time for feedback, history lines and levels.
 
 Same cards as above, one `prompt` per item **with both hints** (`frame` and `trap`, asked 2026-11-24), `target_s` 30. Hints carry no penalty: a right answer gets its +1 either way.
 - `label`: `Lesson 3/8 · 단어` for a lesson word, `Lesson 6/8 · 실수` for an old lesson mistake.
-- Word items: the situation in `ko`, the lesson word to use in `extra` (`use: 두 달에 한 번씩 — once every two months`). The Anki word still goes in `word`/`gloss`.
+- Word items: the situation in `ko` (+ `context` if needed); the lesson word to practise goes in `word`/`gloss` (`두 달에 한 번씩` — `once every two months`).
 - Mistake items: set up the same choice again in `ko`, `extra` `""` (it's the test). A "fix this" item puts the old sentence in `ko` and `fix this sentence` in `extra`.
 - `feedback` after each answer as usual (`last` `""`); end with a `summary` (`q` = the word or mistake, `then` `""`).
 

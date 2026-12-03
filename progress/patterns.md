@@ -1,14 +1,14 @@
 # Patterns (오늘의 패턴)
 
-1–2 sentence patterns a day. Every answer in that day's GUI session uses them (format hint, model answers, fixes), and the website's 오늘의 패턴 card shows them. Rules: `.claude/skills/korean-mentor/session.md` → **오늘의 패턴**. Started 2026-11-30.
+1–2 sentence patterns a day. Each GUI prompt **recommends** the one that fits (optional: not using it costs nothing, since 2026-12-03), and the website's 오늘의 패턴 card shows them. Rules: `.claude/skills/korean-mentor/session.md` → **오늘의 패턴**. Started 2026-11-30.
 
-- Each pattern runs **2 days in a row**, then comes back a few days later (and in the weekly test).
+- A pattern stays until it's **solid in free speech** (podcast, 회화, lesson, not just prompted cards), judged at the end of every run; then the next one starts. It comes back a few days later (and in the weekly test).
 - A second pattern only joins once the first is easy.
 - **Owned (내 패턴):** used right **without the format hint** 3 times (on different days) → `status: owned <date>`; comes back once a week as a check.
 - Sources: homework, new grammar, due review, a fixed mistake (the right form), a 💡 line, listening patterns.
 
 ## Plan
-Filled for Thu–Wed by lesson-intake; each korean-mentor run checks tomorrow's row at the end (repeat a pattern that isn't solid yet, else keep the plan).
+Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end whether today's pattern is solid (podcast, lesson, 회화, homework, test, Uses) and sets tomorrow's row: next pattern, or a repeat with a one-line reason.
 
 | Date | Patterns |
 |---|---|

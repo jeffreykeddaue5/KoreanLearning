@@ -5,7 +5,7 @@ description: Tuesday test/review before the Wednesday lesson — the week's ques
 
 # Weekly check
 
-Runs the night before the lesson, so what goes wrong becomes Wednesday's questions. Prompts are in Korean, feedback in English. **Normal review format with hints (asked 2026-11-25, replaced the no-hint fun mode):** every item is a regular prompt card like a grammar session, with the 💬 format hint (`frame`) and 🔁 past-mistake hint (`trap`) behind their buttons, and one Anki word (pinned first, then `use_trouble`). Hints carry no penalty (see **How it runs**).
+Runs the night before the lesson, so what goes wrong becomes Wednesday's questions. Prompts are in Korean, feedback in English. **Normal review format with hints (asked 2026-11-25, replaced the no-hint fun mode):** every item is a regular prompt card like a grammar session, with the 💬 format hint (`frame`) and 🔁 past-mistake hint (`trap`) behind their buttons, and one suggested word that fits the question (an Anki pinned/`use_trouble` word when one fits; optional, no penalty). Hints carry no penalty (see **How it runs**).
 
 ## Setup
 
@@ -35,7 +35,7 @@ The test uses that day's Plan row in `progress/patterns.md` (two of the week's p
 
 Same as a grammar session (`.claude/skills/korean-mentor/session.md`: prompt card, speak.sh + timer started before the card, say it → `.` → type it), with these differences:
 - **Hints as in a grammar session, no penalty** (asked 2026-11-25): an answer after `used: frame` / `trap` is graded like any other (levels, +1 No-hint, Smooth all as normal); mark the history line `(frame)` so it's visible. `?` = stuck: give the model sentence, the item is ✏️.
-- `Test n/7` instead of `Qn / total`. Every card has one Anki word.
+- `Test n/7` instead of `Qn / total`. Every card has one suggested word (fit first; optional).
 - One-line ✔ or ✏️ right after each answer, with last time (from the question's history) so the user sees the week's change: `⏱ 18s spoken · ✔ (Thu 1:12 ✏️)`. Don't re-ask missed items.
 - Log every fix and 💡 to `progress/daily/<today>.md` (`.claude/skills/_shared/daily-mistakes.md`), Block `weekly n`.
 - Add each answer to the question's history line in `progress/questions.md` with `(weekly)`; ✔ ≤ 30 s twice in a row still moves it to **Smooth**.

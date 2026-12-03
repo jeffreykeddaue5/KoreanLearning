@@ -73,23 +73,24 @@ Keep setup to a few lines on screen; don't show the files you read.
 
 **No warm-up** (removed 2026-11-25, asked by the user): the session goes straight into the questions.
 
-## 오늘의 패턴 (asked 2026-11-30)
+## 오늘의 패턴 (asked 2026-11-30, changed 2026-12-03)
 
-The user gets overwhelmed choosing how to answer and speaks best from what they've memorized, so **every answer in a session uses today's 1–2 patterns** from `progress/patterns.md` (the **Plan** row for today; no row → the newest row before today, and add today's row). Applies to every GUI block: grammar, review, weekend session, weekly test, lesson review.
-- **Questions:** pick or bend the week's questions so today's pattern fits the natural answer (follow-ups can change; keep the question bank's ids and history). Every answer, even when it's a stretch: memorizing is the goal.
-- **Answer shape:** one short direct answer + one pattern sentence (the bank's `shape`). That's the guide; more is fine but never needed.
-- **Format hint (`frame`)** = today's pattern fitted to this question (blanks labelled as usual). Never a different structure. With 2 patterns, alternate them and say which in the frame.
-- **Model answers, fixes and 💡** are written in today's pattern (the `better` side uses it). Fixes outside the pattern still get fixed, but the model sentence is the pattern one.
-- **Feedback:** `note` says `✔ pattern` / `pattern not used → <the pattern sentence>`.
-- **Logging:** one line per answer under **Uses** in patterns.md: `- MM-DD · P1 · ✔/✏️ · hint/no hint · sentence` (hint = the format hint was opened). 3 ✔ no-hint uses on different days → `status: owned <date>`.
-- **First prompt** carries `"intro": true` (gui-mode.md): the patterns big, with the shape and one example each. No separate setup screen.
-- **Tomorrow (end of every run):** if today's pattern isn't solid yet (fewer than 2 ✔ no-hint uses today), make tomorrow's Plan row repeat it; else keep the planned row. A second pattern joins only when the first was ✔ no-hint today. Owned patterns come back once a week (Tuesday test or a review day). The website shows tomorrow's row the next morning (rebuild + push).
+The user speaks best from what they've memorized, so each prompt **recommends** one of today's 1–2 patterns from `progress/patterns.md` (the **Plan** row for today; no row → the newest row before today, and add today's row). Applies to every GUI block: grammar, review, weekend session, weekly test, lesson review.
+- **Recommend only the pattern that fits this question** (`patterns` = that one). Both only when both really fit the natural answer. Never bend a question so far that the pattern sounds forced (12-02: 막상 … 봤더니 pushed onto "are you OK, you're soaked?" gave a wrong answer).
+- **It's a suggestion, never a requirement (asked 2026-12-03):** not using the pattern (or the suggested word) costs nothing: no ✏️, no "pattern not used" fix, no lost +1, no Smooth delay. Grade the answer only on whether it's correct, natural and answers the question. If they skipped it, at most one 💡 can show the pattern version, and only when it would genuinely sound better.
+- **Answer shape:** a short direct answer first (아니요 / 네 / 괜찮아요 …), then the pattern sentence if it fits. More is fine, never needed.
+- **Format hint (`frame`)** = the recommended pattern fitted to this question (blanks labelled as usual).
+- **Model answers and fixes** use the pattern where it fits naturally; otherwise plain natural Korean.
+- **Feedback:** `note` may say `✔ pattern` when they used it; say nothing when they didn't.
+- **Logging:** one line per answer that **used** a pattern under **Uses** in patterns.md: `- MM-DD · P1 · ✔/✏️ · hint/no hint · sentence` (✏️ = used but with an error in it). No line for "not used". 3 ✔ no-hint uses on different days → `status: owned <date>`.
+- **First prompt** carries `"intro": true` (gui-mode.md): both patterns big, with the shape and one example each. No separate setup screen.
+- **Ready for the next pattern? (end of every run, asked 2026-12-03):** judge from **everything** the user produced, not only the GUI answers: the latest podcast transcript (Speaking/log.md, progress/daily podcast rows), lesson review and the tutor's lesson notes (Homework/), 회화 steps, homework, the weekly test, and the **Uses** list. A pattern is **solid** when, across the last 2–3 days, it came out right **without the hint in free speech** (podcast / 회화 / lesson, not just a prompted card) at least twice, with no recurring error in it (e.g. 막상 dropped every time, -더라고요 with -았/었-). Solid → move on: tomorrow's row gets the next pattern from the Bank (keep the solid one as the second pattern for one more day only if the new one is hard), and set `status: owned <date>` once it meets the owned rule. Not solid → repeat it, and write in one line why (e.g. `P2 repeat: 보통 ~는데 half missing in podcast v3, v4`). Owned patterns come back once a week (Tuesday test or a review day). The website shows tomorrow's row the next morning (rebuild + push).
 - **Adding patterns:** good 💡 lines, fixed mistakes (the right form), new grammar, homework and listening patterns go into the **Bank** (`### Pn · frame`, with meaning, shape, from, example, status). Only grammar and words the user knows.
 
 ## How to run it
 
 - Polite 해요체, short turns (1–2 sentences) so the user talks more than you.
-- **One prompt per turn**, `[n/total]` before it, then the Anki word: every prompt recommends one Anki word in brackets with a short gloss, `(word: 웬만하면 — if possible)`, pinned first, then trouble words; no repeats until the others have come up. Always, no exceptions.
+- **One prompt per turn**, `[n/total]` before it, then one suggested word with a short gloss, `(word: 찜찜하다 — feel icky)`. **Fit beats the Anki list (asked 2026-12-03):** the word must make sense with this question, its context and the recommended pattern; take a pinned/trouble Anki word when one fits naturally, otherwise any useful word the user knows or should know for this answer. Optional: not using it costs nothing. Every prompt has one; rotate.
 - **Short answers are fine:** 1–2 sentences. Don't ask for a story; the follow-up questions make it a conversation.
 - **Follow up on what they said**, like the tutor: react in one short Korean line, then the next question (a follow-up or the next question in the set). Follow-ups are where due points and open mistakes go.
 - **Real life, no inventing:** questions are about the user's real life (weekend, girlfriend, pickleball, work, the plan's podcast topic). If they have no real answer, any simple answer is fine; never make them build a scenario.

@@ -104,7 +104,7 @@ async function check(it, ans) {
   let j;
   try {
     const r = await fetch("/api/review/judge", { method: "POST",
-      body: JSON.stringify({ question: it.question || "", full: it.full || "", said: it.said,
+      body: JSON.stringify({ question: it.question || "", full: it.ctx || it.full || "", said: it.said,
                              better: it.better, why: it.why, answer: ans }) });
     j = await r.json();
     if (j.error) throw new Error(j.error);
@@ -142,15 +142,15 @@ function betterHtml(it, allAlts) {
   return `${esc(main)} <button class="replay" title="Play again" onclick="play(G.say)">🔊</button>` +
     more.map((a) => `<div class="alt">also OK: ${esc(a)}</div>`).join("");
 }
-// The whole old answer with the mistake underlined ("…" in the snippet = parts underlined one by one).
+// A few sentences around the mistake with it underlined (asked 2026-12-03: not the whole answer).
+// The server finds `marks` (fuzzy, so a half-fixed log row still underlines the right words).
+// Never print the logged snippet under it: that snippet can be the answer itself.
 function markSaid(it) {
-  const full = it.full || it.said;
-  let html = esc(full), hit = false;
-  for (const part of it.said.split(/\s*…\s*/).map((x) => x.trim()).filter(Boolean)) {
-    const e = esc(part);
-    if (html.includes(e)) { html = html.replace(e, `<u>${e}</u>`); hit = true; }
-  }
-  return hit || !it.full ? html : `${html}<div class="alt">→ ${esc(it.said)}</div>`;
+  const text = it.ctx || it.full || it.said, marks = it.marks || [];
+  if (!marks.length) return esc(text);
+  let html = "", at = 0;
+  for (const [a, b] of marks) { html += esc(text.slice(at, a)) + `<u>${esc(text.slice(a, b))}</u>`; at = b; }
+  return html + esc(text.slice(at));
 }
 function resultBox(head, it, extra = "", allAlts = false) {
   return `<div class="gres"><div class="big">${head}</div>${extra}

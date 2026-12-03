@@ -7,6 +7,7 @@ Serves the page in gui/static/, runs today.py for the start screen, and keeps
 one live Claude Code session (claude -p with stream-json in and out). The page
 gets Claude's output as server-sent events from /api/events.
 """
+import difflib
 import hashlib
 import json
 import random
@@ -332,7 +333,61 @@ def review_items(day):
         it["question"] = ctx.get("question") or asked.get(it["block"], "")
         it["full"] = ctx.get("full", "")
         it["fixed"] = ctx.get("fixed", "")
+        it["ctx"], it["marks"] = short_context(it["full"] or it["said"], it["said"])
     return items
+
+
+def _sentences(text):
+    """Sentences with their start offsets ('. ' '? ' '! ' and ' / ' end one)."""
+    out, start = [], 0
+    for m in re.finditer(r"(?<=[.?!])\s+|\s+/\s+", text):
+        out.append((start, text[start:m.start()]))
+        start = m.end()
+    out.append((start, text[start:]))
+    return [(s, t) for s, t in out if t.strip()]
+
+
+def _locate(part, sents):
+    """(start, end) of `part` in the text: exact, else the closest stretch of one sentence
+    (the logged snippet is sometimes already half-fixed, e.g. 가족한테 for 가족한데)."""
+    best = None
+    for off, s in sents:
+        i = s.find(part)
+        if i >= 0:
+            return off + i, off + i + len(part)
+    for off, s in sents:
+        blocks = [b for b in difflib.SequenceMatcher(None, part, s, autojunk=False).get_matching_blocks() if b.size]
+        hit = sum(b.size for b in blocks)
+        if blocks and hit >= 0.5 * len(part.replace(" ", "")) and (not best or hit > best[0]):
+            lo, hi = blocks[0].b, blocks[-1].b + blocks[-1].size
+            while lo > 0 and not s[lo - 1].isspace():          # whole words: 가족한]데 → 가족한데]
+                lo -= 1
+            while hi < len(s) and not (s[hi].isspace() or s[hi] in ".?!,"):
+                hi += 1
+            best = (hit, off + lo, off + hi)
+    return best[1:] if best else None
+
+
+def short_context(full, said):
+    """Asked 2026-12-03: not the whole answer, just a few sentences around the mistake,
+    with the mistake underlined. Returns (text, [[start, end], …]) in that text."""
+    sents = _sentences(full)
+    spans = [sp for p in said.split("…") if p.strip() and (sp := _locate(p.strip(), sents))]
+    if not spans:
+        return " ".join(t for _, t in sents[:2]), []
+    idx = [k for k, (off, t) in enumerate(sents) if any(off <= a < off + len(t) + 1 for a, _ in spans)]
+    lo, hi = min(idx), max(idx)
+    if hi == lo and lo > 0 and len(sents[lo][1]) < 40:     # a short sentence reads better with the one before
+        lo -= 1
+    hi = min(hi, lo + 2)
+    start, end = sents[lo][0], sents[hi][0] + len(sents[hi][1])
+    marks = []
+    for a, b in sorted(sp for sp in spans if start <= sp[0] and sp[1] <= end):
+        if marks and a <= marks[-1][1] + start:              # overlapping parts → one mark
+            marks[-1][1] = max(marks[-1][1], b - start)
+        else:
+            marks.append([a - start, b - start])
+    return full[start:end], marks
 
 
 def review_game(day):

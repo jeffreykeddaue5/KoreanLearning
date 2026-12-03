@@ -276,3 +276,18 @@ table.beat td { padding: 3px 14px 3px 0; }
 .patIntro .frame { font-size: 20px; }
 .patIntro .shape, .patIntro .ex { font-size: 15px; }
 .patIntro .note { font-size: 13px; color: var(--dim); }
+
+/* ---------- 2026-12-03: calmer prompt card ---------- */
+#steps, #recHelp { display: none !important; }
+.context { font-size: 15px; color: var(--dim); font-style: italic; margin: 2px 0 8px; }
+.context::before { content: "Context: "; font-style: normal; font-weight: 600; }
+.suggest, .starter { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 15px;
+  margin-top: 10px; padding: 6px 10px; border-radius: 8px; background: var(--mute); }
+.suggest .sDot { color: var(--dim); }
+.suggest .sWord { color: var(--dim); }
+.suggest .sWord b { color: var(--fg); }
+.suggest .sPat { color: var(--accent); }
+.sTag { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); margin-right: 4px; }
+.starter { font-size: 17px; border: 1px dashed var(--line); animation: fadeIn .6s ease; }
+.hints button { font-size: 13px; padding: 3px 10px; opacity: .8; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
