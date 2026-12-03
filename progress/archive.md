@@ -56,6 +56,8 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 
 ## Session log (older)
 
+- 2026-11-14 · practice-mistakes · drill · strong: 못 들은 탓에, 편해지기까지, 양이 적어서, 사진을 못 찍어서, 하는 것을 좋아해요, 가는 대신에, 봐 버렸는데 일을 못 했어요 · fix: 문이 닫혀서, 실컷 + no count (15개나)
+- 2026-11-13 · review #59, #60 + #5, #12, #21, #24, #32 (+ #19) · conversation · strong: 매진되는 바람에 (no hint), 친구가 계획을 바꾸는 바람에, 실컷 먹어 버렸어요, 컴퓨터에 빠졌는데, 꾸준히 공부하다 보니까, 만나려다가 · fix: 좋아하다 + 을/를 ×2, 가는 대신에, 돈을 다 써 버렸어요, 치고 싶은지 모르겠어요, self-talk -나?
 - 2026-11-11 · lesson prep (#57, #58 + weekend rehearsal + tutor questions) · conversation · strong: 사진을 봤더니 감동을 받았어요, 저녁 식사를 하느라고, 가 봤더니 은근히 맛있더라고요, 계획을 안 세웠어요 · fix: 먹었더니 (3rd person) → 먹더니, 잊어버린 탓에, 양이 많아서, 한 게 재미있었어요, 잘하게 되기까지, 갈지도 몰라요
 - 2026-11-09 · review #57, #58 + #13, #27, #28, #34, #55 · conversation · strong: 데이트하느라고 (no hint), 말한들, 질리기까지 1달밖에 안 걸렸어요, 벅찬가 봐요 (unprompted) · fix: 휴일에라도, 이직 → 결국 + 해야 할 거예요, 일은 쉬운걸요, 안 걸렸어요
 - 2026-11-08 · long #57, #58 + review #5, #6, #12, #15, #21, #32, #49 · conversation · strong: 실컷 먹었더니 (unprompted), 데이트하느라고, 진작 … 보낼걸 그랬어요, 활발한 반면에, 카페에 마시러 다녀요, 은근히 방해되더라고요 · fix: 사귀다 vs 데이트하다, 모르지만 (tense), 1달밖에 안 걸렸어요, 하 dropped (통화하는지, 일하느라고)

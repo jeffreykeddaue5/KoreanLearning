@@ -30,7 +30,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - from: #57 -았/었더니 · 💡 Q4/Q5 (11-28, 11-29) · listening 계절
 - example: 막상 보기 시작했더니 생각보다 재미있더라고요.
 - example: 막상 가 봤더니 말차가 생각보다 훨씬 맛있더라고요.
-- status: learning
+- status: owned 2026-12-03
 
 ### P2 · 보통 ___(V)-는데, 요즘은 ___(N)에도 도전하고 있어요
 - meaning: I usually do V, but these days I'm also trying N
@@ -70,6 +70,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 
 ## Judged
 - 12-03 · P1 solid (no hint in podcast v3 ×2, v4, lesson review ×4; slips: 막상 dropped, -았/었더라고요 once) → next pattern; P1/P2 one more day each to own them. P2 solid enough (podcast v4 ✔ free speech; v3 half). Next: P3.
+- 12-03 · P3 not solid (1 card use, with the frame; nothing in free speech yet) → repeat tomorrow with P6 as planned. P1 → owned (✔ no hint on 12-01, 12-02, 12-03); comes back once a week. Watch: 막상 only for something new.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -92,3 +93,6 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-02 · P1 · ✏️ · no hint · 막상 글램핑을 해 봤더니 생각보다 어이없더라고요. (lesson review 4; pattern forced onto the wrong topic → 막상 우산 없이 나가 봤더니 생각보다 비가 많이 오더라고요)
 - 12-02 · P1 · ✔ · no hint · 막상 가 봤더니 생각보다 독일 빵이 너무 맛있더라고요. (lesson review 5)
 - 12-02 · P2 · ✏️ · no hint · 보통 피곤하면 30분 동안 잠을 자는데 요즘은 한국어를 공부하는 것에 도전하고 있어서… (lesson review 6; habit answer to a 'now' offer → 지금 잠을 더 잔들)
+- 12-03 · P3 · ✔ · hint · 요즘 한국어를 공부하느라고 친구를 만나지 못했어요. (Q6, frame)
+- 12-03 · P1 · ✔ · no hint · 지난주에 막상 곱창을 먹어 봤더니 생각보다 훨씬 맛있더라고요. (Q5)
+- 12-03 · P1 · ✏️ · no hint · 막상 커피를 마셔 봤더니 생각보다 머리가 어지렵더라고요. (Q4; 막상 = trying something new, not an old habit → 많이 마셨더니; 어지럽더라고요)

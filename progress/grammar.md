@@ -72,7 +72,7 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 43 | -다던데(요) | 1 | 2026-12-04 | 2026-12-01 | 1 | Homework ✔ 독일 마을이 예쁘다던데 (no hint); flows into the next clause, no 요 |
 | 44 | N치고(는) | 1 | 2026-11-09 | 2026-10-13 | 0 | Right with hint (처음 만든 것치고는 잘 만들었어요) |
 | 45 | -자마자 | 3 | 2026-12-01 | 2026-11-17 | 4 | Weekly check ✔ (집에 오자마자 잠이 들었어요) |
-| 46 | -아/어 두다 | 1 | 2026-12-04 | 2026-12-01 | 1 | Homework ✔ 예약해 뒀어요; 미리 + 만들어 둘걸 (💡) |
+| 46 | -아/어 두다 | 1 | 2026-12-06 | 2026-12-03 | 1 | Session 12-03 ✔ 알람을 맞춰 놔요 (1:20 → same level); homework ✔ 예약해 뒀어요 |
 | 47 | -(으)ㄹ 뻔하다 | 1 | 2026-11-12 | 2026-10-26 | 0 | Right every turn with hint + 하마터면; not for feelings (창피할 뻔 ✗) |
 | 48 | N(이)어도 / 여도 | 1 | 2026-11-07 | 2026-11-04 | 0 | Right with hint (고등학생 나이여도, L18) |
 | 49 | V-(으)러 다니다 | 0 | 2026-11-16 | 2026-11-15 | 0 | 가러 다녀요 ✗ (→ 쉬러); 찜질방에서 ✗ → 찜질방에 |
@@ -83,9 +83,9 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 54 | -(으)ㄴ 지 얼마 안 되다 / 오래되다 | 1 | 2026-11-12 | 2026-10-25 | 0 | Right with hint (뒷담화를 한 지 오래됐어요); only N → N밖에 안 됐어요 |
 | 55 | -기까지 + 기간 | 0 | 2026-11-16 | 2026-11-15 | 0 | Right with hint (준비하기까지 5시간이나 걸렸어요) |
 | 56 | -(으)ㄴ 이후로 | 1 | 2026-11-12 | 2026-10-25 | 0 | Right twice with hint (체한 이후로, 결혼한 이후로) |
-| 57 | V-았/었더니 | 4 | 2026-12-31 | 2026-12-01 | 8 | Weekly ✔ 0:24 (막상 자막을 꺼 봤더니 …) → L4; homework ✔ 가려 봤더니 |
-| 58 | V-느라(고) | 2 | 2026-12-08 | 2026-12-01 | 5 | Weekly: only echoed the question (요리하느라고 힘들지 않았어요) → no pass; homework ✔ 굽느라고 전화를 못 했어요 |
+| 57 | V-았/었더니 | 4 | 2027-01-02 | 2026-12-03 | 9 | Session 12-03 ✔ 0:46 막상 곱창을 먹어 봤더니 (no hint; L4 stays, sessions cap at 2); Q4: 막상 봤더니 for an old habit → 많이 마셨더니 |
+| 58 | V-느라(고) | 2 | 2026-12-10 | 2026-12-03 | 5 | Session 12-03 ✔ 공부하느라고 친구를 못 만났어요 (1:14, frame → same level) |
 | 59 | -는 바람에 | 3 | 2026-12-15 | 2026-12-01 | 9 | Weekly ✔ 0:56 no hint (달리기를 하는 바람에 다시 심해졌어요) → L3 |
 | 60 | -아/어 버리다 | 3 | 2026-12-13 | 2026-11-29 | 6 | Session 11-29 ✔ 다 먹어 버렸어요 (1:32 → same level) |
 | 61 | -기로 하다 | 2 | 2026-12-08 | 2026-12-01 | 7 | Weekly: not used on the weekend question; homework ✔ 일 년에 한 번 가기로 했어요 |
-| 62 | -(으)ㄹ 만하다 | 2 | 2026-12-08 | 2026-12-01 | 6 | Weekly 2:04 ✏️ 자막 없이 볼 만해요 → 해 볼 만해요 (worth trying = 해 볼 만하다); over 60 s → same level |
+| 62 | -(으)ㄹ 만하다 | 2 | 2026-12-10 | 2026-12-03 | 7 | Session 12-03 ✔ 한번 먹어 볼 만해요 (0:46, no hint; capped at 2) |

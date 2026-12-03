@@ -13,6 +13,7 @@ One line per week, newest first, written by the weekly check.
 
 One line per session, newest first. Keep the last 15 lines; older lines move to `archive.md`.
 
+- 2026-12-03 · new week set (focus list, no new points; GUI) · Q6, Q5, Q2, Q4, Q1 (first time) · avg 1:12 (last 0:59; starter on 4/5) · patterns P3 1/1 (frame), P1 2/2 no hint (1 forced) → P1 owned · strong: 막상 곱창을 먹어 봤더니 생각보다 훨씬 맛있더라고요 (0:46), 공부하느라고 친구를 못 만났어요, 알람을 맞춰 놔요, 웬만하면 … 마시려고 해요 · fix: 커피를 마시다 (recurring), 어지럽더라고요, answer the question first
 - 2026-12-02 · lesson review L22 3/6 (GUI) · 가리다, 아늑하다, -(으)ㄹ까 고민하다, 찜찜하다, 처음 가요 (dodged: answered 네), 지금 잔들 (missed: habit answer) · avg 0:59 (no format hints) · patterns P1 4/5 ✔ no hint, P2 0/1 · strong: 막상 텐트에서 자 봤더니 생각보다 너무 아늑하더라고요, 한번 가 볼 만해요 · fix: 외식당 → 식당, 어이없다 misused, answer the 'now' question first
 - 2026-12-01 · weekly test (GUI) 5/7 + homework 5/5 · Q6, yesterday (new), Q3, Q4, 왜 (new), Q2, Q1 past · avg 0:53 (Thu 0:59; last tries 1:41) · patterns P1 6/7, P2 2/3, all without the hint · strong: 어제는 … 몰아봤어요 (past right after a habit Q, 0:24), 달리기를 하는 바람에 (0:56, → L3), 막상 칠면조를 구워 봤더니 생각보다 쉽더라고요 (0:38), 예쁘다던데 (#43, no hint) · fix: 해 볼 만해요 (not 볼 만해요), past weekend Q → past, 게임에 도전 ✕, 피클볼을 치다, 감기가
 - 2026-11-29 · weekend (Sun, GUI) · Q1 past ×2, Q2, Q3, Q4, Q5 (weekend story; frame on all) · avg 1:31 (last 1:02) · strong: 안 하기로 했어요 (choice), 웬만하면 안 나가려고 해요, 굽느라고 못 으깼어요, 쉬었더니 많이 나았어요, 제일 기억에 남는 건 카페에 간 거예요 (both game misses fixed), 많이 이해되더라고요 (cleared) · fix: 사서 데웠어요 (-아/어서, not -고), 어지러워서, 결말에 반전이 있었어요
@@ -27,5 +28,3 @@ One line per session, newest first. Keep the last 15 lines; older lines move to 
 - 2026-11-18 · lesson review L20 3/8 (ended early; rest of the time went to redesigning the weekly loop: questions → podcast → test, say-then-type timer) · strong: 전분을 넣으세요, 재킷이라도 껴입으세요 · fix: 차라리 + -ㄹ걸, 녹이다
 - 2026-11-16 · review #59, #60 (stopped at 2/7; Mon review dropped, schedule reworked) · conversation · strong: 결항되는 바람에 숙소를 취소해야 했어요, 치킨 한 마리를 먹어 버렸어요, warm-up 4/4 · fix: 버렸어요 (spelling), 웬만하면 … 안 먹으려고 해요, 한 게 (past) 
 - 2026-11-15 · long #59, #60 + review #5, #6, #13, #15, #21, #28, #49, #55 · conversation (holidays) · strong: 바꾸시는 바람에, 깜빡하는 바람에 (no hint), 먹어 버렸어요, 준비하기까지 5시간이나, 말려 보는 반면에 (unprompted), 결국 다투는 법이에요 · fix: 조카들하고 (not 끼리), 아이들은 (contrast), 쉬러 다녀요 / 찜질방에, 좋아하는 것 같아요
-- 2026-11-14 · practice-mistakes · drill · strong: 못 들은 탓에, 편해지기까지, 양이 적어서, 사진을 못 찍어서, 하는 것을 좋아해요, 가는 대신에, 봐 버렸는데 일을 못 했어요 · fix: 문이 닫혀서, 실컷 + no count (15개나)
-- 2026-11-13 · review #59, #60 + #5, #12, #21, #24, #32 (+ #19) · conversation · strong: 매진되는 바람에 (no hint), 친구가 계획을 바꾸는 바람에, 실컷 먹어 버렸어요, 컴퓨터에 빠졌는데, 꾸준히 공부하다 보니까, 만나려다가 · fix: 좋아하다 + 을/를 ×2, 가는 대신에, 돈을 다 써 버렸어요, 치고 싶은지 모르겠어요, self-talk -나?
