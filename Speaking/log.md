@@ -1,5 +1,6 @@
 # Speaking log
 
+2026-12-03 · podcast v1 · 이번 주말 계획 (선물 → 쇼핑 → 온라인) · 1:30 · patterns: P6 미리미리 ~ 사 두려고 해요 ✔, 원래는 ~기로 했는데 다시 생각해 보니까 ✔ · fixes: 복적 → 북적 (again), 좋겠다고 생각해요 → 나을 것 같다고 생각했어요 · unsure: —
 2026-12-02 · podcast v4 · 이번 달 + 추수감사절 주말 (no notes, typed) · 3:40 · fixes: 이해됐더라고요 → 이해되더라고요, 북적일 것 같아서 + missing "so we went", tense 있었어요
 2026-12-01 · podcast v3 · 이번 달 + 추수감사절 주말 (감기 → 드라마 → 칠면조; no 말차/3D/ending) · 3:00 · self 3 (overall; "definitely improved, had a pattern loaded when needed") · Clova Note transcript · stay at 3:00 for now · unsure: —
 2026-11-30 · podcast v2 · 이번 달 + 추수감사절 주말 · 3:00 · self 2 (overall) · unsure: 드라마를 보는 시간이 별로 없어요. 게임을 하는 시간이 없어요. (fixed: 게임할 시간도 드라마 볼 시간도 별로 없어요)

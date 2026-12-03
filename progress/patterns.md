@@ -72,6 +72,8 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-03 · P1 solid (no hint in podcast v3 ×2, v4, lesson review ×4; slips: 막상 dropped, -았/었더라고요 once) → next pattern; P1/P2 one more day each to own them. P2 solid enough (podcast v4 ✔ free speech; v3 half). Next: P3.
 - 12-03 · P3 not solid (1 card use, with the frame; nothing in free speech yet) → repeat tomorrow with P6 as planned. P1 → owned (✔ no hint on 12-01, 12-02, 12-03); comes back once a week. Watch: 막상 only for something new.
 
+- 12-03 · P3 ✔ in grammar Q6 but with the format hint, not yet in free speech → tomorrow keeps P3 (+ P6, used ✔ no hint in podcast v1). P1 owned 12-03.
+
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
 - 12-01 · P2 · ✔ · no hint · 퇴근하고 나면 보통 3D 모델링을 하는데, 요즘은 한국어 공부에도 도전하고 있어요.
@@ -96,3 +98,4 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-03 · P3 · ✔ · hint · 요즘 한국어를 공부하느라고 친구를 만나지 못했어요. (Q6, frame)
 - 12-03 · P1 · ✔ · no hint · 지난주에 막상 곱창을 먹어 봤더니 생각보다 훨씬 맛있더라고요. (Q5)
 - 12-03 · P1 · ✏️ · no hint · 막상 커피를 마셔 봤더니 생각보다 머리가 어지렵더라고요. (Q4; 막상 = trying something new, not an old habit → 많이 마셨더니; 어지럽더라고요)
+- 12-03 · P6 · ✔ · no hint · 이번 주에 미리미리 선물은 사 두려고 해요. (podcast v1, free speech; 💡 선물을 미리미리)
