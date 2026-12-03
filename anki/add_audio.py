@@ -35,12 +35,22 @@ def filename(text):
 
 
 async def synth(text, sem):
+    """Retries (edge-tts sometimes drops a request); b"" if it still fails, so one bad clip
+    doesn't sink the whole batch (2026-12-03). That field is simply retried next run."""
     async with sem:
-        out = b""
-        async for chunk in edge_tts.Communicate(text, VOICE).stream():
-            if chunk["type"] == "audio":
-                out += chunk["data"]
-        return out
+        for attempt in range(4):
+            try:
+                out = b""
+                async for chunk in edge_tts.Communicate(text, VOICE).stream():
+                    if chunk["type"] == "audio":
+                        out += chunk["data"]
+                if out:
+                    return out
+            except Exception as e:
+                err = e
+            await asyncio.sleep(2 * (attempt + 1))
+        print(f"no audio for: {text!r}")
+        return b""
 
 
 def connect(action, **params):
@@ -73,10 +83,13 @@ async def via_connect():
     for n, missing in todo:
         fields = {}
         for f, text in missing.items():
+            if not audio[text]:
+                continue
             name = connect("storeMediaFile", filename=filename(text),
                            data=base64.b64encode(audio[text]).decode())
             fields[f] = n["fields"][f]["value"] + f" [sound:{name}]"
-        connect("updateNoteFields", note={"id": n["noteId"], "fields": fields})
+        if fields:
+            connect("updateNoteFields", note={"id": n["noteId"], "fields": fields})
     print(f"Added audio to {len(todo)} notes ({len(audio)} clips) via AnkiConnect.")
 
 
@@ -110,7 +123,7 @@ async def main():
         for n in todo:
             for f in FIELDS:
                 text = plain(n[f])
-                if text and "[sound:" not in n[f]:
+                if text and "[sound:" not in n[f] and audio.get(text):
                     name = col.media.write_data(filename(text), audio[text])
                     n[f] += f" [sound:{name}]"
         col.update_notes(todo)
