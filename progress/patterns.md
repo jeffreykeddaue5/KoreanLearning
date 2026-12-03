@@ -14,7 +14,13 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 |---|---|
 | 2026-12-01 | P1 · P2 |
 | 2026-12-02 | P1 · P2 |
-| 2026-12-03 | P1 · P2 |
+| 2026-12-03 | P3 · P1 |
+| 2026-12-04 | P3 · P6 |
+| 2026-12-05 | P6 |
+| 2026-12-06 | P4 · P5 |
+| 2026-12-07 | P4 · P6 |
+| 2026-12-08 | P3 · P6 |
+| 2026-12-09 | P6 · P2 |
 
 ## Bank
 
@@ -53,6 +59,17 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - from: listening 계절 (story) · 회화 11-30
 - example: 그냥 그럴 거라고 생각했는데 진짜 맛있는 거예요!
 - status: learning
+
+### P6 · 미리 ___(V)-아/어 둘걸 그랬어요 / 미리 ___(V)-아/어 뒀거든요
+- meaning: I should have V'd in advance / (because) I'd V'd in advance
+- shape: 아/네, ___. 미리 ___ 둘걸 그랬어요. — or — 네, 미리 ___ 뒀거든요.
+- from: homework 11-17 (알람을 두 개 맞춰 놓을걸), 12-01 (미리 만들어 둘걸 · 미리 예약해 뒀거든요) · #46 · #40
+- example: 알람을 두 개 미리 맞춰 놓을걸 그랬어요.
+- example: 네, 숙소를 미리 예약해 뒀거든요.
+- status: learning
+
+## Judged
+- 12-03 · P1 solid (no hint in podcast v3 ×2, v4, lesson review ×4; slips: 막상 dropped, -았/었더라고요 once) → next pattern; P1/P2 one more day each to own them. P2 solid enough (podcast v4 ✔ free speech; v3 half). Next: P3.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.

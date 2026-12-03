@@ -2,6 +2,14 @@
 
 Real-life questions from grammar sessions. Each comes back until it's smooth (✔ without a hint, ≤ 30 s, twice in a row). Format and rules: `.claude/skills/korean-mentor/session.md`.
 
+## Week of 12-02 · theme: homework mistakes that keep coming back (no lesson; focus list in weeks/2026-12-02.md)
+### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (피클볼을 치다; 감기가 나았어요 이/가; #61)
+### Q2 · 요즘 아침에 잘 일어나요? 알람은 몇 개 맞춰 놔요? (알람이 울리다, 두 개, 맞춰 놓다; #59 -는 바람에)
+### Q3 · 남해 독일 마을 여행 준비는 어떻게 하고 있어요? 미리 해 둔 거 있어요? (#46 미리 -아/어 두다; 다음 달, 일 년에 한 번)
+### Q4 · 요즘 커피 하루에 몇 잔 마셔요? (마시다, 잔; 웬만하면 -려고 해요)
+### Q5 · 지난주에 먹은 것 중에 제일 맛있었던 게 뭐예요? (맛있다 not 좋다; 맵다 vs 얼큰하다; P1)
+### Q6 · 요즘 바빠서 못 한 거 있어요? (#58 -느라고 + 못; 가족한테; P3)
+### Q7 · 이번 주는 수업이 없었죠? 그 시간에 뭐 했어요? (past; -다 보니까 … -아/어 버렸어요)
 ## Week of 11-25 · theme: this month & Thanksgiving weekend (light week, review #57–#62)
 ### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (#61 -기로 했어요; who decided: -자고 해서요)
 - 11-26 · 0:28 · ✔ 이번 주말에는 쇼핑하기로 했어요. 여자친구가 쇼핑하자고 해서요. (frame; 💡 가자고 해서요)

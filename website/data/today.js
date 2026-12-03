@@ -3,7 +3,7 @@
 // 날씨는 페이지가 Open-Meteo 에서 바로 가져오고, 표현은 아래 weather 모음에서 날씨에 맞게 고른다.
 // 한국어 줄마다 *_en 이 있어야 한다 (흐리게 보이다가 누르면 보인다).
 const TODAY = {
-  "week": "2026-11-26 ~ 2026-12-02",
+  "week": "2026-12-03 ~ 2026-12-09",
   "days": {
     "2026-11-07": {
       "mood": {
@@ -237,6 +237,69 @@ const TODAY = {
         "meaning": "to feel nervous",
         "sentence": "수업 전에는 아직도 조금 긴장돼요",
         "sentence_en": "I still get a little nervous before the lesson"
+      }
+    },
+    "2026-12-03": {
+      "mood": {
+        "face": "(￣▽￣)ゞ",
+        "word": "여유롭다",
+        "meaning": "relaxed, having time to spare",
+        "sentence": "이번 주는 수업이 없어서 좀 여유로워요",
+        "sentence_en": "There's no lesson this week, so I have a bit of time to spare"
+      }
+    },
+    "2026-12-04": {
+      "mood": {
+        "face": "(´-ω-`)",
+        "word": "나른하다",
+        "meaning": "drowsy and languid, heavy-bodied (a warm afternoon, after lunch)",
+        "sentence": "점심을 먹고 나니까 너무 나른해요",
+        "sentence_en": "After eating lunch I feel so drowsy"
+      }
+    },
+    "2026-12-05": {
+      "mood": {
+        "face": "٩(ˊᗜˋ*)و",
+        "word": "상쾌하다",
+        "meaning": "fresh and invigorating (cold morning air, a morning run)",
+        "sentence": "아침 공기가 차가워서 상쾌해요",
+        "sentence_en": "The morning air is cold, so it feels refreshing"
+      }
+    },
+    "2026-12-06": {
+      "mood": {
+        "face": "(っ´▽`)っ",
+        "word": "느긋하다",
+        "meaning": "unhurried, taking it easy",
+        "sentence": "일요일 아침에는 느긋하게 커피를 마셔요",
+        "sentence_en": "On Sunday mornings I drink coffee without rushing"
+      }
+    },
+    "2026-12-07": {
+      "mood": {
+        "face": "(；´Д`)",
+        "word": "정신없다",
+        "meaning": "hectic, all over the place, no time to think",
+        "sentence": "월요일이라서 아침부터 정신없어요",
+        "sentence_en": "It's Monday, so it's been hectic since the morning"
+      }
+    },
+    "2026-12-08": {
+      "mood": {
+        "face": "(•̀ᴗ•́)و",
+        "word": "자신 있다",
+        "meaning": "to feel confident",
+        "sentence": "이번 주에는 실수를 많이 고쳐서 좀 자신 있어요",
+        "sentence_en": "I fixed a lot of mistakes this week, so I feel a bit confident"
+      }
+    },
+    "2026-12-09": {
+      "mood": {
+        "face": "(*´∀`)",
+        "word": "반갑다",
+        "meaning": "glad to see someone (again)",
+        "sentence": "2주 만에 선생님을 만나서 반가워요",
+        "sentence_en": "I'm glad to see my teacher after two weeks"
       }
     }
   },
