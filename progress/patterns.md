@@ -73,6 +73,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-03 · P3 not solid (1 card use, with the frame; nothing in free speech yet) → repeat tomorrow with P6 as planned. P1 → owned (✔ no hint on 12-01, 12-02, 12-03); comes back once a week. Watch: 막상 only for something new.
 
 - 12-03 · P3 ✔ in grammar Q6 but with the format hint, not yet in free speech → tomorrow keeps P3 (+ P6, used ✔ no hint in podcast v1). P1 owned 12-03.
+- 12-04 · grammar stopped before the first answer: no new evidence → P3 still not solid in free speech; tomorrow stays P6 as planned (P3 back on 12-08).
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
