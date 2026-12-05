@@ -445,6 +445,34 @@ def daily_mistakes(days=14):
     return sorted(filled, key=lambda v: v["date"], reverse=True)[:days]
 
 
+def preview():
+    """progress/preview.md → the next GUI session's questions (asked 2026-12-05). Newest entry dated today or later."""
+    f = ROOT / "progress/preview.md"
+    if not f.exists():
+        return None
+    today = date.today().isoformat()
+    entries = []
+    for chunk in re.split(r"(?m)^## ", f.read_text())[1:]:
+        head, _, body = chunk.partition("\n")
+        m = re.match(r"(\d{4}-\d{2}-\d{2})\s*·\s*(.*)", head.strip())
+        if not m:
+            continue
+        e = {"date": m.group(1), "kind": m.group(2).strip(), "patterns": "", "rounds": []}
+        pm = re.search(r"(?m)^- patterns:\s*(.+)$", body.split("### ")[0])
+        if pm:
+            e["patterns"] = pm.group(1).strip()
+        for r in re.split(r"(?m)^### ", body)[1:]:
+            rh, _, rb = r.partition("\n")
+            parts = [x.strip() for x in rh.split("·")]
+            rd = {"n": parts[0], "qid": parts[1] if len(parts) > 2 else "", "ko": parts[-1]}
+            for k, v in re.findall(r"(?m)^- (about|follow-ups|think|watch|word):\s*(.+)$", rb):
+                rd[k.replace("-", "_")] = v.strip()
+            e["rounds"].append(rd)
+        entries.append(e)
+    up = sorted((e for e in entries if e["date"] >= today), key=lambda e: e["date"])
+    return up[0] if up else None
+
+
 def main():
     wk = week()
     tick_anki(wk)
@@ -465,6 +493,7 @@ def main():
         "speaking": speaking(),
         "daily_mistakes": daily_mistakes(),
         "patterns": patterns(),
+        "preview": preview(),
         "anki": ak,
         "lessons": len(list((ROOT / "Homework").glob("[0-9][0-9]-*.md"))),
     }

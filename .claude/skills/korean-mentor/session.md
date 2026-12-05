@@ -22,6 +22,13 @@ An honest review on 12-05 found the old format trained "build one correct patter
 - **Smooth now means:** ✔, answered first, start ≤ 5 s on every turn, twice in a row.
 - **History line:** one per thread: `- 12-06 · start 4s/2s/7s · talk 0:21/0:18/0:35 · ✔✔✏️ · T1 … / T2 … / T3 … (→ fix)` (keep `(frame)`, `(starter)` marks).
 
+## Preview (내일 세션, asked 2026-12-05)
+
+The website's `#/preview` page shows the **next** GUI grammar session's questions so the user knows what's coming. It's built from `progress/preview.md` (format at the top of that file).
+- **Write it at the end of every run** (korean-mentor step 5) for the next day that has a GUI grammar session (grammar / review / weekend; Tuesday's test and Wednesday's lesson review don't get one). Pick the rounds the normal way (Picking each session, Kind turns, weekend flip, due points, game misses known so far), in the order they'll be asked. Each round: the Korean opener (hidden on the site), `about` (English, what the question is about), `follow-ups` (the direction: 3 keywords with →), `think` (one English prompt to picture an answer), `watch` (one likely mistake from mistakes.md / the focus list, as the right form), `word`. The friend/statement round: its Korean statement as the opener. Patterns line = that day's Plan row. Never an answer frame or model answer.
+- **The session follows it:** Setup reads today's entry; the openers are asked **in that order, word for word**. Follow-ups still react to what the user says, and due points / open mistakes still go into them. Replace an opener only if it no longer makes sense (e.g. they already told the story), and say so in one line in the end recap. If today's review game adds misses, fold them into follow-ups, not new openers.
+- Keep only the last ~7 entries in the file (delete older ones).
+
 ## Kind of session
 
 The day's Schedule row says which kind; arguments override it (`/korean-mentor 35-44` = those points as targets).
@@ -68,7 +75,7 @@ Real-life questions from grammar sessions. Each comes back until it's smooth (�
 
 Keep setup to a few lines on screen; don't show the files you read.
 
-1. Read `progress/questions.md`, `progress/grammar.md`, `progress/mistakes.md`, `progress/patterns.md` (today's 오늘의 패턴) and the top of `progress/log.md`. Note the user's recent average answer time (Session log) to compare at the end.
+1. Read `progress/preview.md` (today's entry = the openers, in order; see **Preview**), `progress/questions.md`, `progress/grammar.md`, `progress/mistakes.md`, `progress/patterns.md` (today's 오늘의 패턴) and the top of `progress/log.md`. Note the user's recent average answer time (Session log) to compare at the end.
 2. Read `Grammar/README.md`, then only the files holding today's targets.
 3. **Due points** (`progress/grammar.md`, Next review ≤ today): fold 2–4 into follow-up questions; they don't get prompts of their own. Missed grammar block earlier this week → +2.
 4. **Review game misses:** if `gui/state/review-<date>.json` exists for the last day's log, its `misses` (still wrong in the game) come first as follow-up targets: set up the same choice again in a new situation. Then the open mistakes below.

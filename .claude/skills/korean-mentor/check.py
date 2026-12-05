@@ -107,6 +107,11 @@ _tm = (datetime.date.fromisoformat(T) + datetime.timedelta(days=1)).isoformat()
 check(f"| {_tm} |" in _pt, f"patterns: tomorrow ({_tm}) has a 오늘의 패턴 row",
       f"patterns: no Plan row for {_tm} in progress/patterns.md → add one (session.md → 오늘의 패턴)")
 
+# 내일 세션: progress/preview.md has an entry for the next day with a GUI grammar session (2026-12-05)
+_pv = Path("progress/preview.md").read_text() if Path("progress/preview.md").exists() else ""
+check(f"## {_tm}" in _pv, f"preview: tomorrow ({_tm}) has a 내일 세션 entry",
+      f"preview: no entry for {_tm} in progress/preview.md → write it if tomorrow has a GUI grammar session (session.md → Preview)")
+
 # 이번 주 회화: made on Monday, used Mon–Fri (2026-11-30)
 _d = datetime.date.fromisoformat(T)
 if _d.weekday() < 5:

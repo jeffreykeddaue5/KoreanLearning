@@ -613,6 +613,7 @@ function viewHome() {
   html += todayPlan();
   html += `<div class="home-grid">${todayPhraseCard()}${todayArticle(posts)}</div>`;
   html += mistakesMini(3);
+  html += previewMini();
   html += weekGlance();
 
   html += sectionHead("이번 주", "수요일 수업 후 바뀌어요");
@@ -798,6 +799,48 @@ function mistakesMini(n) {
       <div class="box-body"><ul class="mm-list dm-wrap quiz">${rows.map((r) => `<li class="dm-card mini"><span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span><span class="dm-reveal small">▸ tap to check</span></li>`).join("")}</ul>
         ${rest > 0 ? `<p class="all"><a href="#/mistakes">→ ${rest}개 더 보기</a></p>` : ""}</div>
     </section>`;
+}
+
+// ===== 내일 세션 (2026-12-05): the next GUI session's questions, from progress/preview.md =====
+// Korean hidden (tap to show: the session plays it as listening practice); no answer frames.
+function previewWhen(p) {
+  const today = ymd(new Date());
+  return p.date === today ? "오늘 세션" : "내일 세션";
+}
+function previewRound(r) {
+  const rows = [["About", r.about], ["Follow-ups go toward", r.follow_ups], ["Think", r.think], ["Watch", r.watch], ["Word to try", r.word]]
+    .filter(([, v]) => v).map(([k, v]) => `<tr><td class="small">${k}</td><td>${esc(v)}</td></tr>`).join("");
+  return `
+    <li class="pv-round">
+      <div class="pv-head"><span class="pv-n">${esc(r.n)}</span>
+        <button class="pv-ko" type="button" data-ko="${esc(r.ko)}">한국어 보기 <span class="small">tap</span></button></div>
+      <table class="pv-table">${rows}</table>
+    </li>`;
+}
+function previewMini() {
+  const p = S.preview;
+  if (!p) return "";
+  return `
+    <a class="box ac-blue" href="#/preview">
+      <div class="box-title">▣ ${previewWhen(p)} · ${dayLabel(p.date)} <span class="title-link">전체 보기 »</span></div>
+      <div class="box-body"><p class="small">${esc(p.kind)}</p>
+        <ul class="mm-list">${p.rounds.map((r) => `<li>${esc(r.n)}. ${esc(r.about || "")}</li>`).join("")}</ul></div>
+    </a>`;
+}
+function viewPreview() {
+  const p = S.preview;
+  return {
+    title: "내일 세션",
+    html: `
+      <div class="box ac-blue">
+        <div class="box-title">▼ ${p ? `${previewWhen(p)} · ${dayLabel(p.date)}` : "내일 세션"}</div>
+        <div class="box-body">${p ? `
+          <p><b>${esc(p.kind)}</b></p>
+          ${p.patterns ? `<p class="small">Today's patterns (optional): ${esc(p.patterns)}</p>` : ""}
+          <p class="small">The session opens with these questions in this order. Follow-ups depend on your answers. The Korean is hidden because the session plays it as listening practice; tap if you want to see it.</p>
+          <ol class="pv-list">${p.rounds.map(previewRound).join("")}</ol>` : '<p class="small">아직 없어요. It\'s written at the end of each day\'s study run.</p>'}</div>
+      </div>`,
+  };
 }
 
 // #/mistakes: 최근 2주, 날짜별로 접힌다 (가장 최근 날은 펼친 채로)
@@ -1448,6 +1491,7 @@ function route() {
     cards: () => viewCards(param),
     week: viewWeek,
     today: viewToday,
+    preview: viewPreview,
     mistakes: viewMistakes,
     grammar: () => viewGrammar(param),
     listening: () => viewListening(param),
@@ -1493,6 +1537,12 @@ const linePlayer = new Audio();
 let playingBtn = null;
 linePlayer.addEventListener("ended", () => playingBtn && playingBtn.classList.remove("on"));
 document.addEventListener("click", (e) => {
+  const pk = e.target.closest("button.pv-ko");
+  if (pk) {
+    const on = pk.classList.toggle("shown");
+    pk.innerHTML = on ? `${esc(pk.dataset.ko)} <span class="small">hide</span>` : '한국어 보기 <span class="small">tap</span>';
+    return;
+  }
   const qt = e.target.closest("button.dm-quiztoggle");
   if (qt) {
     const w = qt.closest(".dm-wrap");
