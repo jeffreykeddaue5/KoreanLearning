@@ -17,8 +17,8 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 | 2026-12-03 | P3 · P1 |
 | 2026-12-04 | P3 · P6 |
 | 2026-12-05 | P6 |
-| 2026-12-06 | P4 · P5 |
-| 2026-12-07 | P4 · P6 |
+| 2026-12-06 | P6 · P4 |
+| 2026-12-07 | P5 · P6 |
 | 2026-12-08 | P3 · P6 |
 | 2026-12-09 | P6 · P2 |
 
@@ -74,6 +74,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 
 - 12-03 · P3 ✔ in grammar Q6 but with the format hint, not yet in free speech → tomorrow keeps P3 (+ P6, used ✔ no hint in podcast v1). P1 owned 12-03.
 - 12-04 · grammar stopped before the first answer: no new evidence → P3 still not solid in free speech; tomorrow stays P6 as planned (P3 back on 12-08).
+- 12-05 · P6 not solid (1 card use with the frame today + 1 free-speech use in podcast v1; needs 2 in free speech) → repeat tomorrow with P4 (weekend story: plan vs what happened); P5 moves to 12-07.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -100,3 +101,4 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-03 · P1 · ✔ · no hint · 지난주에 막상 곱창을 먹어 봤더니 생각보다 훨씬 맛있더라고요. (Q5)
 - 12-03 · P1 · ✏️ · no hint · 막상 커피를 마셔 봤더니 생각보다 머리가 어지렵더라고요. (Q4; 막상 = trying something new, not an old habit → 많이 마셨더니; 어지럽더라고요)
 - 12-03 · P6 · ✔ · no hint · 이번 주에 미리미리 선물은 사 두려고 해요. (podcast v1, free speech; 💡 선물을 미리미리)
+- 12-05 · P6 · ✔ · hint · 미리 얘약해 뒀거든요. (grammar Q3, frame; 예약)

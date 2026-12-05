@@ -26,6 +26,8 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 - [어순] N하다 + 안: 안 운전하려고 해요 → 운전 안 하려고 해요 (2026-11-22), 운동을 별로 안 운동하거든요 → 운동을 별로 안 하거든요 (2026-11-25 weekly)
 - [어휘] 늘 for 'lately / since then': 요즘 유산소 운동을 늘 해요 → 자주 (2026-11-20), 늘 약을 먹어요 → 그때부터 계속 약을 먹고 있어요 (2026-11-22) (늘 = a long habit)
 
+- [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05)
+
 ## Practice mistakes
 
 Mistakes corrected in sessions. Each session's warm-up picks from here (lowest count, then oldest). +1 when fixed, reset to 0/2 when wrong, delete at 2/2. Same mistake again in a later session → move to Recurring. Max 10 items, drop the oldest.

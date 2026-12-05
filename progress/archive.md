@@ -56,6 +56,7 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 
 ## Session log (older)
 
+- 2026-11-15 · long #59, #60 + review #5, #6, #13, #15, #21, #28, #49, #55 · conversation (holidays) · strong: 바꾸시는 바람에, 깜빡하는 바람에 (no hint), 먹어 버렸어요, 준비하기까지 5시간이나, 말려 보는 반면에 (unprompted), 결국 다투는 법이에요 · fix: 조카들하고 (not 끼리), 아이들은 (contrast), 쉬러 다녀요 / 찜질방에, 좋아하는 것 같아요
 - 2026-11-14 · practice-mistakes · drill · strong: 못 들은 탓에, 편해지기까지, 양이 적어서, 사진을 못 찍어서, 하는 것을 좋아해요, 가는 대신에, 봐 버렸는데 일을 못 했어요 · fix: 문이 닫혀서, 실컷 + no count (15개나)
 - 2026-11-13 · review #59, #60 + #5, #12, #21, #24, #32 (+ #19) · conversation · strong: 매진되는 바람에 (no hint), 친구가 계획을 바꾸는 바람에, 실컷 먹어 버렸어요, 컴퓨터에 빠졌는데, 꾸준히 공부하다 보니까, 만나려다가 · fix: 좋아하다 + 을/를 ×2, 가는 대신에, 돈을 다 써 버렸어요, 치고 싶은지 모르겠어요, self-talk -나?
 - 2026-11-11 · lesson prep (#57, #58 + weekend rehearsal + tutor questions) · conversation · strong: 사진을 봤더니 감동을 받았어요, 저녁 식사를 하느라고, 가 봤더니 은근히 맛있더라고요, 계획을 안 세웠어요 · fix: 먹었더니 (3rd person) → 먹더니, 잊어버린 탓에, 양이 많아서, 한 게 재미있었어요, 잘하게 되기까지, 갈지도 몰라요

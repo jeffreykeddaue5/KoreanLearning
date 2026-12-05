@@ -13,6 +13,7 @@ One line per week, newest first, written by the weekly check.
 
 One line per session, newest first. Keep the last 15 lines; older lines move to `archive.md`.
 
+- 2026-12-05 · review (Fri catch-up, GUI; stopped at 1/6) · Q3 (first time) · avg 1:38 (last 1:12; frame, starter) · patterns P6 1/1 (frame) · strong: 미리 예약해 뒀어요 · fix: 남해에 있는 독일 식당 (recurring 는), -다던데 flows on, 예약
 - 2026-12-03 · new week set (focus list, no new points; GUI) · Q6, Q5, Q2, Q4, Q1 (first time) · avg 1:12 (last 0:59; starter on 4/5) · patterns P3 1/1 (frame), P1 2/2 no hint (1 forced) → P1 owned · strong: 막상 곱창을 먹어 봤더니 생각보다 훨씬 맛있더라고요 (0:46), 공부하느라고 친구를 못 만났어요, 알람을 맞춰 놔요, 웬만하면 … 마시려고 해요 · fix: 커피를 마시다 (recurring), 어지럽더라고요, answer the question first
 - 2026-12-02 · lesson review L22 3/6 (GUI) · 가리다, 아늑하다, -(으)ㄹ까 고민하다, 찜찜하다, 처음 가요 (dodged: answered 네), 지금 잔들 (missed: habit answer) · avg 0:59 (no format hints) · patterns P1 4/5 ✔ no hint, P2 0/1 · strong: 막상 텐트에서 자 봤더니 생각보다 너무 아늑하더라고요, 한번 가 볼 만해요 · fix: 외식당 → 식당, 어이없다 misused, answer the 'now' question first
 - 2026-12-01 · weekly test (GUI) 5/7 + homework 5/5 · Q6, yesterday (new), Q3, Q4, 왜 (new), Q2, Q1 past · avg 0:53 (Thu 0:59; last tries 1:41) · patterns P1 6/7, P2 2/3, all without the hint · strong: 어제는 … 몰아봤어요 (past right after a habit Q, 0:24), 달리기를 하는 바람에 (0:56, → L3), 막상 칠면조를 구워 봤더니 생각보다 쉽더라고요 (0:38), 예쁘다던데 (#43, no hint) · fix: 해 볼 만해요 (not 볼 만해요), past weekend Q → past, 게임에 도전 ✕, 피클볼을 치다, 감기가
@@ -27,4 +28,3 @@ One line per session, newest first. Keep the last 15 lines; older lines move to 
 - 2026-11-19 · new #61, #62 (+ #36) · week set Q1–Q7 (first time) · warm-up: ask · avg 1:02 (warm-ups 0:48) · strong: 보기로 했어요, 완전 볼만해요 in 0:25, 3D 모델링에 도전하기로 했어요, 맛있어 보이길래 (L21 fix) · fix: -다면서요 to the teller, food = 맛있다 (실력), 빠졌어요, 2000년대 초반
 - 2026-11-18 · lesson review L20 3/8 (ended early; rest of the time went to redesigning the weekly loop: questions → podcast → test, say-then-type timer) · strong: 전분을 넣으세요, 재킷이라도 껴입으세요 · fix: 차라리 + -ㄹ걸, 녹이다
 - 2026-11-16 · review #59, #60 (stopped at 2/7; Mon review dropped, schedule reworked) · conversation · strong: 결항되는 바람에 숙소를 취소해야 했어요, 치킨 한 마리를 먹어 버렸어요, warm-up 4/4 · fix: 버렸어요 (spelling), 웬만하면 … 안 먹으려고 해요, 한 게 (past) 
-- 2026-11-15 · long #59, #60 + review #5, #6, #13, #15, #21, #28, #49, #55 · conversation (holidays) · strong: 바꾸시는 바람에, 깜빡하는 바람에 (no hint), 먹어 버렸어요, 준비하기까지 5시간이나, 말려 보는 반면에 (unprompted), 결국 다투는 법이에요 · fix: 조카들하고 (not 끼리), 아이들은 (contrast), 쉬러 다녀요 / 찜질방에, 좋아하는 것 같아요
