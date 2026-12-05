@@ -173,7 +173,7 @@ function onUser(t) {
   if (/^(그만|ready|\?)$/.test(t.trim()) || !turns.length) return;
   const cur = turns[turns.length - 1];
   if (cur.answer == null && !cur.feedback) {
-    cur.answer = answerOf(t); cur.time = timeOf(t);
+    cur.answer = answerOf(t); cur.time = timeOf(t); cur.start = (t.match(/^⏱[^\n]*· start (\S+)/m) || [])[1] || "";
     const u = usedOf(t);                       // page reload: rebuild what was opened from the message
     for (const k in u) cur.used[k] = cur.used[k] || u[k];
   }
@@ -355,7 +355,7 @@ function patternHtml(b) {
 // Asked 2026-12-03: one quiet "optional" line = the pattern that fits this question (+ the other one
 // only if it fits too) and a word that fits it. Not using either never costs anything.
 function suggestHtml(b) {
-  const ps = b.intro ? [] : (b.patterns || []);
+  const ps = b.intro || (b.thread && b.thread.turn > 1) ? [] : (b.patterns || []);
   const bits = ps.map((x) => `<span class="sPat">${esc(x.frame)}</span>`);
   if (b.word) bits.push(`<span class="sWord"><b>${esc(b.word)}</b> ${esc(b.gloss || "")}</span>`);
   return bits.length ? `<div class="suggest"><span class="sTag">try</span>${bits.join('<span class="sDot">·</span>')}</div>` : "";
@@ -371,6 +371,20 @@ function showStarter() {
   box.hidden = false;
   if (viewing === null || retry) u.starter = true;
 }
+// Conversation mode (2026-12-05): one question = a thread of 2–3 turns (`thread: {turn, of, topic}`).
+// Turn 2+ shows the last answer + Claude's reaction above the follow-up; no feedback between turns.
+function threadHtml(b) {
+  const th = b.thread;
+  if (!th) return "";
+  const dots = Array.from({ length: th.of || 3 }, (_, k) => `<span class="tDot${k + 1 < th.turn ? " done" : k + 1 === th.turn ? " now" : ""}"></span>`).join("");
+  const i = turns.findIndex((t) => t.prompt === b);
+  const prev = i > 0 ? turns[i - 1] : null;
+  const prevOk = prev && th.turn > 1 && prev.answer != null;
+  return `<div class="thread"><span class="tDots">${dots}</span>${th.topic ? `<span class="tTopic">${esc(th.topic)}</span>` : ""}<span class="dim small">turn ${th.turn}/${th.of || 3}</span></div>
+    ${prevOk || b.reaction ? `<div class="tPrev">${prevOk ? `<div class="dim small">You (turn ${th.turn - 1})${prev.start ? ` · started ${esc(prev.start)}` : ""}</div><div class="tSaid">${esc(prev.answer)}</div>` : ""}
+      ${b.reaction ? `<div class="tReact">${esc(b.reaction)} ${speakerBtn(b.reaction, "Hear the reaction")}</div>` : ""}</div>` : ""}`;
+}
+const GOAL_LINE = `<div class="goalLine">Answer first, then add one detail.</div>`;
 function promptHtml(b, label, used) {
   used = used || {};
   const frame = b.frame || b.hint || "";
@@ -386,10 +400,12 @@ function promptHtml(b, label, used) {
       ${frame ? `<button class="frame${used.frameOpen ? " on" : ""}" data-hint="frame" aria-expanded="${!!used.frameOpen}">${ICON.frame} Format</button>` : ""}
       ${trap ? `<button class="trap${used.trapOpen ? " on" : ""}" data-hint="trap" aria-expanded="${!!used.trapOpen}">${ICON.trap} Past mistake</button>` : ""}
     </div>${frame ? frameBox : ""}${trapBox}` : "";
-  return `<div class="label">${esc(label || b.label || "")}</div>
+  return `${b.thread ? "" : `<div class="label">${esc(label || b.label || "")}</div>`}
+    ${threadHtml(b)}
     ${patternHtml(b)}
     ${b.context ? `<div class="context">${esc(b.context)}</div>` : ""}
     <div class="koRow">${ko} ${speakerBtn(b.ko || "", "Play the question again (Alt+P)")}</div>
+    ${GOAL_LINE}
     ${suggestHtml(b)}
     ${starterHtml(b, used)}
     ${hints}`;
@@ -405,14 +421,33 @@ function usedChips(u) {
 }
 
 function fixesHtml(b) {
-  const fx = (b.fixes || []).map((f) => `<div class="fix"><span class="said">${esc(f.said)}</span> → <span class="better">${esc(f.better)}</span>
+  const fx = (b.fixes || []).map((f) => `<div class="fix">${f.turn ? `<span class="dim small">turn ${esc(String(f.turn))} · </span>` : ""}<span class="said">${esc(f.said)}</span> → <span class="better">${esc(f.better)}</span>
       ${speakerBtn(f.better.split(" / ")[0], "Hear the fix")}<div class="why">${esc(f.why || "")}</div></div>`).join("");
   const nat = b.natural ? `<div class="fix">💡 <span>${esc(b.natural.said)}</span> → <span class="better">${esc(b.natural.better)}</span>
       ${speakerBtn(b.natural.better.split(" / ")[0], "Hear it")}<div class="why">${esc(b.natural.why || "")}</div></div>` : "";
   return fx + nat;
 }
 
+function threadFbHtml(b) {
+  const ts = b.turns || [];
+  if (!ts.length) return "";
+  const join = (k) => ts.map((t) => esc(t[k] || "–")).join(" · ");
+  const mv = b.moves;
+  return `<div class="tTimes"><span>start ${join("start")}</span><span>talk ${join("time")}</span></div>
+    ${b.last ? `<div class="dim small">last time: ${esc(b.last)}</div>` : ""}
+    <div class="tRes">${b.answered_first === false ? '<span class="bad">✗ Answer first</span>' : b.answered_first ? '<span class="good">✔ Answered first</span>' : ""}
+      ${ts.map((t) => `<span>${esc(String(t.n))} ${esc(t.result || "")}</span>`).join("")}${recBtn(arguments[1])}</div>
+    ${mv ? `<div class="moves"><div class="label">💬 Conversation moves</div>
+      <div class="${mv.reacted ? "good" : "dim"}">${mv.reacted ? "✔" : "☐"} reacted${mv.reacted_with ? ` (${esc(mv.reacted_with)})` : ""}</div>
+      <div class="${mv.asked_back ? "good" : "dim"}">${mv.asked_back ? "✔" : "☐"} asked back${mv.try ? ` → try: <b>${esc(mv.try)}</b> ${speakerBtn(mv.try, "Hear it")}` : ""}</div></div>` : ""}`;
+}
 function feedbackHtml(b, rec, used) {
+  if ((b.turns || []).length) return `<div class="label">${esc(b.label || "")}</div>
+    ${threadFbHtml(b, rec)}
+    ${fixesHtml(b)}
+    ${usedChips(used) ? `<p>${usedChips(used)}</p>` : ""}
+    ${b.slips ? `<p class="dim small">+${b.slips} small slips saved to 오늘의 실수</p>` : ""}
+    ${b.note ? `<p class="dim small">${esc(b.note)}</p>` : ""}`;
   return `<div class="label">${esc(b.label || "")}</div>
     <div class="res">⏱ ${esc(b.time || "")} · ${esc(b.result || "")}${b.last ? ` <span class="dim">(last time ${esc(b.last)})</span>` : ""}${recBtn(rec)}</div>
     ${fixesHtml(b)}
@@ -689,10 +724,44 @@ function drawSteps() {
   });
 }
 
+// Start time (2026-12-05): how many seconds until you start talking, from the mic level.
+// Needs the mic; without it no start time is sent. The goal is to start within 5 s (a filler counts).
+let vad = null, onset = null, startS = "";
+async function vadStart() {
+  vadStop();
+  onset = null;
+  const s = await micStream();
+  if (!s || !timer.start) return;
+  try {
+    const ctx = window._vadCtx || (window._vadCtx = new AudioContext());
+    if (ctx.state === "suspended") await ctx.resume();
+    const src = ctx.createMediaStreamSource(s), an = ctx.createAnalyser();
+    an.fftSize = 1024;
+    src.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    let floor = 0, n = 0, loud = 0;
+    const id = setInterval(() => {
+      if (!timer.start || timer.pausedAt) return;
+      an.getFloatTimeDomainData(buf);
+      let sum = 0; for (const x of buf) sum += x * x;
+      const rms = Math.sqrt(sum / buf.length);
+      if (n < 6) { floor = Math.max(floor, rms); n++; return; }        // first 0.3 s = room noise
+      loud = rms > Math.max(0.02, floor * 3) ? loud + 1 : 0;
+      if (loud >= 3 && onset == null) { onset = Math.max(0, seconds() - 0); vadStop(); tick(); }
+    }, 50);
+    vad = { id, src };
+  } catch (e) { vad = null; }
+}
+function vadStop() { if (vad) { clearInterval(vad.id); try { vad.src.disconnect(); } catch (e) {} vad = null; } }
+const startTag = () => startS ? ` · start ${startS}` : "";
+function freezeStart() { vadStop(); startS = onset != null ? `${onset}s` : (mic ? `${seconds()}s+` : ""); }
+
 // The page's timer is the official time in GUI mode (sent with each answer).
 function startTimer(target) {
   stopTimer(true);
+  startS = "";
   timer = { start: Date.now(), target, id: setInterval(tick, 250), pausedAt: 0 };
+  if (phase === "speak" || phase === "rspeak") vadStart();
   $("clock").hidden = false;
   tick();
   drawSteps();
@@ -712,6 +781,10 @@ function tick() {
   const s = seconds();
   $("timer").textContent = fmt(s);
   drawRing(s, s > timer.target ? "over" : "");
+  if (timer.id && mic && (phase === "speak" || phase === "rspeak")) {
+    $("goal").textContent = onset != null ? `started ${onset}s` : s <= 5 ? "start talking ≤ 5s" : "start talking…";
+    $("goal").className = onset != null ? (onset <= 5 ? "good" : "") : s <= 5 ? "good" : "late";
+  } else $("goal").className = "";
   if (s >= 60) showStarter();
 }
 function pauseTimer() {
@@ -730,6 +803,7 @@ function resumeTimer() {
   tick();
 }
 function stopTimer(clear, label) {
+  vadStop();
   const s = seconds();
   clearInterval(timer.id);
   timer.id = null;
@@ -767,13 +841,14 @@ async function send(text) {
   // `· used: frame, trap, text` = the hints opened and whether the Korean was shown (gui-mode.md).
   const used = usedTag(retrying ? retry.used : (turns[turns.length - 1] || {}).used);
   if (control) { /* sent as is */ }
-  else if (phase === "type" || phase === "rtype") text = `⏱ ${elapsed} spoken${used}\n${text}`;
+  else if (phase === "type" || phase === "rtype") text = `⏱ ${elapsed} spoken${startTag()}${used}\n${text}`;
   else if ((phase === "speak" || phase === "rspeak") && timer.start && !/^[a-zA-Z]/.test(text)) {
     const t = fmtAnswer(seconds());
+    freezeStart();
     stopTimer(false, t);
     const url = await recStop();
     if (url) setTake(url);
-    text = `⏱ ${t} typed${used}\n${text}`;
+    text = `⏱ ${t} typed${startTag()}${used}\n${text}`;
   }
   if (retrying && text !== "그만") text = `[retry ${turns[retry.i].qid}] ${text}`;
   const r = await fetch("/api/send", { method: "POST", body: JSON.stringify({ text }) });
@@ -787,6 +862,7 @@ async function send(text) {
 async function doneSpeaking() {
   if (!timer.start) return;     // audio still playing, the clock hasn't started
   elapsed = fmtAnswer(seconds());
+  freezeStart();
   stopTimer(false, elapsed);
   const url = await recStop();      // a take still running ends with the answer
   if (url) setTake(url);

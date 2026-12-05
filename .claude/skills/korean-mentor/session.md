@@ -10,15 +10,27 @@ What the user asked for (2026-11-18), and why the session looks like this:
 - **Say it, then type it (2026-11-18):** the timer measures *speaking*, not typing. The user says the answer out loud, sends `.` the moment they finish (that stops the timer), then types what they said, untimed. Feedback is on the typed version.
 - **One loop per week (2026-11-18):** the week's questions feed the podcast (v1 and v2 are built from the user's own answers) and the Tuesday weekly test (the same questions, with hints). Questions → podcast → test → lesson.
 
+## Conversation mode (asked 2026-12-05): threads, answer first, start fast
+
+An honest review on 12-05 found the old format trained "build one correct pattern sentence", not conversation: one turn per topic, answers that skipped the question to fit a pattern, 1–2 min per answer, no follow-ups, never asking back. So:
+- **A question is a thread of 3 turns** (2 for a stuck or very short one): the opener from the set, then 1–2 follow-ups (꼬리 질문) built on **what the user just said**, like a friend would ask (왜요? / 그래서 어떻게 됐어요? / 누구랑요? / 다음에는요?). Due points, open mistakes and game misses go into the follow-ups as before.
+- **No feedback between turns.** After turn 1 and 2, the reply is the next prompt card straight away (`thread.turn` 2, 3; a one-line Korean `reaction` to their answer, no fixes). Log every fix and 💡 to `progress/daily/` silently as each answer comes in. After the last turn: **one feedback card for the whole thread** (gui-mode.md), with the 1–2 most important fixes across the turns.
+- **Answer first (graded):** each turn's first sentence must answer the question asked (네, 곱창이 제일 맛있었어요 / 아니요, 아직 못 정했어요), then one detail. Didn't answer the question at all → ✏️ for that turn, fix = the direct answer. Answered but buried after other sentences → ✔ with `answered_first: false` and a 💡 showing the answer-first version. Patterns are only ever the detail, never a reason to skip the answer.
+- **Patterns:** recommended on **turn 1 only** (the card hides them on follow-ups); follow-ups are plain conversation.
+- **Conversation moves (one per thread, counted in the feedback):** did they **react** (아 진짜요? / 그렇구나 / 맞아요) to your reaction or a statement, and did they **ask back** (…는 어때요? / … 가 본 적 있어요?). At least one turn per session is a statement from you (`context`: "Your friend shares something; react and ask something back.", `ko`: e.g. 저는 이번 주말에 처음으로 스키 타러 가요.): grade it on react + ask back. When they ask back, answer in one Korean line in the next card's `reaction`.
+- **Start time:** the page sends `· start 4s` (seconds until their voice started; `4s+` = never detected). The goal is **≤ 5 s**, fillers count (음… / 글쎄요… / 아, 그거요?). Report start per turn next to talk time; over 5 s on most turns → one `note`: "start with a filler, then think". Start time never changes ✔/✏️.
+- **Smooth now means:** ✔, answered first, start ≤ 5 s on every turn, twice in a row.
+- **History line:** one per thread: `- 12-06 · start 4s/2s/7s · talk 0:21/0:18/0:35 · ✔✔✏️ · T1 … / T2 … / T3 … (→ fix)` (keep `(frame)`, `(starter)` marks).
+
 ## Kind of session
 
 The day's Schedule row says which kind; arguments override it (`/korean-mentor 35-44` = those points as targets).
 
 | Kind | When | Main block | Turns |
 |---|---|---|---|
-| **new** | Thu | intro of the 2 new points, then **this week's question set**, first time | 5 |
-| **review** | Fri (and catch-up days) | the week's question set again + 2–3 rough questions from earlier weeks | 6 |
-| **weekend** | Sun | the weekend questions in the past, with follow-ups that build the story (feeds Monday's podcast) | 6 |
+| **new** | Thu | intro of the 2 new points, then **this week's question set**, first time | 3 threads × 3 turns |
+| **review** | Fri (and catch-up days) | the week's question set again + 1 rough question from earlier weeks | 4 threads × 3 turns |
+| **weekend** | Sun | the weekend questions in the past, with follow-ups that build the story (feeds Monday's podcast) | 4 threads × 3 turns |
 
 **Introducing a new point** (kind new, or a point the user hasn't seen): before the timer starts, explain in English in 4–6 lines: meaning, form (one irregular example if relevant), when to use it, how it differs from the closest point they know (the file's **Compare** table). 2 examples with translations. Then one easy prompt with a hint, untimed.
 
@@ -78,7 +90,7 @@ Keep setup to a few lines on screen; don't show the files you read.
 The user speaks best from what they've memorized, so each prompt **recommends** one of today's 1–2 patterns from `progress/patterns.md` (the **Plan** row for today; no row → the newest row before today, and add today's row). Applies to every GUI block: grammar, review, weekend session, weekly test, lesson review.
 - **Recommend only the pattern that fits this question** (`patterns` = that one). Both only when both really fit the natural answer. Never bend a question so far that the pattern sounds forced (12-02: 막상 … 봤더니 pushed onto "are you OK, you're soaked?" gave a wrong answer).
 - **It's a suggestion, never a requirement (asked 2026-12-03):** not using the pattern (or the suggested word) costs nothing: no ✏️, no "pattern not used" fix, no lost +1, no Smooth delay. Grade the answer only on whether it's correct, natural and answers the question. If they skipped it, at most one 💡 can show the pattern version, and only when it would genuinely sound better.
-- **Answer shape:** a short direct answer first (아니요 / 네 / 괜찮아요 …), then the pattern sentence if it fits. More is fine, never needed.
+- **Answer shape:** a short direct answer first (아니요 / 네 / 괜찮아요 …), then the pattern sentence if it fits. More is fine, never needed. Answer-first is graded (Conversation mode); the pattern never is.
 - **Format hint (`frame`)** = the recommended pattern fitted to this question (blanks labelled as usual).
 - **Model answers and fixes** use the pattern where it fits naturally; otherwise plain natural Korean.
 - **Feedback:** `note` may say `✔ pattern` when they used it; say nothing when they didn't.

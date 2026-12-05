@@ -291,3 +291,22 @@ table.beat td { padding: 3px 14px 3px 0; }
 .starter { font-size: 17px; border: 1px dashed var(--line); animation: fadeIn .6s ease; }
 .hints button { font-size: 13px; padding: 3px 10px; opacity: .8; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Conversation mode (2026-12-05): thread of 2–3 turns, start time, one feedback card per thread */
+.thread { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tDots { display: inline-flex; gap: 6px; }
+.tDot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.tDot.done { background: var(--ok); border-color: var(--ok); }
+.tDot.now { background: var(--warn); border-color: var(--warn); }
+.tTopic { font-weight: 600; }
+.tPrev { background: var(--mute); border-radius: 8px; padding: 8px 12px; margin: 6px 0 10px; }
+.tSaid { font-size: 16px; }
+.tReact { color: var(--accent); margin-top: 4px; }
+.goalLine { color: var(--warn); font-size: 15px; margin: 6px 0 2px; }
+#goal.good { color: var(--ok); }
+#goal.late { color: var(--warn); }
+.tTimes { display: flex; gap: 18px; color: var(--ok); font-size: 15px; }
+.tRes { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+.tRes .good, .moves .good { color: var(--ok); }
+.tRes .bad { color: var(--warn); }
+.moves { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; font-size: 15px; }

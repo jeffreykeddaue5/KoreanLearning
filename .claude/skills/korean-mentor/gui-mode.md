@@ -19,6 +19,26 @@ Use that time as the answer's time for feedback, history lines and levels.
 - **No setup or progress text** (asked 2026-11-20): don't show the setup block (week set, points, words, turns, avg), "Setup is done", "Resuming…", or any line about what you're reading or doing. Do the setup silently; the first thing the user sees is the first prompt card. The page shows its own "getting ready" status while you work.
 - The only plain-markdown messages (no block): answers to the user's questions, the stuck model sentence, and the short end-of-run recap after the file updates.
 
+## Conversation mode (2026-12-05)
+
+Grammar sessions (new, review, weekend) run as **threads** (session.md → Conversation mode). The weekly test, homework and lesson review stay single cards, but answer-first grading and the start time apply there too.
+- **Prompt fields:** `"thread": {"turn": 2, "of": 3, "topic": "남해 여행 준비"}` on every prompt of a thread; `label` `Q3 · 2/3`. Turn 2+ adds `"reaction"` (Korean, one short line reacting to their last answer, or answering their ask-back); the page shows their last answer and your reaction above the new question. `ko` = the follow-up question only. Follow-ups carry `word`, `starter`, `frame` and `trap` as usual; `patterns` only on turn 1.
+- **Between turns** reply with the next `prompt` block only: no feedback card, no notes. Log fixes silently.
+- **Time line from the page:** `⏱ 21s spoken · start 4s · used: …` (`start` missing = mic off; `7s+` = voice never detected).
+- **Thread feedback** (after the last turn; the card's `label` = the question id):
+
+```gui
+{"type": "feedback", "label": "Q3", "time": "1:14", "result": "✏️", "last": "start — · talk 1:38",
+ "turns": [{"n": 1, "start": "4s", "time": "21s", "result": "✔"}, {"n": 2, "start": "2s", "time": "18s", "result": "✔"}, {"n": 3, "start": "7s", "time": "35s", "result": "✏️"}],
+ "answered_first": true,
+ "fixes": [{"turn": 3, "said": "남해는 독일 식당이 맛있다던데요", "better": "남해에 있는 독일 식당이 맛있다던데", "why": "남해는 = 'as for Namhae'; you mean the restaurant in Namhae"}],
+ "natural": {"said": "…", "better": "맛있다고 해서 거기도 미리 예약해 뒀어요.", "why": "-다고 해서 = I heard…, so"},
+ "moves": {"reacted": true, "reacted_with": "아, 진짜요?", "asked_back": false, "try": "거기 가 본 적 있어요?"},
+ "slips": 1, "reaction": "", "speaker": "🙂", "note": ""}
+```
+
+  `time` = total talk time, `result` = ✏️ if any turn is ✏️. `answered_first`: false if any turn buried or skipped the answer. `moves.try`: one natural ask-back line for this topic when they didn't ask back. `[retry Qn]` still works on any turn (label `Qn · retry`).
+
 ## prompt: every question
 
 ```gui
