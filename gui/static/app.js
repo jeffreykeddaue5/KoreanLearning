@@ -137,7 +137,12 @@ function showChat() {
 }
 
 function onEvent(ev, isNew = true) {
-  if (ev.kind === "busy") return setBusy(ev.on);
+  if (ev.kind === "busy") {
+    setBusy(ev.on);
+    // Done signal (2026-12-05): the turn that sent the summary has ended = everything is saved and pushed.
+    if (!ev.on && live.kind === "summary" && !live.saved) { live.saved = true; live.daily = null; if (viewing === null) { drawLive(); afterPaint(() => $("daily") && $("daily").scrollIntoView({ behavior: "smooth" })); } }
+    return;
+  }
   if (ev.kind === "exit") { setBusy(false); exited = true; $("closed").hidden = false; updateBar(); drawNav(); return; }
   if (ev.kind === "tool") return;                       // never shown
   if (ev.kind === "user") { addHistory("user", esc(ev.text)); return onUser(ev.text); }
@@ -326,7 +331,8 @@ function drawLive() {
     setCard(feedbackHtml(b, cur.rec, cur.used));
   } else if (live.kind === "summary") {
     setPicture("🎉", "");
-    setCard(beatHtml() + summaryHtml(b) + '<div id="daily"></div>');
+    setCard((live.saved ? '<div class="doneBanner">✔ All done · saved, website updated · today\'s mistakes below</div>' : '<p class="dim typing">saving</p>') +
+      beatHtml() + summaryHtml(b) + '<div id="daily"></div>');
     drawDaily();
   }
   setPhase(phase);
