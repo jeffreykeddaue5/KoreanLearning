@@ -258,6 +258,61 @@ post({
           "roleB": "media/talk/2026-11-30/role-B.mp3"
         }
       }
+    },
+    {
+      "heading": "✍️ 내 버전 · step 5 (쇼핑 + 감기) · 12/05 (토)"
+    },
+    {
+      "lines": [
+        {
+          "who": "A",
+          "ko": "주말 잘 보내셨어요? 추수감사절이라 바빴겠어요.",
+          "en": "Did you have a good weekend? You must have been busy with Thanksgiving.",
+          "src": [
+            "media/talk/2026-11-30/mine01.mp3"
+          ]
+        },
+        {
+          "who": "B",
+          "ko": "네, 쇼핑을 많이 하느라고 정신이 없었어요.",
+          "en": "Yes, I was swamped doing a lot of shopping.",
+          "src": [
+            "media/talk/2026-11-30/mine02.mp3"
+          ]
+        },
+        {
+          "who": "A",
+          "ko": "와, 힘들었겠어요. 그래서 사람이 많았어요?",
+          "en": "Wow, that must have been tiring. So, was it crowded?",
+          "src": [
+            "media/talk/2026-11-30/mine03.mp3"
+          ]
+        },
+        {
+          "who": "B",
+          "ko": "사람이 엄청 많을 거라고 생각했는데 별로 없는 거예요! 백화점도 그렇고 마트도 그렇고 다 한산했어요. 그래서 선물을 미리 다 사 뒀어요.",
+          "en": "I thought it would be packed, but there were hardly any people! The department store, the supermarket, all quiet. So I bought all the gifts in advance.",
+          "src": [
+            "media/talk/2026-11-30/mine04.mp3"
+          ]
+        },
+        {
+          "who": "A",
+          "ko": "어쩐지 기분이 좋아 보이더라고요. 감기는 다 나았어요?",
+          "en": "No wonder you look happy. Is your cold all better?",
+          "src": [
+            "media/talk/2026-11-30/mine05.mp3"
+          ]
+        },
+        {
+          "who": "B",
+          "ko": "아니요, 하루 종일 쇼핑을 했더니 감기가 다시 심해졌어요. 다음 주에는 쉬기로 했어요.",
+          "en": "No, I shopped all day, so my cold got worse again. I decided to rest next week.",
+          "src": [
+            "media/talk/2026-11-30/mine06.mp3"
+          ]
+        }
+      ]
     }
   ]
 });

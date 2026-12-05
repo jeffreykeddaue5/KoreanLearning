@@ -131,6 +131,15 @@ def main():
                          "audio": {k: f"{rel}/{f}.mp3" for k, f in
                                    (("all", "all"), ("slow", "slow"), ("roleA", "role-A"), ("roleB", "role-B"))}}}]
 
+    # step 5 내 버전 (2026-12-05): the user's own changed version, polished, with audio + the check folded
+    mine = spec.get("mine")
+    if mine:
+        mlines = [{"who": l["who"], "ko": l["ko"], "en": l["en"],
+                   "src": say(l["ko"], f"mine{i:02d}.mp3", l["who"])} for i, l in enumerate(mine["lines"], 1)]
+        # just the polished result (asked 2026-12-05); fixes live in 오늘의 실수
+        content += [{"heading": f"✍️ {mine['title']} · {mine['date'][5:].replace('-', '/')} ({mine.get('day', '')})"},
+                    {"lines": mlines}]
+
     post = {"title": spec["title"], "date": day, "category": "conversation",
             "tags": [t for t in [spec.get("theme"), "이번 주 회화"] if t],
             "summary": spec.get("summary", ""), "content": content}
