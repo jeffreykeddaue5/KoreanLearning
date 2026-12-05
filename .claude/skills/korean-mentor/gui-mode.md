@@ -31,14 +31,12 @@ Grammar sessions (new, review, weekend) run as **threads** (session.md → Conve
 {"type": "feedback", "label": "Q3", "time": "1:14", "result": "✏️", "last": "start — · talk 1:38",
  "turns": [{"n": 1, "start": "4s", "time": "21s", "result": "✔"}, {"n": 2, "start": "2s", "time": "18s", "result": "✔"}, {"n": 3, "start": "7s", "time": "35s", "result": "✏️"}],
  "answered_first": true,
- "keep": "네, 숙소는 벌써 예약해 뒀어요.",
  "fixes": [{"turn": 3, "said": "남해는 독일 식당이 맛있다던데요", "better": "남해에 있는 독일 식당이 맛있다던데", "why": "남해는 = 'as for Namhae'; you mean the restaurant in Namhae"}],
  "natural": {"said": "…", "better": "맛있다고 해서 거기도 미리 예약해 뒀어요.", "why": "-다고 해서 = I heard…, so"},
  "moves": {"reacted": true, "reacted_with": "아, 진짜요?", "asked_back": false, "try": "거기 가 본 적 있어요?"},
  "slips": 1, "reaction": "", "speaker": "🙂", "note": ""}
 ```
 
-  **`fixes` has at most ONE item; `natural` only when `fixes` is empty; everything else → `slips` count (shown as "+n saved for later") and the daily log (session.md → One fix per thread).** `keep` = their best sentence from the thread (shown first, green).
   `time` = total talk time, `result` = ✏️ if any turn is ✏️. `answered_first`: false if any turn buried or skipped the answer. `moves.try`: one natural ask-back line for this topic when they didn't ask back. `[retry Qn]` still works on any turn (label `Qn · retry`).
 
 ## prompt: every question

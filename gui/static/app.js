@@ -444,10 +444,9 @@ function threadFbHtml(b) {
 function feedbackHtml(b, rec, used) {
   if ((b.turns || []).length) return `<div class="label">${esc(b.label || "")}</div>
     ${threadFbHtml(b, rec)}
-    ${b.keep ? `<div class="keep">✔ Keep: <b>${esc(b.keep)}</b> ${speakerBtn(b.keep, "Hear it")}</div>` : ""}
-    ${fixesHtml({ ...b, fixes: (b.fixes || []).slice(0, 1), natural: (b.fixes || []).length ? null : b.natural })}
+    ${fixesHtml(b)}
     ${usedChips(used) ? `<p>${usedChips(used)}</p>` : ""}
-    ${b.slips || (b.fixes || []).length > 1 ? `<p class="dim small">+${(b.slips || 0) + Math.max(0, (b.fixes || []).length - 1)} saved for later (오늘의 실수) · not now</p>` : ""}
+    ${b.slips ? `<p class="dim small">+${b.slips} small slips saved to 오늘의 실수</p>` : ""}
     ${b.note ? `<p class="dim small">${esc(b.note)}</p>` : ""}`;
   return `<div class="label">${esc(b.label || "")}</div>
     <div class="res">⏱ ${esc(b.time || "")} · ${esc(b.result || "")}${b.last ? ` <span class="dim">(last time ${esc(b.last)})</span>` : ""}${recBtn(rec)}</div>
