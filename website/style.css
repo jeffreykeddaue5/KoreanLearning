@@ -856,3 +856,19 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 /* plan block names (2026-11-30) */
 .nb-d { opacity: 0.8; }
 .sched .blk { display: block; margin: 2px 0; }
+
+/* 🙈 오늘의 실수 test mode (2026-12-05): the fix, reason, example and fixed full sentence stay covered until the card is tapped */
+.dm-quizbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 4px;
+  padding: 6px 10px; background: var(--deep); border-radius: 4px; }
+.dm-quiztoggle { font-size: 12px; padding: 3px 10px; cursor: pointer; background: none; color: var(--blue-text);
+  border: 1px solid var(--line-soft); border-radius: 3px; }
+.dm-reveal { display: none; color: var(--blue-text); font-size: 13px; }
+.dm-wrap.quiz .dm-card:not(.shown) { cursor: pointer; }
+.dm-wrap.quiz .dm-card:not(.shown) .dm-reveal { display: inline; }
+.dm-wrap.quiz .dm-card:not(.shown) .dm-pair > .dm-better,
+.dm-wrap.quiz .dm-card.mini:not(.shown) > .dm-better,
+.dm-wrap.quiz .dm-card:not(.shown) .dm-side,
+.dm-wrap.quiz .dm-card:not(.shown) .dm-ctx .dm-better { display: none; }
+.dm-wrap.quiz .dm-card:not(.shown):hover { border-left-color: var(--blue-text); }
+.dm-wrap.quiz .dm-card.shown .dm-better { animation: dm-in .2s ease; }
+@keyframes dm-in { from { opacity: 0; } to { opacity: 1; } }

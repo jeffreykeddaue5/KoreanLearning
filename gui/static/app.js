@@ -35,9 +35,11 @@ async function showStart() {
   }
   $("missed").textContent = (t.missed_earlier || []).length ? "Missed: " + t.missed_earlier.join(" · ") : "";
 
-  const grammar = blocks.find((b) => /grammar/.test(b) && b.includes("☐"));
-  const test = blocks.find((b) => /weekly test/.test(b) && b.includes("☐"));
-  const lesson = blocks.find((b) => /lesson (review|prep)/.test(b) && b.includes("☐"));
+  // Missed GUI blocks from earlier days get the button too (caught up today, 2026-12-05).
+  const pool = [...blocks, ...(t.missed_earlier || [])];
+  const grammar = pool.find((b) => /grammar/.test(b) && b.includes("☐"));
+  const test = pool.find((b) => /weekly test/.test(b) && b.includes("☐"));
+  const lesson = pool.find((b) => /lesson (review|prep)/.test(b) && b.includes("☐"));
   // One button: the next block the GUI can run (asked 2026-11-24). Each session starts with yesterday's 실수 game (once a day).
   let next = null;
   if (t.intake_due) next = ["Lesson intake", "intake"];

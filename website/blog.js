@@ -706,6 +706,7 @@ function mistakeCard(r, nat, ctx) {
       <div class="dm-pair">
         <span class="dm-said">${nat ? "○" : "✗"} ${r.said}</span>
         <span class="dm-better">${nat ? "★" : "✓"} ${r.better}</span>
+        <span class="dm-reveal">▸ ${nat ? "더 자연스럽게?" : "어떻게 고칠까?"} <span class="small">tap to check</span></span>
       </div>
       <div class="dm-side">
         <span class="dm-why small">${r.why || ""}${r.block ? ` <span class="dm-block">· ${esc(r.block)}</span>` : ""}</span>
@@ -745,15 +746,22 @@ function notesLine(day) {
     </details>`).join("");
 }
 
+// 🙈 Test mode (2026-12-05): fixes start covered; say the fix in your head, tap the card to check.
+function quizBar(n) {
+  return `<div class="dm-quizbar"><span class="small">🙈 Test yourself: fix each ✗ in your head, then tap the card · <b class="dm-count">0</b>/${n} checked</span>
+    <button class="dm-quiztoggle" type="button">모두 보기</button></div>`;
+}
 function mistakeRows(day) {
   const fixes = groupBy(day.mistakes, "type", MISTAKE_TYPES);
   const nats = groupBy(day.natural, "kind", NAT_KINDS);
-  return `
+  return `<div class="dm-wrap quiz">
     ${notesLine(day)}
+    ${quizBar(day.mistakes.length + day.natural.length)}
     ${day.mistakes.length ? `<h4 class="dm-h">✏️ 고쳤어요 <b>${day.mistakes.length}</b> <span class="small">wrong → right, grouped by type</span></h4>
       ${fixes.map(([k, rows]) => mistakeGroup(k, TYPE_NOTE[k], rows, false, day.context)).join("")}` : ""}
     ${day.natural.length ? `<h4 class="dm-h">💡 더 자연스러워요 <b>${day.natural.length}</b> <span class="small">already right → sounds more natural</span></h4>
-      ${nats.map(([k, rows]) => mistakeGroup(k, NAT_NOTE[k], rows, true, day.context)).join("")}` : ""}`;
+      ${nats.map(([k, rows]) => mistakeGroup(k, NAT_NOTE[k], rows, true, day.context)).join("")}` : ""}
+    </div>`;
 }
 
 function mistakeDays() {
@@ -787,7 +795,7 @@ function mistakesMini(n) {
   return `
     <section class="box ac-mistake">
       <div class="box-title">▣ ${when}의 실수 <span class="small">· ${dayLabel(day.date)} · ✏️ ${day.mistakes.length} · 💡 ${day.natural.length}</span> <a class="title-link" href="#/mistakes">전체 보기 »</a></div>
-      <div class="box-body"><ul class="mm-list">${rows.map((r) => `<li><span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span></li>`).join("")}</ul>
+      <div class="box-body"><ul class="mm-list dm-wrap quiz">${rows.map((r) => `<li class="dm-card mini"><span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span><span class="dm-reveal small">▸ tap to check</span></li>`).join("")}</ul>
         ${rest > 0 ? `<p class="all"><a href="#/mistakes">→ ${rest}개 더 보기</a></p>` : ""}</div>
     </section>`;
 }
@@ -1485,6 +1493,22 @@ const linePlayer = new Audio();
 let playingBtn = null;
 linePlayer.addEventListener("ended", () => playingBtn && playingBtn.classList.remove("on"));
 document.addEventListener("click", (e) => {
+  const qt = e.target.closest("button.dm-quiztoggle");
+  if (qt) {
+    const w = qt.closest(".dm-wrap");
+    const on = w.classList.toggle("quiz");
+    qt.textContent = on ? "모두 보기" : "다시 가리기";
+    if (on) w.querySelectorAll(".dm-card.shown").forEach((c) => c.classList.remove("shown"));
+    const n = w.querySelector(".dm-count"); if (n) n.textContent = on ? 0 : w.querySelectorAll(".dm-card").length;
+    return;
+  }
+  const card = e.target.closest(".dm-wrap.quiz .dm-card");
+  if (card && !e.target.closest("summary, a, button")) {
+    card.classList.toggle("shown");
+    const w = card.closest(".dm-wrap"), n = w.querySelector(".dm-count");
+    if (n) n.textContent = w.querySelectorAll(".dm-card.shown").length;
+    return;
+  }
   const en = e.target.closest(".lines .en");
   if (en) { en.classList.toggle("show"); return; }
   const tm = e.target.closest("button[data-talkmode]");
