@@ -1,6 +1,6 @@
 # 점심 — 문장 & 패턴
 
-**Progress:** 1 ✔ (25–30%) · 2 ✔ (missed: 17 단어 incl. 1 name, 8 lines: 5 문법, 3 소리/속도) · 3 ☐ · 4 ☐ · 5 ☐
+**Progress:** 1 ✔ (25–30%) · 2 ✔ (missed: 17 단어 incl. 1 name, 8 lines: 5 문법, 3 소리/속도) · 3 ✔ (6 patterns) · 4 ☐ · 5 ☐
 **Listening:** 25–30% (gist right: how each picks lunch — efficiency / fullness / taste / health, 양 vs 질, diet, mood, what each ate; more grammar and patterns recognized than last week; lost on unknown food words and on known words not recognized by sound) → (final)
 Source: Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? (0:00–7:20) · https://www.youtube.com/watch?v=uuDjr_EGfBs&t=0 · ~92% known · Full text: [transcript.md](transcript.md)
 
@@ -57,5 +57,23 @@ Source: Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? (0:00�
 ## Speech patterns (step 3)
 | Kind | Pattern | Sentence (speaker) | What it does | English |
 |---|---|---|---|---|
+| Opener | 근데 ~죠? | [1] 0:00 근데 점심 다들 먹고 오셨죠? | new topic + check shared info | So, you've all had lunch, right? |
+| Ending | ~긴 한데 저는 좀 ~는 편이에요 | [4] 0:06 여러 가지 이유가 있긴 한데 저는 좀 효율성을 따지는 편이에요. | it's complicated, but my tendency is… (#11, #14) | There are lots of reasons, but I tend to go for efficiency. |
+| Ending | ~거든요 → ~는 거예요! | [76–77] 4:44 오늘 들기름 막국수를 먹었거든요. 근데 너무 맛이 없는 거예요. | set up a story, then the surprise (P5) | I had perilla-oil noodles today. But it was SO bad! |
+| Connector | 원래는 ~었었거든요. 근데 이제는 ~로 바뀌었어요 | [80–81] 5:03 | then vs now | I used to…, but now I've changed. |
+| Connector | 차라리 A 하느니 B 하는 게 낫다 | [87] 5:36 차라리 코스 요리 먹느니 국밥집을 가는 게 낫다. | I'd rather B than A | I'd rather go to a gukbap place than eat a course meal. |
+| Connector | ~아/어 가지고 | [18] 1:01 배가 안 부르면 먹은 느낌이 안 나 가지고 | spoken -아/어서 | If I'm not full it doesn't feel like I ate, so… |
+| Ending | ~잖아요 | [8] 0:16 여러 단계들이 있잖아요. | "you know…" (#17) | There are all these steps, you know? |
+| Reaction | 그럼 ~는 거네요? | [19] 1:07 그럼 메뉴는 크게 상관없는 거네요? | check you understood | So the menu doesn't really matter, then? |
+| Reaction | ~었겠네요 | [94] 6:01 너무 만족스러운 식사였겠네요. | guess how it felt for them | That must have been a really satisfying meal. |
+| Ask back | 어땠어요, N는? | [98] 6:11 닭구이. 어땠어요, 닭구이는? | repeat their word, ask back | How was the chicken? |
+| Reaction | 네, 맞아요. 맞아요. / 그래요? | [31] 1:37, [12] 0:37 | short back-channel reactions | Yes, exactly. / Really? |
+| Filler | 약간 · 좀 · 이렇게 | [22] 1:15 약간 브런치 같은 것도 안 좋아하겠네요. | softener / time to think | Kind of… |
 
 ## Patterns to borrow
+- ~거든요 → ~는 거예요! (story + surprise) → 토요일에 쇼핑하러 갔거든요. 근데 생각보다 사람이 별로 없는 거예요!
+- 원래는 ~었었거든요. 근데 이제는 ~ (then vs now) → 원래는 주말마다 밖에 나갔었거든요. 근데 이제는 웬만하면 집에서 쉬어요.
+- 차라리 A 하느니 B 하는 게 낫다 (I'd rather) → 감기 걸린 채로 밖에 나가느니 차라리 집에서 쉬는 게 나아요.
+- ~아/어 가지고 (spoken reason) → 쇼핑을 너무 오래 해 가지고 감기가 다시 심해졌어요.
+- 그럼 ~는 거네요? (check you understood) → 그럼 선물은 다 산 거네요?
+- 어땠어요, N는? (ask back) → 피클볼이요? 어땠어요, 피클볼은?
