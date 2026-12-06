@@ -1,6 +1,6 @@
 ---
 name: website-update
-description: Updates the Korean blog in website/ — the weekly list for the 오늘 panel (website/data/today.js: 오늘의 기분 for each day until the next lesson; 오늘의 패턴 comes from progress/patterns.md), the automatic posts (수업 after lesson-intake on Wednesday, 주간 정리 after weekly-check on Tuesday), and an 일상 post when the user asks for one (e.g. the weekly podcast write-up), then runs daily-update. Use when the user runs /website-update, asks to update the website or write a post; lesson-intake and weekly-check use its post formats.
+description: Updates the Korean blog in website/ — the 오늘 page (오늘의 패턴 from progress/patterns.md, 📖 오늘의 글 from progress/daily; nothing to fill by hand), the automatic posts (수업 after lesson-intake on Wednesday, 주간 정리 after weekly-check on Tuesday), and an 일상 post when the user asks for one (e.g. the weekly podcast write-up), then runs daily-update. Use when the user runs /website-update, asks to update the website or write a post; lesson-intake and weekly-check use its post formats.
 ---
 
 # Website update
@@ -13,9 +13,12 @@ With no arguments, do step 1 (only if the list has run out or the user asks) and
 
 **이번 주 회화** (`conversation`): made by korean-mentor's Monday 회화 block with `website/make_conversation.py` (own conversation + mp3s, since 2026-11-30); this skill doesn't touch it. Do step 2 only when called for a post (by lesson-intake, weekly-check, or the user).
 
-## 1. 오늘 panel: the weekly list (`website/data/today.js`)
+## 1. 오늘 page (nothing to fill since 2026-12-06)
 
-The 오늘 page (`#/today`: 오늘의 패턴 · 오늘의 기분 · 오늘 날씨 · 패턴 계획), linked from the orange box at the top of the home page. **오늘의 패턴 comes from `progress/patterns.md` through build_data (lesson-intake plans it, korean-mentor updates it daily); this list only holds the mood.** The old 써먹을 표현 (`phrase`) list was removed on 2026-11-30, along with the 지난 표현 page; never add `phrase` again. Filled once a week (lesson-intake, Thu → next Wed); run by hand if the list ran out.
+The 오늘 page (`#/today`: 오늘의 패턴 · 📖 오늘의 글 · 패턴 계획). **오늘의 기분 and 오늘 날씨 were removed on 2026-12-05/06** (replaced by 📖 오늘의 글, written by korean-mentor in `progress/daily/`); the weekly mood list is no longer filled and mood words no longer go to Anki. `website/data/today.js` is legacy: leave it, never add `days`, `mood`, `phrase` or `weather` again. The rest of this section is kept only as history.
+
+<details><summary>Old rules (not used)</summary>
+
 
 **Add** one entry per new date (`YYYY-MM-DD`) to `days` and set `week` to the new range.
 
@@ -24,6 +27,7 @@ The 오늘 page (`#/today`: 오늘의 패턴 · 오늘의 기분 · 오늘 날�
 - `weather`: phrase bank by kind (`sun`, `cloud`, `rain`, `snow`, `fog`, `storm`, `cold`), each `{ phrase, en, note, meaning }`. The page picks one by the live weather, rotating daily. **Only Anki words + basic words** (same check as mood); `note` names the Anki word it practices. Leave it alone unless the season changes; then swap in a few fitting ones (e.g. 덥다 / 습하다 in summer). The weather box shows no temperature or advice line, just the picture and the phrase.
 
 No `「」` in any text, the page adds them. Use no Korean the user would have to look up without an English line next to it.
+</details>
 
 ## 2. Posts
 

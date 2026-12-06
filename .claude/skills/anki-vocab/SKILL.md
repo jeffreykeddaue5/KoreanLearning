@@ -17,7 +17,7 @@ Make one CSV of 60 new words for the week: 6 days × 10 words (`day1`–`day6`).
    **Never take words or phrases from the listening clips** (`Listening/`: transcripts, notes, 단어 tables). Choose words independently of the listening clips.
 3. **Level and topics.** Read **Current level** in `progress/grammar.md` for the user's level (intermediate, aiming for TOPIK 4급). Skim the 2–3 most recent `Homework/` lessons to see which topics come up in their conversations.
 
-4. **Mood words from the website.** Every `mood.word` in `website/data/today.js` (`TODAY.days`) dated up to the end of this new week that isn't already in `anki/*.csv` or in Anki (`python3 -I .claude/skills/_shared/anki.py words | grep -x <word>`) goes into this file. They count toward the 60: put them on a feelings day (or spread them if there are more than 10), and use the day's `mood.sentence` as the example if it's natural. Mention how many came from the site.
+4. **No mood words from the website (dropped 2026-12-06):** the site's 오늘의 기분 panel is gone, so `website/data/today.js` no longer feeds this list. Feelings words still come in the normal way: chosen for the user's weekend stories, lessons and questions.
 
 ## Choosing words
 

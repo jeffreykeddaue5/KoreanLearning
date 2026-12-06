@@ -412,8 +412,6 @@ function viewToday() {
     title: "오늘",
     html: `
       <div class="today-page" id="today-page">
-        ${!d ? `<div class="box ac-orange"><div class="box-body"><p>이번 주 목록이 아직 없어요.</p></div></div>` : ""}
-        ${d && d.stale ? `<p class="small today-stale">이번 주 목록이 끝났어요. 마지막 날 것을 보여 줘요.</p>` : ""}
         ${phraseHtml}
         ${storyBox(mistakeDays()[0], "today")}
         ${rows ? `<div class="box ac-orange">

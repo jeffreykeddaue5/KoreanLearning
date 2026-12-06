@@ -103,7 +103,7 @@ Listen + record every day (asked 2026-11-26, for consistency): each day has one 
 
 ## 6. Website
 
-Write the 수업 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the lesson file, fill the 오늘 panel's mood list for Thursday through the next Wednesday (same file, step 1; 오늘의 패턴 is step 6a), then run `python3 -I website/build_data.py` so the 이번 주 page shows the new plan. `website/` goes into this skill's commit, then push (step 7).
+Write the 수업 post (format in `.claude/skills/website-update/SKILL.md`, step 2) from the lesson file (오늘의 패턴 is step 6a; the old mood list is no longer filled, 2026-12-06), then run `python3 -I website/build_data.py` so the 이번 주 page shows the new plan. `website/` goes into this skill's commit, then push (step 7).
 
 ## 6a. 오늘의 패턴 for the week (asked 2026-11-30)
 

@@ -99,8 +99,7 @@ newest = max((p.stat().st_mtime, str(p)) for d in ("progress", "weeks") for p in
 check(sj.exists() and sj.stat().st_mtime >= newest[0], "website: study.js is newer than progress/ and weeks/",
       f"website: rebuild needed ({newest[1]} changed after study.js) → python3 -I website/build_data.py")
 tj = Path("website/data/today.js").read_text() if Path("website/data/today.js").exists() else ""
-check(f'"{T}"' in tj, "website: today.js has an entry for today",
-      "website: no today.js entry for today (website-update step 1: fill the week's list)")
+# (today.js entry check removed 2026-12-06: the mood/weather panels are gone)
 # 오늘의 패턴: tomorrow has a Plan row (2026-11-30)
 _pt = Path("progress/patterns.md").read_text() if Path("progress/patterns.md").exists() else ""
 _tm = (datetime.date.fromisoformat(T) + datetime.timedelta(days=1)).isoformat()
