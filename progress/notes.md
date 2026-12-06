@@ -51,3 +51,5 @@ Real sentences from listening clips, dramas or conversations that use a grammar 
 | 2026-11-13 | 제가 인생 첫 차가 생기게 됐어요 | #25 | Didi's Korean Culture Podcast, 한국에서 인생 첫 차를 샀어요! |
 | 2026-11-13 | 대중교통이 잘 되어 있긴 해요 | #11 | Didi's Korean Culture Podcast, 한국에서 인생 첫 차를 샀어요! |
 | 2026-11-13 | 항상 노트북 들고 다니죠 | #24 | Didi's Korean Culture Podcast, 한국에서 인생 첫 차를 샀어요! |
+| 2026-12-05 | 저는 좀 효율성을 따지는 편이에요 | #14 | Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? |
+| 2026-12-05 | 무조건 제가 배가 부르는지 안 부르는지 그것만 따져요 | #12 | Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? |
