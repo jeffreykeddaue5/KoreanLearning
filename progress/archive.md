@@ -94,3 +94,4 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 - [어휘] 여자친구도 감기에 못 걸릴 수도 / 동료한테 감기에 걸려 줄 수도 → 옮을까 봐 / 동료한테 감기를 옮길 수도 있잖아요 (pass a cold = 옮기다; catch it from = 옮다) (2026-11-22) · 0/2 · dropped 2026-11-28
 - 2026-11-10 · weekly check 3/10 + homework · test · strong: 못 살까 봐 걱정이에요, 많을 텐데 예약해 두는 게 좋겠어요, 막상 먹어 보니까 · fix: -느라(고) one subject, 입양했다면서요, 좋길래 … 갔어요, 오자마자 (not 왔더니), #57 not produced ×3, 커피를 마시다, 익숙해지기까지
 - 2026-11-12 · new #59, #60 (+ #34 L20) · conversation · strong: 비가 오는 바람에 (no hint), 잊어버리는 바람에 길을 잃어버렸어요, 지금 어른이라도 (no hint, L20), 실컷 해 버렸어요 · fix: 계획이 바뀌는, 그려 버렸는데 → 그렸는데, 그림을 못 그려요, 실컷 + no count, warm-up 해야 할 거예요
+- 2026-11-18 · lesson review L20 3/8 (ended early; rest of the time went to redesigning the weekly loop: questions → podcast → test, say-then-type timer) · strong: 전분을 넣으세요, 재킷이라도 껴입으세요 · fix: 차라리 + -ㄹ걸, 녹이다

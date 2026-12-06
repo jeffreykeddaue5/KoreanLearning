@@ -5,6 +5,7 @@ Real-life questions from grammar sessions. Each comes back until it's smooth (�
 ## Week of 12-02 · theme: homework mistakes that keep coming back (no lesson; focus list in weeks/2026-12-02.md)
 ### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (피클볼을 치다; 감기가 나았어요 이/가; #61)
 - 12-03 · 1:30 (starter) · ✔ 이번 주말에 여자친구하고 크리스마스 쇼핑을 하려고 하는데요. (💡 finish the thought: …하는데, 아직 어디 갈지는 못 정했어요; 치다 / #61 not used)
+- 12-06 · start 10s/2s/1s · talk 0:35/0:32/0:31 · ✔✔✔ · T1 주말에는 여자친구하고 크리스마스 쇼핑했어요. 원래는 하루 종일 쇼핑하기로 했는데, 다시 생각해 보니까 북적일 것 같더라고요 (P4 ✔, past ✔; 크리마스, 복적일) / T2 5시간 정도 쇼핑했어요. … 많을 거라고 생각했는데 별로 없는 거예요! 백화점도 그렇고 마트도 그렇고 다 한산했어요 (P5 ✔ game fix landed; 한신 → 한산; 💡 drop 그냥) / T3 네, 힘들었어요. 다섯 시간이나 걸었더니 다리가 뻐근하더라고요 (#57 ✔, 뻐근하다 ✔) · no react / ask-back (frame)
 ### Q2 · 요즘 아침에 잘 일어나요? 알람은 몇 개 맞춰 놔요? (알람이 울리다, 두 개, 맞춰 놓다; #59 -는 바람에)
 - 12-03 · 1:20 (starter) · ✔ 요즘 아침에 6시 20분에 일어나는 편이에요. 알람은 2개 맞춰 놔요. (맞춰 놔요 ✔; 💡 네, 보통 6시 20분쯤 잘 일어나요; say 두 개)
 - 12-05 · start 32s+/12s/1s · talk 0:32/0:40/0:17 · ✔✔✔ · T1 보통 6시 20분쯤 잘 일어나요. 자기 전에 알람을 미리 2개 맞춰 놔요. / T2 알람이 안 울리는 바람에 회사에 늦에 와요 (→ 늦게 갔어요) / T3 '미리 알람을 맞춰 놓을걸' 하고 생각했어요 (P6 ✔, past ✔; 2개 → 두 개 ×3) (frame)
@@ -17,6 +18,8 @@ Real-life questions from grammar sessions. Each comes back until it's smooth (�
 - 12-03 · 0:46 · ✔ 지난주에 막상 곱창을 먹어 봤더니 생각보다 훨씬 맛있더라고요. 그래서 한번 먹어 볼 만해요. (P1 no hint; 💡 name it first: 곱창이 제일 맛있었어요; drop 그래서)
 ### Q6 · 요즘 바빠서 못 한 거 있어요? (#58 -느라고 + 못; 가족한테; P3)
 - 12-03 · 1:14 (frame, starter) · ✔ 요즘 한국어를 공부하느라고 친구를 만나지 못했어요. 일 때문에 정신이 없었어요. (P3 ✔; 💡 친구들을 자주 못 만났어요)
+### Q8 · 크리스마스 선물은 미리 샀어요? (#46 미리 -아/어 두다, P6; native numbers 두 개 / 여덟 개; 품절되다)
+- 12-06 · start 7s/1s/4s · talk 0:41/0:52/0:43 · ✔✏️✔ · T1 미리미리 여자친구 선물을 사 뒀어요. 왜냐하면 하마터면 품절될 뻔했거든요 (P6 no hint ✔; 💡 not a reason → 조금만 늦었으면 품절될 뻔했어요) / T2 온라인에서 코트를 샀어요. 요즘 인기가 많아서 곧 살 것 같더라고요 (→ 곧 품절될 것 같더라고요) / T3 네, 아직 사야 할 선물 있어요. 8개나 남은 것 같아요 (여덟 개 aloud) · no react / ask-back
 ### Q7 · 이번 주는 수업이 없었죠? 그 시간에 뭐 했어요? (past; -다 보니까 … -아/어 버렸어요)
 ## Week of 11-25 · theme: this month & Thanksgiving weekend (light week, review #57–#62)
 ### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (#61 -기로 했어요; who decided: -자고 해서요)

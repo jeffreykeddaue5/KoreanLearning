@@ -76,6 +76,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-04 · grammar stopped before the first answer: no new evidence → P3 still not solid in free speech; tomorrow stays P6 as planned (P3 back on 12-08).
 - 12-05 · P6 not solid (1 card use with the frame today + 1 free-speech use in podcast v1; needs 2 in free speech) → repeat tomorrow with P4 (weekend story: plan vs what happened); P5 moves to 12-07.
 - 12-05 (2nd run) · P6 3 card uses today, all with the frame (미리 맞춰 놔요, 맞춰 놓을걸 그랬다고 생각했어요); still 1 free-speech use → not solid; tomorrow stays P6 · P4.
+- 12-06 · P6 ✔ no hint on a card (Q8) but still 1 free-speech use (podcast v1) → not solid; tomorrow P5 · P6 as planned (P5 came out right with no hint in Q1 T2 → good for v2's story surprise). P4 ✔ with the frame.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -107,3 +108,6 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-05 · P6 · ✔ · hint · 미리 얘약해 뒀거든요. (grammar Q3, frame; 예약)
 - 12-05 · P6 · ✔ · hint · 자기 전에 알람을 미리 2개 맞춰 놔요. (grammar Q2 T1, frame; 두 개)
 - 12-05 · P6 · ✔ · hint · '미리 알람을 2개 맞줘 놓을걸' 하고 생각했어요. (grammar Q2 T3, frame; 맞춰, 두 개)
+- 12-06 · P4 · ✔ · hint · 원래는 하루 종일 쇼핑하기로 했는데, 다시 생각해 보니까 북적일 것 같더라고요. (grammar Q1 T1, frame; 북적일)
+- 12-06 · P5 · ✔ · no hint · 사람이 많을 거라고 생각했는데 별로 없는 거예요! (grammar Q1 T2; yesterday's fix landed, 💡 drop 그냥)
+- 12-06 · P6 · ✔ · no hint · 미리미리 여자친구 선물을 사 뒀어요. (grammar Q8 T1)
