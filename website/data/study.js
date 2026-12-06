@@ -6129,7 +6129,48 @@ const STUDY = {
      "example": "조금만 늦었으면 버스를 놓칠 뻔했어요."
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "title": "grammar (GUI) · 18:59",
+     "stats": [
+      [
+       "avg",
+       "0:34 → 0:39 per turn"
+      ],
+      [
+       "first try",
+       "5/6"
+      ],
+      [
+       "heard",
+       "0/2"
+      ],
+      [
+       "hints",
+       "1 format · 0 mistake"
+      ]
+     ],
+     "keep": [
+      "다섯 시간이나 걸었더니 다리가 뻐근하더라고요.",
+      "요즘 인기가 많아서 곧 품절될 것 같더라고요."
+     ],
+     "next": "react first, then ask back",
+     "rows": [
+      [
+       "Q1 주말에 뭐 했어요?",
+       "1:30 ✔ (starter)",
+       "1:38 ✔✔✔",
+       "format hint, read text"
+      ],
+      [
+       "Q8 크리스마스 선물은 미리 샀어요?",
+       "",
+       "2:16 ✔✏️✔",
+       ""
+      ]
+     ]
+    }
+   ],
    "context": {
     "grammar Q1 T1": {
      "q": "주말에 뭐 했어요?",
