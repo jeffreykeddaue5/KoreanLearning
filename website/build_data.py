@@ -404,6 +404,23 @@ def session_notes(txt):
     return out[::-1]   # newest first
 
 
+def _story(txt, mistakes):
+    """📖 오늘의 글 (2026-12-05): the day's paragraph built from its corrected mistakes. Each **bold** phrase is
+    linked to the ✏️ rows it uses (said + why shown on tap); `missing` = fixes the paragraph doesn't use yet."""
+    spec = importlib.util.spec_from_file_location("story_sync", ROOT / ".claude/skills/_shared/story_sync.py")
+    ss = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ss)
+    st = ss.story(txt)
+    if not st:
+        return None
+    ko, en = st
+    links = []
+    for b in ss.bolds(ko):
+        links.append([i for i, m in enumerate(mistakes) if ss.covered(m["better"], b)])
+    return {"ko": ko, "en": en, "links": links,
+            "missing": [m["better"] for m in mistakes if not any(ss.covered(m["better"], b) for b in ss.bolds(ko))]}
+
+
 def daily_mistakes(days=14):
     """Per day, newest first: ✏️ corrections and 💡 more-natural suggestions.
     Main source: progress/daily/YYYY-MM-DD.md (every block logs there, see .claude/skills/_shared/daily-mistakes.md).
@@ -441,6 +458,8 @@ def daily_mistakes(days=14):
     for v in out.values():
         v.setdefault("notes", [])
         v.setdefault("context", {})
+        f = ROOT / "progress/daily" / f"{v['date']}.md"
+        v["story"] = _story(f.read_text(), v["mistakes"]) if f.exists() else None
     filled = [v for v in out.values() if v["mistakes"] or v["natural"] or v["notes"]]
     return sorted(filled, key=lambda v: v["date"], reverse=True)[:days]
 

@@ -107,6 +107,21 @@ _tm = (datetime.date.fromisoformat(T) + datetime.timedelta(days=1)).isoformat()
 check(f"| {_tm} |" in _pt, f"patterns: tomorrow ({_tm}) has a 오늘의 패턴 row",
       f"patterns: no Plan row for {_tm} in progress/patterns.md → add one (session.md → 오늘의 패턴)")
 
+# 📖 오늘의 글 ↔ 오늘의 실수 (2026-12-05): today's paragraph uses every ✏️ fix of today, each in **bold**
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("story_sync", ".claude/skills/_shared/story_sync.py")
+_ss = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_ss)
+_df = Path(f"progress/daily/{T}.md")
+if _df.exists():
+    _dt = _df.read_text()
+    _fx = [r.split("|")[4].strip() for r in _dt.split("## 💡")[0].splitlines()
+           if r.startswith("| ") and not r.startswith("| Block") and not r.startswith("|---") and r.count("|") > 5]
+    _st = _ss.story(_dt)
+    if _fx:
+        _miss = _ss.missing(_fx, _st[0]) if _st else _fx
+        check(not _miss, f"오늘의 글: uses all {len(_fx)} of today's fixes",
+              f"오늘의 글: {'no paragraph yet' if not _st else str(len(_miss)) + ' fixes missing (' + ' · '.join(_miss[:3]) + ')'} → write/update ## 📖 오늘의 글 in progress/daily/{T}.md (_shared/daily-mistakes.md)")
+
 # 내일 세션: progress/preview.md has an entry for the next day with a GUI grammar session (2026-12-05)
 _pv = Path("progress/preview.md").read_text() if Path("progress/preview.md").exists() else ""
 _plans = sorted(Path("weeks").glob("20*.md"))

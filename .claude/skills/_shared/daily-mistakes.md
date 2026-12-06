@@ -46,3 +46,14 @@ Spoken answers: use the typed version. Long answers: keep the 1–3 sentences ar
 The GUI also appends a `## 📝 세션 노트` section at its final page (stats, then → now, keep, next); don't edit it by hand. The website shows it folded.
 
 This log is in addition to `progress/mistakes.md` (which tracks what to practice) and the session notes; don't skip those.
+
+**📖 오늘의 글 (asked 2026-12-05; replaced the website's 기분 · 날씨 panels):** at the end of every run (korean-mentor step 5, after the last ✏️/💡 of the day), write or update one short paragraph at the end of the day's file, built from that day's **corrected** sentences, so the user reads all their fixes in one natural story. Rules:
+- **Every ✏️ fix of the day appears in its corrected form inside `**bold**`** (one bold phrase may hold several fixes). That's the sync: `check.py` warns about any fix the paragraph is missing (fuzzy match via `.claude/skills/_shared/story_sync.py`), and the website links each bold phrase to its ✏️ row (tap = what they said + why). 💡 lines may be woven in too, unbolded.
+- About the user's real day and answers (it reads like their diary), first person, 해요체, 6–12 sentences, only grammar and words they know. One `EN:` line with the whole translation after it.
+- Rewrite it whenever later blocks add fixes the same day.
+
+```markdown
+## 📖 오늘의 글
+오늘은 원래 달리기를 하기로 했는데, 날씨가 너무 추워서 **아침에 한국어 세션만 했어요**. …
+EN: I was going to go running today, but …
+```

@@ -883,3 +883,12 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .pv-table { border-collapse: collapse; width: 100%; }
 .pv-table td { padding: 2px 10px 2px 0; vertical-align: top; }
 .pv-table td:first-child { white-space: nowrap; width: 1%; }
+
+/* 📖 오늘의 글 (2026-12-05) */
+.st-ko { font-family: var(--font-ko); font-size: 18px; line-height: 1.9; margin: 4px 0 8px !important; }
+.st-fix { all: unset; cursor: pointer; color: var(--green-text); font-weight: bold; border-bottom: 1px dashed var(--green-text); }
+.st-fix.on { background: var(--deep); }
+.st-why { background: var(--deep); border-radius: 4px; padding: 4px 10px; margin: 0 0 8px; font-size: 14px; }
+.st-why p { margin: 2px 0 !important; }
+.st-en { filter: blur(4px); cursor: pointer; transition: filter .2s; }
+.st-en.show, .st-en:hover { filter: none; }

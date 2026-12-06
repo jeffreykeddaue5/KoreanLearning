@@ -353,12 +353,11 @@ function todayLink() {
   const pd = patternDay();
   const peek = [
     pd && pd.list[0] ? `「${esc(pd.list[0].frame)}」` : "",
-    m ? `${esc(m.face)} ${esc(m.word)}` : "",
-    `<span id="peek-weather">…</span>`,
+    (mistakeDays()[0] || {}).story ? "📖 오늘의 글" : "",
   ].filter(Boolean).join(" · ");
   return `
     <a class="box today-link ac-orange" href="#/today">
-      <div class="box-title">▼ 오늘 <span class="title-link">패턴 · 기분 · 날씨 »</span></div>
+      <div class="box-title">▼ 오늘 <span class="title-link">패턴 · 오늘의 글 »</span></div>
       <div class="box-body"><p class="today-peek">${peek}</p></div>
     </a>`;
 }
@@ -416,7 +415,7 @@ function viewToday() {
         ${!d ? `<div class="box ac-orange"><div class="box-body"><p>이번 주 목록이 아직 없어요.</p></div></div>` : ""}
         ${d && d.stale ? `<p class="small today-stale">이번 주 목록이 끝났어요. 마지막 날 것을 보여 줘요.</p>` : ""}
         ${phraseHtml}
-        <div class="today-pair">${moodHtml}${weatherHtml}</div>
+        ${storyBox(mistakeDays()[0], "today")}
         ${rows ? `<div class="box ac-orange">
           <div class="box-title">▼ 패턴 계획</div>
           <div class="box-body">
@@ -437,7 +436,7 @@ function viewToday() {
         btn.textContent = on ? "영어 숨기기" : "영어 모두 보기";
       });
 
-      fillWeather();
+      // 기분 · 날씨 panels removed 2026-12-05 (replaced by 📖 오늘의 글)
     },
   };
 }
@@ -600,9 +599,9 @@ function todayPhraseCard() {
   if (!pd || !pd.list.length) return todayLink();
   return `
     <a class="box today-link ac-orange" href="#/today">
-      <div class="box-title">▼ ${pd.isToday ? "오늘의 패턴" : `다음 패턴 · ${dayLabel(pd.date)}`} <span class="title-link">예 · 기분 · 날씨 »</span></div>
+      <div class="box-title">▼ ${pd.isToday ? "오늘의 패턴" : `다음 패턴 · ${dayLabel(pd.date)}`} <span class="title-link">예 · 오늘의 글 »</span></div>
       <div class="box-body">${pd.list.map((b) => `<p class="today-peek"><b>${esc(b.frame)}</b></p><p class="small">${esc(b.examples[0] || b.meaning)}</p>`).join("")}
-        ${m ? `<p class="small">기분: ${esc(m.word)}</p>` : ""}</div>
+      </div>
     </a>`;
 }
 
@@ -747,6 +746,31 @@ function notesLine(day) {
     </details>`).join("");
 }
 
+// 📖 오늘의 글 (2026-12-05): a short paragraph written from the day's corrected mistakes (progress/daily, same
+// file as 오늘의 실수, so the two stay in sync). Bold = a fixed part: tap it to see what you said and why.
+function storyBox(day, where) {
+  const st = day && day.story;
+  if (!st) return "";
+  let k = 0;
+  const ko = esc(st.ko).replace(/\*\*(.+?)\*\*/g, (_, x) => `<button type="button" class="st-fix" data-k="${k++}">${x}</button>`);
+  const panels = st.links.map((ids, i) => `<div class="st-why" data-k="${i}" hidden>${ids.map((j) => {
+      const m = day.mistakes[j] || {};
+      return `<p><span class="dm-said">✗ ${m.said}</span> → <span class="dm-better">✓ ${m.better}</span> <span class="small">${m.why || ""}</span></p>`;
+    }).join("") || '<p class="small">(no matching fix)</p>'}</div>`).join("");
+  const today = ymd(new Date());
+  const when = day.date === today ? "오늘" : dayLabel(day.date);
+  return `
+    <div class="box ac-green st-box" data-where="${where}">
+      <div class="box-title">▼ 📖 오늘의 글 <span class="small">· ${when} · 고친 문장으로 만든 글</span> <a class="title-link" href="#/mistakes">오늘의 실수 »</a></div>
+      <div class="box-body">
+        <p class="st-ko">${ko}</p>
+        ${panels}
+        ${st.en ? `<p class="st-en small" title="눌러서 번역 보기">${esc(st.en)}</p>` : ""}
+        <p class="small">Bold = a part you fixed today · tap it to see what you said. Read it out loud once.</p>
+      </div>
+    </div>`;
+}
+
 // 🙈 Test mode (2026-12-05): fixes start covered; say the fix in your head, tap the card to check.
 function quizBar(n) {
   return `<div class="dm-quizbar"><span class="small">🙈 Test yourself: fix each ✗ in your head, then tap the card · <b class="dm-count">0</b>/${n} checked</span>
@@ -762,7 +786,8 @@ function mistakeRows(day) {
       ${fixes.map(([k, rows]) => mistakeGroup(k, TYPE_NOTE[k], rows, false, day.context)).join("")}` : ""}
     ${day.natural.length ? `<h4 class="dm-h">💡 더 자연스러워요 <b>${day.natural.length}</b> <span class="small">already right → sounds more natural</span></h4>
       ${nats.map(([k, rows]) => mistakeGroup(k, NAT_NOTE[k], rows, true, day.context)).join("")}` : ""}
-    </div>`;
+    </div>
+    ${storyBox(day, "mistakes")}`;
 }
 
 function mistakeDays() {
@@ -1537,6 +1562,17 @@ const linePlayer = new Audio();
 let playingBtn = null;
 linePlayer.addEventListener("ended", () => playingBtn && playingBtn.classList.remove("on"));
 document.addEventListener("click", (e) => {
+  const sf = e.target.closest("button.st-fix");
+  if (sf) {
+    const box = sf.closest(".st-box"), p = box.querySelector(`.st-why[data-k="${sf.dataset.k}"]`);
+    const open = p && p.hidden;
+    box.querySelectorAll(".st-why").forEach((x) => (x.hidden = true));
+    box.querySelectorAll(".st-fix.on").forEach((x) => x.classList.remove("on"));
+    if (p && open) { p.hidden = false; sf.classList.add("on"); }
+    return;
+  }
+  const se = e.target.closest(".st-en");
+  if (se) { se.classList.toggle("show"); return; }
   const pk = e.target.closest("button.pv-ko");
   if (pk) {
     const on = pk.classList.toggle("shown");
