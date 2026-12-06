@@ -16,9 +16,9 @@ async function startGame(day, then = null) {
   $("game").hidden = false;
   $("gTitle").textContent = `어제의 실수 · ${r.date.slice(5)}`;
   updateScore();
-  gStage(`<div class="gq">${r.round2.length} fixes from ${r.date}</div>
+  gStage(`<div class="gq">${r.round1.length ? `${r.round1.length} quick picks + ` : ""}${r.round2.length} fixes from ${r.date}</div>
     <div class="gres"><div class="big">고쳐 보세요</div>
-      <div class="why">Your sentence → type the fix. Claude checks it: any correct, natural fix counts.</div></div>
+      <div class="why">Quick picks first, then type a few fixes. Any correct fix counts, there's a free 💡 hint, and you get a second try.</div></div>
     <div class="gbtns"><button class="primary" id="gGo">Start (Enter)</button></div>`);
   $("gGo").onclick = () => runQueue(buildQueue());
   G.key = (e) => { if (e.key === "Enter") runQueue(buildQueue()); };
@@ -82,9 +82,23 @@ function showFix(it) {
   gStage(`<div class="gq">${counter(2)} · Fix the underlined part ${tags(it)}</div>
     ${it.question ? `<div class="gctxq">Q. ${esc(it.question)}</div>` : ""}
     <div class="gsaid">${markSaid(it)}</div>
-    <input class="gans" id="gIn" placeholder="고친 부분 or the whole answer · Enter = check · empty Enter = show answer" autocomplete="off">
+    <input class="gans" id="gIn" placeholder="just the fixed part is fine · Enter = check · empty Enter = show answer" autocomplete="off">
+    <div class="gbtns"><button id="gHint" type="button">💡 Hint (free)</button></div>
+    <div id="gHintBox" class="why" hidden>${esc(hintOf(it))}</div>
     <div id="gOut"></div>`);
+  G.tries = 0;
+  $("gHint").onclick = () => { $("gHintBox").hidden = false; $("gHint").remove(); $("gIn").focus(); };
+  armInput(it);
+}
+// The reason, without the corrected words in it (so it's a hint, not the answer).
+function hintOf(it) {
+  let h = it.why || "";
+  for (const a of it.alts || []) for (const w of clean(a).split(/\s+/)) if (w.length >= 2 && !(it.said || "").includes(w)) h = h.split(w).join("___");
+  return `${it.type ? it.type + " · " : ""}${h}`;
+}
+function armInput(it) {
   const input = $("gIn");
+  input.disabled = false;
   input.focus();
   G.key = null;
   input.onkeydown = (e) => {
@@ -111,13 +125,24 @@ async function check(it, ans) {
   } catch (e) {
     return showResult(it, ans, "unchecked", { note: String(e.message || e), fixed: "" });
   }
-  showResult(it, ans, j.verdict, j);
+  // Second try (2026-12-06): a first miss shows what to change + the hint, then lets them type again.
+  if (j.verdict !== "right" && G.tries === 0) {
+    G.tries = 1;
+    if ($("gHintBox")) $("gHintBox").hidden = false;
+    if ($("gHint")) $("gHint").remove();
+    $("gOut").innerHTML = `<div class="gres"><div class="big">${j.verdict === "close" ? "≈ Almost" : "Not yet"} · one more try</div>
+      ${j.note ? `<div class="why">${esc(j.note)}</div>` : ""}</div>`;
+    $("gIn").value = ans;
+    return armInput(it);
+  }
+  // "close" counts as fixed: the main point is right.
+  showResult(it, ans, j.verdict === "close" ? "right" : j.verdict, j, G.tries);
 }
 
-function showResult(it, ans, res, j) {
-  const head = { right: "✔ 맞아요", close: "≈ Close", wrong: ans ? "✏️ Not quite" : "✏️ Answer",
+function showResult(it, ans, res, j, tries = 0) {
+  const head = { right: tries ? "✔ 맞아요 · 2nd try" : "✔ 맞아요", close: "≈ Close", wrong: ans ? "Here's the fix" : "Answer",
                  unchecked: "? Couldn't check" }[res];
-  record(it, 2, res === "unchecked" ? "self" : res, res === "right" ? 10 : 0);
+  record(it, 2, res === "unchecked" ? "self" : res, res === "right" ? (tries ? 7 : 10) : 0);
   const extra = (j.fixed && res !== "right" ? `<div class="gdiff">${diffHtml(ans, j.fixed)}</div>` : "") +
     (j.note ? `<div class="why">${esc(j.note)}</div>` : "");
   $("gOut").innerHTML = resultBox(head, it, extra, true) +
@@ -190,8 +215,8 @@ function endScreen() {
   const replayDone = G.mode === "replay";
   const rp = replayDone ? `<p>Replay: ${G.replay.filter((r) => r.result === "right").length}/${G.replay.length} right</p>` : "";
   gStage(`<div class="gres"><div class="big">🎉 ${G.score} pts · best streak ${G.best}</div>
-      <p>${n(2, true)}/${n(2)} fixed</p>${rp}</div>
-    ${misses.length ? `<div class="gq">Still to fix (${misses.length}): these come back in the next grammar session</div>
+      <p>${n(2, true)}/${n(2)} fixed${n(1) ? ` · ${n(1, true)}/${n(1)} picks` : ""}</p>${rp}</div>
+    ${misses.length ? `<div class="gq">Practise again later (${misses.length}): they come back in today's session as follow-ups, nothing lost</div>
       <div>${misses.map((m) => `<div class="gmiss">${m.recurring ? "🔁 " : ""}<span class="said">${esc(m.said)}</span> → <span class="better">${esc(m.better.split(" / ")[0])}</span><div class="why">${esc(m.why)}</div></div>`).join("")}</div>`
       : `<div class="gq">No misses. 완벽해요!</div>`}
     <div class="gbtns">${misses.length && !replayDone ? `<button class="primary" id="gReplay">Replay misses (${misses.length})</button>` : ""}

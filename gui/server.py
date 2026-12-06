@@ -401,8 +401,11 @@ def review_game(day):
     mains.sort(key=lambda it: not it["recurring"])
     natural = [it for it in items if it["natural"] and not it["slip"] and not it["said"].startswith("(")]  # "(didn't answer …)" isn't a sentence to fix
     random.shuffle(natural)
-    fix = (mains + natural)[:10]
-    return {"date": day, "total": len(fix), "round1": [], "round2": fix}
+    # Fairer (asked 2026-12-06: "flat out discouraging"): 💡 lines were already correct, so typing a guessed
+    # rewrite was unfair → they're a 2-choice pick now (max 3). Typed fixes: real errors only, max 5.
+    fix = mains[:5]
+    pick = natural[:3]
+    return {"date": day, "total": len(fix) + len(pick), "round1": pick, "round2": fix}
 
 
 # ---------- review game: Claude judges each typed fix (asked 2026-11-26: no string check) ----------
@@ -415,7 +418,10 @@ Tutor's fix (alternatives split by " / "): {better}
 Why it was wrong: {why}
 The learner now typed (either the fixed part or the whole answer): {answer}
 
-Is the typed text correct, natural spoken Korean that fixes that mistake and keeps the meaning? Any correct, natural fix counts, not only the tutor's wording. Ignore spacing and punctuation. A one-letter typo in an otherwise right answer = "close". Still has the original mistake, a new grammar error, or changes the meaning = "wrong".
+Be generous: this game is practice, not a test. Judge ONLY the mistake described above.
+- "right": that mistake is fixed in any correct, natural way (not only the tutor's wording). Ignore spacing, punctuation, small typos, and anything unrelated to this mistake (other words they left out, a different but fine ending, a shorter or longer version).
+- "close": the main point is fixed but one part of the same mistake is still off (e.g. the fix has two parts and they got one).
+- "wrong": the original mistake is still there, or the new text doesn't make sense.
 
 Reply with JSON only, no code fence:
 {{"verdict": "right" | "close" | "wrong", "note": "one short English line (max 20 words): why it's right, or exactly what to change", "fixed": "the learner's sentence corrected with the smallest change, or \"\" if right"}}"""
