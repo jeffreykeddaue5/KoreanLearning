@@ -905,3 +905,5 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .rec-plan tr.next td { background: var(--accent); color: var(--on-accent); font-weight: bold; }
 .rec-plan tr.skip td { color: var(--dim); text-decoration: line-through; }
 .rec-plan tr.skip td:first-child { text-decoration: none; }
+.rec-plan tr.last td { color: var(--text); font-weight: bold; border-left: 0; }
+.rec-plan tr.last td:first-child { color: var(--accent-text); }
