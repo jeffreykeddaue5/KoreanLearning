@@ -105,6 +105,9 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-03 · P6 · ✔ · no hint · 이번 주에 미리미리 선물은 사 두려고 해요. (podcast v1, free speech; 💡 선물을 미리미리)
 - 12-05 · P5 · ✏️ · no hint · 회화 step 5: 그냥 그럴 거라고 생각했는데 별로 없는 거예요! (expectation must match: 많을 거라고)
 - 12-05 · P4 · ✔ · no hint (memo notes) · Sat memo: 원래는 달리기를 하기로 했는데 다시 생각해 보니까 날씨가 너무 춥더라고요.
+- 12-06 · P4 · ✔ · no hint (memo notes) · Sun memo: 원래는 하루 종일 쇼핑하기로 했는데 다시 생각해 보니까 북적일 것 같더라고요.
+- 12-06 · P5 · ✔ · no hint (memo notes) · Sun memo: 사람이 엄청 많을 거라고 생각했는데 별로 없는 거예요.
+- 12-06 · P6 · ✔ · no hint (memo notes) · Sun memo: 여자친구 선물을 미리미리 사 뒀어요.
 - 12-05 · P6 · ✔ · hint · 미리 얘약해 뒀거든요. (grammar Q3, frame; 예약)
 - 12-05 · P6 · ✔ · hint · 자기 전에 알람을 미리 2개 맞춰 놔요. (grammar Q2 T1, frame; 두 개)
 - 12-05 · P6 · ✔ · hint · '미리 알람을 2개 맞줘 놓을걸' 하고 생각했어요. (grammar Q2 T3, frame; 맞춰, 두 개)
