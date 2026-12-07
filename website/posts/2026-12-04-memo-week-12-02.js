@@ -3,6 +3,7 @@ post({
   title: "녹음 메모 · 12/3–12/9 주",
   date: "2026-12-03",
   category: "podcast",
+  color: "grape",
   tags: ["녹음 메모"],
   summary: "토 0:43 · 일 1:26 · 다음 메모: 금 12/11",
   content: [

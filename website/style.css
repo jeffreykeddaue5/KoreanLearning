@@ -76,6 +76,9 @@
 .ac-green   { --accent: var(--green);  --on-accent: #101114; --accent-text: var(--green-text); }
 .ac-yellow  { --accent: var(--yellow); --on-accent: #101114; --accent-text: var(--yellow-text); }
 .ac-orange  { --accent: var(--orange); --on-accent: #101114; --accent-text: var(--orange-text); }
+.ac-grape   { --accent: var(--grape);  --on-accent: #fff;    --accent-text: var(--grape); }
+li.tinted a { color: var(--accent-text); }
+li.tinted::marker { color: var(--accent); }
 .ac-mistake { --accent: var(--red);    --on-accent: #fff;    --accent-text: var(--red-text); }
 
 * { box-sizing: border-box; }

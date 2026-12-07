@@ -9,6 +9,8 @@ const CATEGORIES = {
 };
 // 카테고리 색 (style.css의 .ac-*)
 const acOf = (key) => (CATEGORIES[key] ? `ac-${CATEGORIES[key].color}` : "");
+// A post can set its own `color` (asked 2026-12-06: 녹음 메모 purple, 팟캐스트 green).
+const acPost = (p) => (p.color ? `ac-${p.color}` : acOf(p.category));
 const HOME_POSTS_PER_CATEGORY = 5;
 const SITE_TITLE = "일지";
 
@@ -200,7 +202,7 @@ function postItem(p) {
     ? `<a href="#/post/${p.id}"><img class="cover" src="${p.cover}" alt="" loading="lazy"></a>`
     : "";
   return `
-    <article class="post ${acOf(p.category)}">
+    <article class="post ${acPost(p)}">
       ${cover}
       ${postMeta(p)}
       <h3><a href="#/post/${p.id}">${p.title}</a> ${mediaBadges(p)}</h3>
@@ -211,7 +213,7 @@ function postItem(p) {
 
 // 제목만 한 줄씩 (홈의 지난 글, 2026-11-19)
 function titleItem(p) {
-  return `<li><span class="small">${normDate(p.date).slice(5)}</span> <a href="#/post/${p.id}">${p.title}</a> ${mediaBadges(p)}</li>`;
+  return `<li class="${p.color ? acPost(p) + " tinted" : ""}"><span class="small">${normDate(p.date).slice(5)}</span> <a href="#/post/${p.id}">${p.title}</a> ${mediaBadges(p)}</li>`;
 }
 
 function listBox(title, posts, footer = "", cls = "", compact = false) {
@@ -910,7 +912,7 @@ function viewPost(id) {
   return {
     title: p.title,
     html: `
-      <article class="box post-full ${acOf(p.category)}">
+      <article class="box post-full ${acPost(p)}">
         <div class="box-title">▣ ${cat ? cat.name : "글"}</div>
         <div class="box-body">
           ${postMeta(p)}
