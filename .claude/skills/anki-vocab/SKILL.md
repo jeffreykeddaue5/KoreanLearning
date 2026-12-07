@@ -47,6 +47,10 @@ word;meaning;Korean example;English translation;note;tags
 - **note:** a Korean definition first, then conjugation help and usage, all separated by `<br>`:
   - Every row starts with `뜻:` and a one-line definition in simple Korean, like a learner's dictionary: about 10–25 syllable blocks, using words easier than the word itself and never the word itself.
     `뜻: 해야 할 일을 나중으로 넘기다`
+  - Add `Why:` right after `뜻:` whenever the literal picture helps you remember the meaning or the verb that goes with it. That includes idioms, but also ordinary two-word phrases where the verb choice isn't obvious (소름이 돋다, 경기를 뛰다, 일정이 겹치다), body-part expressions, and Sino-Korean words whose hanja tell a story. One line, about 15 words: the literal picture, then how it leads to the meaning. If the origin is disputed, add `(folk story)`. If it's only a memory image, start with `memory hook:`. Never invent an origin and present it as fact. Skip it for literal phrases (공을 차다). Added 2026-12-06 at the user's request.
+    `Why: 바가지 = gourd bowl. In an old gambling game played with bowls, the loser "wore the bowl" (folk story)`
+    `Why: 소름 = goosebumps, 돋다 = sprout like new shoots: the bumps sprout up on your skin`
+    `Why: 非夢似夢 = not a dream, but like a dream: stuck between the two`
   - Verbs and adjectives start with `Conj:` followed by the present (해요), past, future (-(으)ㄹ 거예요), modifier, and -아/어서 forms. Mark irregular verbs and adjectives, e.g. `(르 irregular)` or `(ㅂ irregular)`.
     `Conj: 미뤄요 · 미뤘어요 · 미룰 거예요 · 미루는 N · 미뤄서`
   - Add `Use:` only when a key grammar or usage point is needed to use the word correctly (an unexpected particle, a fixed collocation, a restriction like "only negative"). Skip it when the word is used the obvious way.
