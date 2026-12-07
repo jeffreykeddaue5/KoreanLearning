@@ -51,7 +51,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - shape: 원래는 ___기로 했는데, 다시 생각해 보니까 ___ 것 같더라고요. 그래서 ___기로 했어요.
 - from: #61 -기로 하다 · listening 계절 (opener) · Q1 (11-29)
 - example: 원래는 쇼핑하기로 했는데, 다시 생각해 보니까 가게가 너무 북적일 것 같더라고요.
-- status: learning
+- status: owned 2026-12-07
 
 ### P5 · 그냥 ___(으)ㄹ 거라고 생각했는데 ___(으)ㄴ/는 거예요!
 - meaning: I thought it would just be …, but it turned out …! (story surprise)
@@ -77,6 +77,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-05 · P6 not solid (1 card use with the frame today + 1 free-speech use in podcast v1; needs 2 in free speech) → repeat tomorrow with P4 (weekend story: plan vs what happened); P5 moves to 12-07.
 - 12-05 (2nd run) · P6 3 card uses today, all with the frame (미리 맞춰 놔요, 맞춰 놓을걸 그랬다고 생각했어요); still 1 free-speech use → not solid; tomorrow stays P6 · P4.
 - 12-06 · P6 ✔ no hint on a card (Q8) but still 1 free-speech use (podcast v1) → not solid; tomorrow P5 · P6 as planned (P5 came out right with no hint in Q1 T2 → good for v2's story surprise). P4 ✔ with the frame.
+- 12-07 · P5 solid in free speech (memo 12-06 + podcast v2, no hint) → keep it in the podcast, no repeat needed. P6 in podcast v2 but without 미리 (💡) → not solid; tomorrow P3 · P6 as planned (v3 adds 원래는 ~었었거든요 + 미리미리). P4 → owned 12-07 (no hint 12-05, 12-06, 12-07).
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -114,3 +115,6 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-06 · P4 · ✔ · hint · 원래는 하루 종일 쇼핑하기로 했는데, 다시 생각해 보니까 북적일 것 같더라고요. (grammar Q1 T1, frame; 북적일)
 - 12-06 · P5 · ✔ · no hint · 사람이 많을 거라고 생각했는데 별로 없는 거예요! (grammar Q1 T2; yesterday's fix landed, 💡 drop 그냥)
 - 12-06 · P6 · ✔ · no hint · 미리미리 여자친구 선물을 사 뒀어요. (grammar Q8 T1)
+- 12-07 · P4 · ✔ · no hint · podcast v2: 원래는 하루 종일 쇼핑하기로 했는데, 다시 생각해 보니까 북적일 것 같더라고요. (3rd day no hint → owned)
+- 12-07 · P5 · ✔ · no hint · podcast v2: 사람이 엄청 많을 거라고 생각했는데 막상 가 보니까 별로 없는 거예요. (막상 가 보니까 from the 💡)
+- 12-07 · P6 · ✔ · no hint · podcast v2: 그리고 여자친구의 선물을 사 뒀어요. (💡 미리미리 missing → 여자친구 선물은 미리미리 사 뒀어요)

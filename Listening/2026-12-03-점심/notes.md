@@ -1,6 +1,6 @@
 # 점심 — 문장 & 패턴
 
-**Progress:** 1 ✔ (25–30%) · 2 ✔ (missed: 17 단어 incl. 1 name, 8 lines: 5 문법, 3 소리/속도) · 3 ✔ (6 patterns) · 4 ☐ · 5 ☐
+**Progress:** 1 ✔ (25–30%) · 2 ✔ (missed: 17 단어 incl. 1 name, 8 lines: 5 문법, 3 소리/속도) · 3 ✔ (6 patterns) · 4 ✔ (8 lines + 1-min passage 4:44–5:33) · 5 ☐
 **Listening:** 25–30% (gist right: how each picks lunch — efficiency / fullness / taste / health, 양 vs 질, diet, mood, what each ate; more grammar and patterns recognized than last week; lost on unknown food words and on known words not recognized by sound) → (final)
 Source: Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? (0:00–7:20) · https://www.youtube.com/watch?v=uuDjr_EGfBs&t=0 · ~92% known · Full text: [transcript.md](transcript.md)
 

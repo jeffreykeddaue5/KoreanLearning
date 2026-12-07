@@ -1,5 +1,6 @@
 # Speaking log
 
+2026-12-07 · podcast v2 · 주말에 한 일 (크리스마스 쇼핑: 계획 → 한산 → 5시간 → 코트 → 8개 남음) · 2:00 (aim 3:00) · patterns: ~는 거예요 ✔, ~아/어 가지고 ✔, 원래는 ~기로 했는데 ✔ · fixes: 재일 → 제일 (again), 서물 → 선물, 그런데 … -지만 → drop 그런데 · unsure: the coat lines (품절 twice)
 2026-12-06 · memo (Sun) · 주말에 뭐 했어요? · 1:26 · patterns: P4 ✔, P5 ✔, P6 ✔ (all three, no ✏️) · 💡: say what you decided before the surprise; drop the 2nd 그리고; 품절될 것 같아서 빨리 샀어요
 2026-12-05 · memo (Sat) · 오늘 뭐 했어요? · 0:43 · patterns: P4 원래는 ~기로 했는데 다시 생각해 보니까 ✔ · fixes: 세신 → 세션, 알람을 얘기를 → 알람 얘기를
 2026-12-03 · podcast v1 · 이번 주말 계획 (선물 → 쇼핑 → 온라인) · 1:30 · patterns: P6 미리미리 ~ 사 두려고 해요 ✔, 원래는 ~기로 했는데 다시 생각해 보니까 ✔ · fixes: 복적 → 북적 (again), 좋겠다고 생각해요 → 나을 것 같다고 생각했어요 · unsure: —
