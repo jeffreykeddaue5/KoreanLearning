@@ -1,6 +1,6 @@
 # Speaking log
 
-2026-12-06 · memo (Sun) · 주말에 뭐 했어요? · length – · patterns: P4 ✔, P5 ✔, P6 ✔ (all three, no ✏️) · 💡: say what you decided before the surprise; drop the 2nd 그리고; 품절될 것 같아서 빨리 샀어요
+2026-12-06 · memo (Sun) · 주말에 뭐 했어요? · 1:26 · patterns: P4 ✔, P5 ✔, P6 ✔ (all three, no ✏️) · 💡: say what you decided before the surprise; drop the 2nd 그리고; 품절될 것 같아서 빨리 샀어요
 2026-12-05 · memo (Sat) · 오늘 뭐 했어요? · 0:43 · patterns: P4 원래는 ~기로 했는데 다시 생각해 보니까 ✔ · fixes: 세신 → 세션, 알람을 얘기를 → 알람 얘기를
 2026-12-03 · podcast v1 · 이번 주말 계획 (선물 → 쇼핑 → 온라인) · 1:30 · patterns: P6 미리미리 ~ 사 두려고 해요 ✔, 원래는 ~기로 했는데 다시 생각해 보니까 ✔ · fixes: 복적 → 북적 (again), 좋겠다고 생각해요 → 나을 것 같다고 생각했어요 · unsure: —
 2026-12-02 · podcast v4 · 이번 달 + 추수감사절 주말 (no notes, typed) · 3:40 · fixes: 이해됐더라고요 → 이해되더라고요, 북적일 것 같아서 + missing "so we went", tense 있었어요
