@@ -895,3 +895,13 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .st-why p { margin: 2px 0 !important; }
 .st-en { filter: blur(4px); cursor: pointer; transition: filter .2s; }
 .st-en.show, .st-en:hover { filter: none; }
+
+/* 녹음 일정 표 (팟캐스트 · 녹음 메모, 2026-12-06) */
+.rec-plan { border-collapse: collapse; width: 100%; margin: 4px 0 12px; }
+.rec-plan th, .rec-plan td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.rec-plan th { color: var(--dim); font-weight: normal; font-size: 12px; }
+.rec-plan tr.done td { color: var(--dim); }
+.rec-plan tr.done td:first-child { color: var(--green-text); }
+.rec-plan tr.next td { background: var(--accent); color: var(--on-accent); font-weight: bold; }
+.rec-plan tr.skip td { color: var(--dim); text-decoration: line-through; }
+.rec-plan tr.skip td:first-child { text-decoration: none; }
