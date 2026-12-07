@@ -1,10 +1,10 @@
 // 팟캐스트 · 11-25 주. Layout (2026-12-02, asked: "so much notes … becomes overbearing"):
 // tracker → 📌 테이크어웨이 (max 3–4 lines) → 🎙 next version (max 5 lines, keywords not sentences) → everything else folded under ▸.
 post({
-  title: "팟캐스트 · 12/2 (수) v4 ☑ · 이번 주 테이크어웨이 (11-25 주)",
-  date: "2026-12-02",
+  title: "🎙 팟캐스트 · 11/26–12/2",
+  date: "2026-11-26",
   category: "podcast",
-  tags: ["팟캐스트", "-느라(고)", "-았/었더니"],
+  tags: [],
   summary: "📌 Keep -는 바람에 · Fix 이해되더라고요, -아서 for reasons · Try 막상 · v4 ☑ 3:40",
   content: [
     { html: "<p class='small'>v1 ☑ 목 11/26 · 1:00 &nbsp;|&nbsp; v2 ☑ 월 11/30 · 3:00 &nbsp;|&nbsp; v3 ☑ 화 12/1 · 3:00 &nbsp;|&nbsp; v4 ☑ 수 12/2 · 3:40 (노트 없이)</p>" },

@@ -1,10 +1,10 @@
 // 팟캐스트 · 12-02 주. Layout (2026-12-06): 이번 주 이야기 → 🎙 다음 (next version only) → recorded versions
 // (corrected transcript + corrections; the version's notes are deleted once it's recorded). See speaking skill.
 post({
-  title: "팟캐스트 · 12/3–12/9 주",
+  title: "🎙 팟캐스트 · 12/3–12/9 · 크리스마스 쇼핑",
   date: "2026-12-03",
   category: "podcast",
-  tags: ["팟캐스트"],
+  tags: [],
   summary: "크리스마스 쇼핑 주말 · v1 ☑ 목 12/3 · 다음 녹음 v2 월 12/7",
   content: [
     { html: "<h3>녹음 일정 · 크리스마스 쇼핑 주말</h3><table class='rec-plan'><tr><th></th><th>날짜</th><th>녹음</th><th>길이</th></tr><tr class='done last'><td>◀ 지난</td><td>목 12/3</td><td>v1 · 주말 계획</td><td>1:30</td></tr><tr class='next'><td>▶ 다음</td><td>월 12/7</td><td>v2 · 주말에 한 일 (이야기로)</td><td>목표 3:00</td></tr><tr class=''><td></td><td>화 12/8</td><td>v3 · 고쳐서 다시</td><td>3:00</td></tr><tr class=''><td></td><td>수 12/9</td><td>v4 · 노트 없이 (수업 전)</td><td>3:00</td></tr></table>" },

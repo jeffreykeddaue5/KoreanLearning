@@ -213,7 +213,8 @@ function postItem(p) {
 
 // 제목만 한 줄씩 (홈의 지난 글, 2026-11-19)
 function titleItem(p) {
-  return `<li class="${p.color ? acPost(p) + " tinted" : ""}"><span class="small">${normDate(p.date).slice(5)}</span> <a href="#/post/${p.id}">${p.title}</a> ${mediaBadges(p)}</li>`;
+  const date = p.category === "podcast" ? "" : `<span class="small">${normDate(p.date).slice(5)}</span> `;  // podcast titles carry the week (2026-12-06)
+  return `<li class="${p.color ? acPost(p) + " tinted" : ""}">${date}<a href="#/post/${p.id}">${p.title}</a> ${mediaBadges(p)}</li>`;
 }
 
 function listBox(title, posts, footer = "", cls = "", compact = false) {
@@ -892,7 +893,8 @@ function viewCategory(key) {
   const posts = visiblePosts().filter((p) => p.category === key);
   return {
     title: cat.name,
-    html: listBox(`▣ ${cat.name} (${posts.length})`, posts, "", acOf(key)),
+    // 팟캐스트: one title line per post, no summary/tags (asked 2026-12-06: "why is there so much text")
+    html: listBox(`▣ ${cat.name} (${posts.length})`, posts, "", acOf(key), key === "podcast"),
   };
 }
 

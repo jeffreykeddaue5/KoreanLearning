@@ -1,10 +1,10 @@
 // 녹음 메모 · 12-02 주. Layout (2026-12-06): 이번 주 메모 → 🎙 다음 → recorded memos (corrected transcript + corrections).
 post({
-  title: "녹음 메모 · 12/3–12/9 주",
+  title: "🎤 녹음 메모 · 12/3–12/9",
   date: "2026-12-03",
   category: "podcast",
   color: "grape",
-  tags: ["녹음 메모"],
+  tags: [],
   summary: "토 0:43 · 일 1:26 · 다음 메모: 금 12/11",
   content: [
     { html: "<h3>녹음 일정 · 1분 메모</h3><table class='rec-plan'><tr><th></th><th>날짜</th><th>녹음</th><th>길이</th></tr><tr class=''><td>–</td><td>금 12/4</td><td>오늘 뭐 했어요? (아파서 건너뜀)</td><td></td></tr><tr class='done'><td>✔</td><td>토 12/5</td><td>오늘 뭐 했어요?</td><td>0:43</td></tr><tr class='done last'><td>◀ 지난</td><td>일 12/6</td><td>주말에 뭐 했어요?</td><td>1:26</td></tr></table>" +

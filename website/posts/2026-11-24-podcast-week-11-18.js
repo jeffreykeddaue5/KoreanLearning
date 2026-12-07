@@ -1,8 +1,8 @@
 post({
-  title: "팟캐스트 · 11-18 주: 계획이 바뀐 주말",
-  date: "2026-11-24",
+  title: "🎙 팟캐스트 · 11/19–11/25 · 계획이 바뀐 주말",
+  date: "2026-11-19",
   category: "podcast",
-  tags: ["팟캐스트", "-기로 하다", "-(으)ㄹ 만하다"],
+  tags: [],
   summary: "감기 → 집에서 쉼 → 드라마. 3:00 목표, take 1.",
   content: [
     { html: "<pre class='bar'>take 1 ☑ (11-24)\ntake 2 ☐</pre>" },
