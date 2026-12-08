@@ -4,6 +4,7 @@
 
 One line per week, newest first, written by the weekly check.
 
+2026-12-08 · week 5 · blocks 20/31 · check 6/7 (5/7 last week) · avg 0:47 (first tries 1:23) · review week: #58 L3, #46 L3, #29 L4, #57 L5, #43 L0 · level 3+: 15 (+2) · no-hint 126 (+16) · open mistakes 38 (+1), most: [문법] 17 · listening 25–30% → (Wed) · podcast v2 2:00 · Anki 107-day streak, 7/7 days · young 87%
 2026-12-01 · week 4 · blocks 20/31 · check 5/7 (6/10 last week) · avg 0:53 (Thu 0:59) · light week: #57 L4, #59 L3 · level 3+: 13 (+0) · no-hint 110 (+14) · open mistakes 37 (+3), most: [문법] 17 · listening ~25% → (Wed) · podcast v2 3:00 (self 2) · Anki 99-day streak, 7/7 days · young 83%
 2026-11-25 · week 3 · blocks 16/20 · check 6/10 (−2) · avg 1:06 · new: #61 L2, #62 L2 · level 3+: 13 (+2) · no-hint 96 (+23) · open mistakes 34 (+1), most: [문법] 17 · listening ~35% → – (final listen skipped) · podcast take 1 · Anki 94-day streak, 9/9 days
 2026-11-17 · week 2 · blocks 14/21 · check 8/10 (+5) · new: #59 L3, #60 L3 · level 3+: 11 (+6) · no-hint 73 (+30) · open mistakes 33 (+3), most: [문법] 16 · listening 30% → – (step 4 skipped, clip too hard) · podcast (self 2) · Anki 86-day streak, 8/8 days

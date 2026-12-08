@@ -20,7 +20,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 | 2026-12-06 | P6 · P4 |
 | 2026-12-07 | P5 · P6 |
 | 2026-12-08 | P3 · P6 |
-| 2026-12-09 | P6 · P2 |
+| 2026-12-09 | P3 · P2 |
 
 ## Bank
 
@@ -66,7 +66,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - from: homework 11-17 (알람을 두 개 맞춰 놓을걸), 12-01 (미리 만들어 둘걸 · 미리 예약해 뒀거든요) · #46 · #40
 - example: 알람을 두 개 미리 맞춰 놓을걸 그랬어요.
 - example: 네, 숙소를 미리 예약해 뒀거든요.
-- status: learning
+- status: owned 2026-12-08
 
 ## Judged
 - 12-03 · P1 solid (no hint in podcast v3 ×2, v4, lesson review ×4; slips: 막상 dropped, -았/었더라고요 once) → next pattern; P1/P2 one more day each to own them. P2 solid enough (podcast v4 ✔ free speech; v3 half). Next: P3.
@@ -78,6 +78,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-05 (2nd run) · P6 3 card uses today, all with the frame (미리 맞춰 놔요, 맞춰 놓을걸 그랬다고 생각했어요); still 1 free-speech use → not solid; tomorrow stays P6 · P4.
 - 12-06 · P6 ✔ no hint on a card (Q8) but still 1 free-speech use (podcast v1) → not solid; tomorrow P5 · P6 as planned (P5 came out right with no hint in Q1 T2 → good for v2's story surprise). P4 ✔ with the frame.
 - 12-07 · P5 solid in free speech (memo 12-06 + podcast v2, no hint) → keep it in the podcast, no repeat needed. P6 in podcast v2 but without 미리 (💡) → not solid; tomorrow P3 · P6 as planned (v3 adds 원래는 ~었었거든요 + 미리미리). P4 → owned 12-07 (no hint 12-05, 12-06, 12-07).
+- 12-08 · P6 → owned (no hint 12-06 Q8, 12-07 podcast v2, 12-08 weekly 6 + homework 1, 3). P3 ✔ no hint twice in the test (weekly 4, homework 4) but not yet in free speech → tomorrow P3 · P2 (P6 owned, swapped out); try P3 in podcast v4.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -118,3 +119,9 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-07 · P4 · ✔ · no hint · podcast v2: 원래는 하루 종일 쇼핑하기로 했는데, 다시 생각해 보니까 북적일 것 같더라고요. (3rd day no hint → owned)
 - 12-07 · P5 · ✔ · no hint · podcast v2: 사람이 엄청 많을 거라고 생각했는데 막상 가 보니까 별로 없는 거예요. (막상 가 보니까 from the 💡)
 - 12-07 · P6 · ✔ · no hint · podcast v2: 그리고 여자친구의 선물을 사 뒀어요. (💡 미리미리 missing → 여자친구 선물은 미리미리 사 뒀어요)
+- 12-08 · P6 · ✔ · hint · 다음 달에 숙소를 예약해 뒀어요. (weekly 1, frame; 미리 dropped)
+- 12-08 · P3 · ✔ · no hint · 요즘 일하느라고 가족한테 연락하지 못했어요. 정신이 없었어요. (weekly 4)
+- 12-08 · P6 · ✔ · no hint · 저는 미리 코트를 사 뒀거든요. (weekly 6)
+- 12-08 · P6 · ✔ · no hint · 미리 알람 두 개를 맞춰 둘걸 그랬어요. (homework 1)
+- 12-08 · P6 · ✔ · no hint · 미리 식당을 예약해 뒀거든요. (homework 3)
+- 12-08 · P3 · ✔ · no hint · 한국어를 공부하느라고 가족한테 전화하지 못했어요. (homework 4)
