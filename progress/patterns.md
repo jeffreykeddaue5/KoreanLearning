@@ -125,3 +125,4 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-08 · P6 · ✔ · no hint · 미리 알람 두 개를 맞춰 둘걸 그랬어요. (homework 1)
 - 12-08 · P6 · ✔ · no hint · 미리 식당을 예약해 뒀거든요. (homework 3)
 - 12-08 · P3 · ✔ · no hint · 한국어를 공부하느라고 가족한테 전화하지 못했어요. (homework 4)
+- 12-08 · P6 · ✔ · no hint · podcast v3: 지난주에 미리 여자친구의 선물을 사 뒀거든요. (💡 여자친구 선물)
