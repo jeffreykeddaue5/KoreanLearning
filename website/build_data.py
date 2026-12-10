@@ -460,6 +460,15 @@ def daily_mistakes(days=14):
         v.setdefault("context", {})
         f = ROOT / "progress/daily" / f"{v['date']}.md"
         v["story"] = _story(f.read_text(), v["mistakes"]) if f.exists() else None
+    # 🔁 top mistakes (asked 2026-12-10): a ✏️ fix that matches an open Recurring or tutor (Lesson) mistake in
+    # progress/mistakes.md gets top=True → the site colors it. Spelling slips are skipped (common words match by accident).
+    mt = (ROOT / "progress/mistakes.md").read_text()
+    known = mt.split("## Recurring mistakes")[-1].split("## Practice mistakes")[0] + mt.split("## Lesson mistakes")[-1]
+    plain = lambda x: re.sub(r"<[^>]+>|[*…]", "", x or "").strip()
+    for v in out.values():
+        for r in v["mistakes"]:
+            said, better = plain(r["said"]), plain(r["better"])
+            r["top"] = r.get("type") != "맞춤법" and ((len(better) > 3 and better in known) or (len(said) > 3 and said in known))
     filled = [v for v in out.values() if v["mistakes"] or v["natural"] or v["notes"]]
     return sorted(filled, key=lambda v: v["date"], reverse=True)[:days]
 

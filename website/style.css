@@ -731,6 +731,10 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .dm-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; align-items: center;
            background: var(--deep); border-left: 4px solid var(--red); border-radius: 4px; padding: 10px 12px; font-family: var(--font-ko); }
 .dm-card.nat { border-left-color: var(--yellow); }
+/* 🔁 top mistakes (2026-12-10): fixes that match a recurring / tutor mistake */
+.dm-card.top { border-left-color: var(--grape); background: color-mix(in srgb, var(--grape) 14%, var(--deep)); }
+.dm-card.top .dm-better { color: var(--grape); }
+.dm-top { align-self: flex-start; font-size: 12px; padding: 1px 7px; border-radius: 3px; color: #fff; background: var(--grape); }
 .dm-pair, .dm-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .dm-card .dm-said { color: var(--red-text); font-size: 15px; }
 .dm-card .dm-better { color: var(--green-text); font-size: 17px; font-weight: bold; }
