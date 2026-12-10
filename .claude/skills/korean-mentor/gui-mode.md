@@ -73,6 +73,14 @@ Same cards as above, one `prompt` per item **with both hints** (`frame` and `tra
 - Mistake items: set up the same choice again in `ko`, `extra` `""` (it's the test). A "fix this" item puts the old sentence in `ko` and `fix this sentence` in `extra`.
 - `feedback` after each answer as usual (`last` `""`); end with a `summary` (`q` = the word or mistake, `then` `""`).
 
+## Mistakes drill (`mistakes`, 2026-12-10)
+
+Same single cards as lesson review, 5 items (practice-mistakes skill → picking), **both hints**, `target_s` 30, no penalty for hints.
+- `label`: `Mistake 2/5 · 수업` (lesson), `· 반복` (recurring) or `· 게임` (game miss).
+- Fix-this items: the old mistake in a **changed situation** in `ko`, `fix this sentence` in `extra`. Situation items: the situation in `ko` (+ `context`).
+- **Second try:** a first answer that misses the target gets a `feedback` card with `"result": "↻"`, `fixes` `[]` and `note` = one line on what to look at (never the answer), then the **same** `prompt` again with the label ending `· 2nd try`. After the second answer, the normal `feedback` (✔ or ✏️ with the fix).
+- End with a `summary` (`q` = the mistake, `then` = first/second try, `now` = ✔/✏️).
+
 ## feedback: after the typed answer
 
 ```gui

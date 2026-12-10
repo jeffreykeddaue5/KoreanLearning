@@ -178,7 +178,7 @@ Update, keeping it short:
 - **`progress/grammar.md`**, every point practiced (rules in **How levels work**): right, no hint, ≤ 60 s → +1 level (max 2 a session) and +1 No-hint; right with a hint **or over 60 s** → same level; wrong → −1. Last practiced = today, Next review = today + interval.
 - **`progress/mistakes.md`:**
   - **Practice:** add each clear mistake with a type tag: `[조사] 회사에 근처에 → 회사 근처에 (2026-10-10) · 0/2`. Open items used in follow-ups: +1 if right, reset to 0/2 if wrong, delete at 2/2. The same mistake in a later session → **Recurring**. Max 10, drop the oldest.
-  - **Recurring:** add once a mistake happened in 2+ sessions; remove once it stops.
+  - **Recurring:** add once a mistake happened in 2+ sessions. Leaves by the exit rule (2026-12-10): right on 3 different days after the last wrong one + no wrong for 14 days → `archive.md` (Recurring ✓). Keep lines short (description, last wrong example, last 3 dated entries; older history → archive.md).
   - **Lesson:** +1 when right without a hint; at 2/2 move to `progress/archive.md` with `· ✓ <date>`. Wrong again (even archived) → back with 0/2 and into Recurring.
   - If **Session log** has a `practice-mistakes` line dated today, counts can't go up, but resets apply.
 - **Anki words** (`python3 -I .claude/skills/_shared/anki.py tag <word> …`): a trouble word used right without a hint → `right`; any word clearly misused or not produced → `trouble`.
