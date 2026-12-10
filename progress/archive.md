@@ -56,6 +56,7 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 
 ## Session log (older)
 
+- 2026-11-20 · practice-mistakes · drill (stopped at 1/10) · strong: 그 중국집은 짜장면이 너무 맛있어서 · fix: —
 - 2026-11-19 · new #61, #62 (+ #36) · week set Q1–Q7 (first time) · warm-up: ask · avg 1:02 (warm-ups 0:48) · strong: 보기로 했어요, 완전 볼만해요 in 0:25, 3D 모델링에 도전하기로 했어요, 맛있어 보이길래 (L21 fix) · fix: -다면서요 to the teller, food = 맛있다 (실력), 빠졌어요, 2000년대 초반
 - 2026-11-16 · review #59, #60 (stopped at 2/7; Mon review dropped, schedule reworked) · conversation · strong: 결항되는 바람에 숙소를 취소해야 했어요, 치킨 한 마리를 먹어 버렸어요, warm-up 4/4 · fix: 버렸어요 (spelling), 웬만하면 … 안 먹으려고 해요, 한 게 (past) 
 - 2026-11-15 · long #59, #60 + review #5, #6, #13, #15, #21, #28, #49, #55 · conversation (holidays) · strong: 바꾸시는 바람에, 깜빡하는 바람에 (no hint), 먹어 버렸어요, 준비하기까지 5시간이나, 말려 보는 반면에 (unprompted), 결국 다투는 법이에요 · fix: 조카들하고 (not 끼리), 아이들은 (contrast), 쉬러 다녀요 / 찜질방에, 좋아하는 것 같아요
@@ -96,6 +97,9 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 - 2026-11-10 · weekly check 3/10 + homework · test · strong: 못 살까 봐 걱정이에요, 많을 텐데 예약해 두는 게 좋겠어요, 막상 먹어 보니까 · fix: -느라(고) one subject, 입양했다면서요, 좋길래 … 갔어요, 오자마자 (not 왔더니), #57 not produced ×3, 커피를 마시다, 익숙해지기까지
 - 2026-11-12 · new #59, #60 (+ #34 L20) · conversation · strong: 비가 오는 바람에 (no hint), 잊어버리는 바람에 길을 잃어버렸어요, 지금 어른이라도 (no hint, L20), 실컷 해 버렸어요 · fix: 계획이 바뀌는, 그려 버렸는데 → 그렸는데, 그림을 못 그려요, 실컷 + no count, warm-up 해야 할 거예요
 - 2026-11-18 · lesson review L20 3/8 (ended early; rest of the time went to redesigning the weekly loop: questions → podcast → test, say-then-type timer) · strong: 전분을 넣으세요, 재킷이라도 껴입으세요 · fix: 차라리 + -ㄹ걸, 녹이다
+- [문법] 감기에 걸려서 못 만나기로 했어요 → 안 만나기로 했어요 (-기로 하다 = a choice → 안, not 못) (2026-11-25 weekly) · 1/2 (right 2026-11-29: 쇼핑은 안 하기로 했어요) · dropped 2026-12-10
+- [문법] 3D 모델링을 한데 → 하는데 (verbs -는데; -ㄴ데 only for adjectives) (2026-11-26) · 1/2 (right 2026-11-28) · dropped 2026-12-10
+- [조사] 3D 모델링을에 도전하고 있어요 → 3D 모델링에 (one particle: N에 도전하다) (2026-11-28) · 1/2 (right 2026-12-01 weekly: 한국어 공부에도 도전하고 있어요) · dropped 2026-12-10
 
 ## Recurring mistakes (✓ done)
 

@@ -2,6 +2,18 @@
 
 Real-life questions from grammar sessions. Each comes back until it's smooth (✔ without a hint, ≤ 30 s, twice in a row). Format and rules: `.claude/skills/korean-mentor/session.md`.
 
+## Week of 12-09 · theme: weekend plans + the drama I'm watching · short winter days · Namhae rain (L23)
+### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (#64 -(으)니까 + plan/suggestion; P8)
+- 12-10 · start 9s/2s/3s · talk 0:40/0:44/0:37 · ✔✏️✏️ · T1 이번 주말에 드라마를 보기로 했어요. 크리스마스가 곧 다가오니까 … 북적일 것 같아요 (#61 ✔, #64 ✔, future ✔; 복적일 → 북적일; 💡 그래서 집에서) / T2 (Q2 drama) 아들이 가족을 만나고 싶어 했는데 이혼했으니까 못 만났어요 (-고 싶어하다 ✔ L23; → 지금은 … 싶어하는데, 부모님이 이혼해서 못 만나요: present + #64 plain cause -아/어서; 제목은 …이에요) / T3 갈등이 너무 슬프고 → 갈등 때문에; 💡 어떻게 해결될지 궁금해서 계속 보게 되는걸요 (#27 not used) · no react / ask-back
+### Q2 · 요즘 보는 드라마 무슨 상황이에요? (who wants what: -고 싶어하다; 갈등, 숨기다, 들키다, 배신하다)
+- 12-10 · (asked as Q1 T2; see Q1) · ✏️ drama = 하늘만큼 땅만큼 (가족 관계), 아들이 가족을 만나고 싶어하는데 부모님이 이혼해서 못 만나요
+### Q3 · 요즘 해가 빨리 지죠? 퇴근하고 나면 보통 뭐 해요? (#63 -고 나면 / -고 나니까; 해가 지다; P7)
+- 12-10 · start 2s/25s/17s · talk 0:37/0:49/0:41 · ✏️✔✔ · T1 퇴근하고 나면 보통 낮잠을 자요. 근데 오늘 낮잠을 잤는데 지금 아직 나른해요 (배가 빨리 져요 → 해가; 지금 아직 → 아직도) / T2 낮잠 자고 나면 … 오히려 더 피곤한 편이에요 (#63 ✔ no hint; 💡 개운하기보다는) / T3 (statement) 피곤하면 드라마를 보는 게 좋겠다고 생각해요 (advice ✔; 💡 피곤하니까 … 쉬세요, #64) · no react / ask-back · P7 not used
+### Q4 · 남해에서 비 맞았다면서요? 어땠어요? (#42; 비에 젖다, one cause #64; #47 감기 걸릴 뻔)
+- 12-10 · start 25s/5s/53s+ · talk 0:46/0:48/0:53 · ✔✏️✏️ · T1 텐트를 치고 나니까 비가 오더라고요. 옷이 비에 젖어서 찜찜했어요 (P7 no hint ✔, L23 one cause ✔) / T2 다른 옷을 갈아입었어요. 그리고 감기가 걸렸어요 (→ 감기에; 💡 옷으로) / T3 (statement) 그럼 우산을 챙기세요. 이번 주말에 비가 올 텐데 (→ 그때 … 올 수도 있으니까; #64 not used) · no react / ask-back
+### Q5 · 크리스마스 선물 고르는 거 어렵지 않았어요? (#27 -는걸요; #46 미리 사 두다; 기프트 카드)
+### Q6 · 요즘 깜빡할 뻔한 거 있어요? (#47 -(으)ㄹ 뻔하다; #40 -(으)ㄹ걸; 연말 회식)
+### Q7 · 오늘 하루 어땠어요? 일 다 하고 나니까 기분이 어때요? (#63 -고 나니까 + feeling; #64)
 ## Week of 12-02 · theme: homework mistakes that keep coming back (no lesson; focus list in weeks/2026-12-02.md)
 ### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (피클볼을 치다; 감기가 나았어요 이/가; #61)
 - 12-03 · 1:30 (starter) · ✔ 이번 주말에 여자친구하고 크리스마스 쇼핑을 하려고 하는데요. (💡 finish the thought: …하는데, 아직 어디 갈지는 못 정했어요; 치다 / #61 not used)

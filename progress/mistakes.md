@@ -8,7 +8,7 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 
 **Exit rule (2026-12-10):** right on **3 different days** after the last wrong one, and no wrong for **14 days** → move the line to `archive.md` (Recurring ✓) with `· ✓ <date>`. Wrong again later → back here with the new date. **Keep lines short:** the description, the last wrong example and the last 3 dated entries; older history goes to `archive.md` (Recurring history).
 
-- [시제] Tense doesn't match the time: past events → past, plans → future, habits and now → present (since 2026-10-08; full history in archive.md) · 2026-12-05: 알람이 안 울리는 바람에 회사에 늦에 와요 (one past morning) → 늦게 갔어요 · right 2026-12-05 (그때 … 하고 생각했어요) · right 2026-12-06 (weekend session: past tense in all 6 turns) · right 2026-12-08 weekly (주말에 … 쇼핑했어요, 쇼핑했더니)
+- [시제] Tense doesn't match the time: past events → past, plans → future, habits and now → present (since 2026-10-08; full history in archive.md) · 2026-12-05: 알람이 안 울리는 바람에 회사에 늦에 와요 (one past morning) → 늦게 갔어요 · right 2026-12-05 (그때 … 하고 생각했어요) · right 2026-12-06 (weekend session: past tense in all 6 turns) · right 2026-12-08 weekly (주말에 … 쇼핑했어요, 쇼핑했더니) · 2026-12-10: 지금 상황은 … 만나고 싶어 했는데 … 못 만났어요 → 지금은 … 싶어하는데 … 못 만나요 (the situation now → present)
 - [문법] -(으)ㄹ까 봐: adds -서 (걸릴까 봐서, L7; 멀미할까 봐서, 2026-10-17) and drops 못 (갈까 봐, L16; 받을까 봐, 2026-10-17) · right 2026-10-18
 - [문법] Discovery → -아/어 보니까: 확인하다 보니 (2026-10-17), 찾아볼 때 가다 보니 (2026-10-18), 확인해서 품절됐어요 (2026-10-23), 확인하자마자 품절됐어요 (2026-10-26 warm-up) → 확인해 보니까 품절됐더라고요 · right unprompted 2026-10-29
 - [조사] N에 N for a compound noun: 한국에 여행은 → 한국 여행은 (2026-10-17), 일본에 여행은 → 일본 여행은 (2026-10-20 warm-up)
@@ -34,9 +34,6 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 
 Mistakes corrected in sessions. Each session's warm-up picks from here (lowest count, then oldest). +1 when fixed, reset to 0/2 when wrong, delete at 2/2. Same mistake again in a later session → move to Recurring. Max 10 items, drop the oldest.
 
-- [문법] 감기에 걸려서 못 만나기로 했어요 → 안 만나기로 했어요 (-기로 하다 = a choice → 안, not 못) (2026-11-25 weekly) · 1/2 (right 2026-11-29: 쇼핑은 안 하기로 했어요)
-- [문법] 3D 모델링을 한데 → 하는데 (verbs -는데; -ㄴ데 only for adjectives) (2026-11-26) · 1/2 (right 2026-11-28)
-- [조사] 3D 모델링을에 도전하고 있어요 → 3D 모델링에 (one particle: N에 도전하다) (2026-11-28) · 1/2 (right 2026-12-01 weekly: 한국어 공부에도 도전하고 있어요)
 - [문법] 너무 추워서 … 그래서 피클볼을 칠지도 몰라요 → 안 칠지도 몰라요 (그래서 + a result that follows) (2026-11-28) · 0/2
 - [문법] 메쉬 포테이토 사고 데웠어요 → 매시드 포테이토를 사서 데웠어요 (did something to the same thing, then the next step → -아/어서, not -고) (2026-11-29) · 0/2
 - [어휘] 자막 없이 굉장히 볼 만해요 → 자막 없이 보는 거, 한번 해 볼 만해요 (볼 만하다 = worth watching; worth trying = 해 볼 만하다) (2026-12-01 weekly) · 1/2 (right 2026-12-02 lesson review: 한번 가 볼 만해요)
@@ -44,6 +41,9 @@ Mistakes corrected in sessions. Each session's warm-up picks from here (lowest c
 - [어휘] 피클볼을 안 하기로 했어요 → 피클볼은 안 치기로 했어요 (ball/racket sports = 치다) (2026-12-01 homework) · 1/2 (right 2026-12-08 homework: 피클볼 칠 수 없어요)
 - [어휘] 인기가 많아서 곧 살 것 같더라고요 → 곧 품절될 것 같더라고요 (살 = I'll buy; sells out = 품절되다) (2026-12-06) · 1/2 (right 2026-12-08 weekly: 품절됐나 봐요)
 - [문법] 남해에 있는 빵집이 유명하던데 → 유명하다던데 (heard it → -다던데; -던데 = something you saw yourself) (2026-12-08 weekly) · 1/2 (right 2026-12-09 lesson review: 빵집이 유명하다던데)
+- [조사] 감기가 걸렸어요 → 감기에 걸렸어요 (걸리다 takes 에) (2026-12-10) · 0/2
+- [문법] 부모님이 이혼했으니까 못 만나요 → 이혼해서 (plain cause → -아/어서; -(으)니까 = advice, plans, 'I found', #64) (2026-12-10) · 0/2
+- [어휘] 갈등이 너무 슬프고 힘들어요 → 갈등 때문에 좀 슬프고 보기 힘들어요 (the conflict makes it sad) (2026-12-10) · 0/2
 
 ## Lesson mistakes
 
@@ -59,5 +59,5 @@ Mistakes the tutor corrected (from `Homework/`). +1 for each session where it's 
 - [어휘] 글램핑을 하면 좋겠는데 이번에는 제 처음이에요 → 항상 가고 싶었는데 이번에 처음 가요 (first time = 처음 가요, not 제 처음이에요) (L22) · 0/2
 - [어휘] 지금도 잠을 더 잔들 → 지금 잠을 더 잔들 (지금도 = still, the same thing going on) (L22) · 1/2 (right 2026-12-09 lesson review: 지금은 약간 나른한 것 같아요)
 - [어휘] 비가 오자마자 찜찜했어요 → 비에 젖자마자 찜찜했어요 (the unpleasant feeling starts when *you* get wet, not when the rain starts) (L23) · 0/2
-- [문법] 비가 오기 때문에 옷이 젖어서 찜찜했어요 → 옷이 비에 젖어서 찜찜했어요 (one cause is enough: don't stack 때문에 + -아/어서; got wet in the rain = 비에 젖다) (L23) · 0/2
-- [문법] 아들은 가족을 만나고 싶어요 → 만나고 싶어해요 (someone else's wish → -고 싶어하다; -고 싶다 is only for me / you) (L23) · 0/2
+- [문법] 비가 오기 때문에 옷이 젖어서 찜찜했어요 → 옷이 비에 젖어서 찜찜했어요 (one cause is enough: don't stack 때문에 + -아/어서; got wet in the rain = 비에 젖다) (L23) · 1/2 (right 2026-12-10: 옷이 비에 젖어서 찜찜했어요)
+- [문법] 아들은 가족을 만나고 싶어요 → 만나고 싶어해요 (someone else's wish → -고 싶어하다; -고 싶다 is only for me / you) (L23) · 1/2 (right 2026-12-10: 아들이 가족을 만나고 싶어 했는데)

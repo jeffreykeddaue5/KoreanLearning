@@ -118,6 +118,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-08 · P6 → owned (no hint 12-06 Q8, 12-07 podcast v2, 12-08 weekly 6 + homework 1, 3). P3 ✔ no hint twice in the test (weekly 4, homework 4) but not yet in free speech → tomorrow P3 · P2 (P6 owned, swapped out); try P3 in podcast v4.
 - 12-09 · lesson review: neither P3 nor P2 fit the items naturally (no uses, no evidence) → P3 still not in free speech; tomorrow P3 · P2 again (lesson-intake may replace it with the new week's plan). Try P3 in podcast v4 tonight.
 - 12-09 · podcast v4: no P3 (no -느라고) and no P2 → still no free-speech use; tomorrow stays P3 · P2 unless lesson-intake replaces it.
+- 12-10 · P7 ✔ no hint once on a card (텐트를 치고 나니까 비가 오더라고요, Q4 T1) but nothing in free speech yet → tomorrow P7 as planned. P3 fit only Q1 and wasn't used (no evidence) → stays learning.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -165,3 +166,4 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-08 · P6 · ✔ · no hint · 미리 식당을 예약해 뒀거든요. (homework 3)
 - 12-08 · P3 · ✔ · no hint · 한국어를 공부하느라고 가족한테 전화하지 못했어요. (homework 4)
 - 12-08 · P6 · ✔ · no hint · podcast v3: 지난주에 미리 여자친구의 선물을 사 뒀거든요. (💡 여자친구 선물)
+- 12-10 · P7 · ✔ · no hint · 텐트를 치고 나니까 비가 오더라고요. (grammar Q4 T1)

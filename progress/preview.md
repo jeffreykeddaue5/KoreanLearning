@@ -4,6 +4,37 @@ Written at the end of every korean-mentor run for the **next GUI grammar session
 
 Format: `## YYYY-MM-DD · kind · rounds` then one `### n · Qid · Korean opener` per round with `about`, `follow-ups`, `think`, `watch`, `word` bullets.
 
+## 2026-12-11 · review · 4 rounds × 3 turns · ~25 min
+- patterns: P7 ___고 나니까 ___더라고요
+
+### 1 · Q5 · 크리스마스 선물 고르는 거 어렵지 않았어요?
+- about: Choosing Christmas gifts this year: was it hard, or easy because you prepared?
+- follow-ups: what you bought in advance → who it's for → anything still left to buy
+- think: one gift you got ready early, and why it made things easy
+- watch: 미리 사 뒀거든요 (in advance → -아/어 두다); 'actually, it was easy' → 쉬운걸요
+- word: 기프트 카드 — gift card
+
+### 2 · Q6 · 요즘 깜빡할 뻔한 거 있어요?
+- about: Something you almost forgot lately (a party, a bill, a call, homework).
+- follow-ups: what almost happened → how you remembered → what you'd do differently
+- think: one near miss this month and what saved you
+- watch: almost happened = -(으)ㄹ 뻔했어요 (events, not feelings); I should have = 적어 둘걸 그랬어요
+- word: 깜빡하다 — forget for a moment
+
+### 3 · Q2 · 요즘 보는 드라마 무슨 상황이에요?
+- about: The drama you're watching (하늘만큼 땅만큼): who wants what, and why they can't.
+- follow-ups: why you started it → who you like → what you think will happen
+- think: the son's situation in two short sentences, in the present tense
+- watch: someone else's wish → 만나고 싶어해요; 지금 상황 → present; plain cause → 이혼해서
+- word: 숨기다 — hide, keep secret
+
+### 4 · friend · 저 어제 처음으로 혼자 캠핑 갔다 왔어요!
+- about: 💬 Your friend shares something (their first solo camping trip): react, then ask back.
+- follow-ups: your reaction → you ask them something → they ask about your Namhae trip
+- think: one reaction (진짜요? / 혼자요?) and one question to ask back
+- watch: start with 아, 진짜요?, end with a question
+- word: 무섭다 — scary
+
 ## 2026-12-06 · weekend session · 4 rounds × 3 turns · ~20 min
 - patterns: P6 미리 ___ 뒀거든요 / 둘걸 그랬어요 · P4 원래는 ___기로 했는데, 다시 생각해 보니까 ___더라고요
 
