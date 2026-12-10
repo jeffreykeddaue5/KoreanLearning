@@ -469,6 +469,19 @@ def daily_mistakes(days=14):
         for r in v["mistakes"]:
             said, better = plain(r["said"]), plain(r["better"])
             r["top"] = r.get("type") != "맞춤법" and ((len(better) > 3 and better in known) or (len(said) > 3 and said in known))
+        # 🔤 fill-in-the-blank for the site quiz (asked 2026-12-10): blank the words of `better` that changed
+        # (common leading/trailing words with `said` stay). Only when the blank is a part, not the whole sentence.
+        for r in v["mistakes"] + v["natural"]:
+            sw, bw = plain(r["said"]).split(), plain(r["better"]).split()
+            i = 0
+            while i < min(len(sw), len(bw)) and sw[i] == bw[i]:
+                i += 1
+            j = 0
+            while j < min(len(sw), len(bw)) - i and sw[-1 - j] == bw[-1 - j]:
+                j += 1
+            mid = bw[i:len(bw) - j]
+            if len(bw) >= 2 and mid and len(mid) <= max(1, round(len(bw) * 0.6)) and "/" not in plain(r["better"]):
+                r["blank"] = {"before": " ".join(bw[:i]), "answer": " ".join(mid), "after": " ".join(bw[len(bw) - j:])}
         # ✍️ 써 보기 (asked 2026-12-10): the 3 fixes to handwrite from memory the next morning. Top (🔁) first, then
         # grammar-ish types; spelling slips never. r["write"] = 1..3.
         order = ["문법", "시제", "조사", "어순", "어휘", "존댓말"]

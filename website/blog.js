@@ -712,6 +712,7 @@ function mistakeCard(r, nat, ctx) {
       <div class="dm-side">
         <span class="dm-why small">${r.why || ""}${r.block ? ` <span class="dm-block">· ${esc(r.block)}</span>` : ""}</span>
         ${r.example ? `<span class="dm-ex">예) ${r.example}</span>` : ""}
+        <button class="dm-say small" type="button" data-say="${esc(String(r.better || "").replace(/<[^>]+>/g, ""))}">🔊 듣고 따라 하기</button>
       </div>${contextLine(r, ctx, nat)}
     </li>`;
 }
@@ -823,7 +824,7 @@ function mistakesMini(n) {
   const rest = day.mistakes.length + day.natural.length - rows.length;
   return `
     <section class="box ac-mistake">
-      <div class="box-title">▣ ${when}의 실수 <span class="small">· ${dayLabel(day.date)} · ✏️ ${day.mistakes.length} · 💡 ${day.natural.length}</span> <a class="title-link" href="#/mistakes">전체 보기 »</a></div>
+      <div class="box-title">▣ ${when}의 실수 <span class="small">· ${dayLabel(day.date)} · ✏️ ${day.mistakes.length} · 💡 ${day.natural.length}</span> <a class="title-link" href="#/quiz">🎯 퀴즈</a> <a class="title-link" href="#/mistakes">전체 보기 »</a></div>
       <div class="box-body">${rows.some((r) => r.write) ? `<p class="small dm-write-tip">✍️ 손으로 써 보기: cover the fix, write it from memory, then one new sentence of your own each (out loud)</p>` : ""}<ul class="mm-list dm-wrap quiz">${rows.map((r) => `<li class="dm-card mini${r.top ? " top" : ""}${r.write ? " write" : ""}">${r.write ? `<span class="dm-write">✍️ ${r.write}</span> ` : ""}${r.top ? `<span class="dm-top">🔁</span> ` : ""}<span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span><span class="dm-reveal small">▸ tap to check</span></li>`).join("")}</ul>
         ${rest > 0 ? `<p class="all"><a href="#/mistakes">→ ${rest}개 더 보기</a></p>` : ""}</div>
     </section>`;
@@ -871,21 +872,99 @@ function viewPreview() {
   };
 }
 
-// #/mistakes: 최근 2주, 날짜별로 접힌다 (가장 최근 날은 펼친 채로)
+// #/mistakes: newest day open, older days as a compact row of chips (asked 2026-12-10: the stack was too tall)
 function viewMistakes() {
   const days = mistakeDays();
-  const items = days.map((d, i) => `
-    <details class="past-item" ${i === 0 ? "open" : ""}>
-      <summary><span class="past-date">${dayLabel(d.date)}</span> ✏️ ${d.mistakes.length} · 💡 ${d.natural.length}${(d.notes || []).length ? ` · 📝 ${d.notes.length}` : ""}</summary>
-      <div class="past-body">${mistakeRows(d)}</div>
-    </details>`).join("");
+  const [d0, ...older] = days;
+  const chips = older.map((d) => {
+    const [, m, dd] = d.date.split("-");
+    const wd = "일월화수목금토"[new Date(d.date + "T12:00").getDay()];
+    return `<button class="dm-day" type="button" data-day="${d.date}">${+m}/${+dd} ${wd} <span class="small">✏️${d.mistakes.length} 💡${d.natural.length}</span></button>`;
+  }).join("");
   return {
     title: "오늘의 실수",
     html: `
       <div class="box ac-mistake">
-        <div class="box-title">▼ 오늘의 실수 · 최근 2주</div>
-        <div class="box-body">${items || '<p class="small">아직 없어요.</p>'}</div>
+        <div class="box-title">▼ 오늘의 실수 · 최근 2주 <a class="title-link" href="#/quiz">🎯 퀴즈 »</a></div>
+        <div class="box-body">
+          <p class="dm-quizcta"><a class="dm-quizbtn" href="#/quiz">🎯 퀴즈 시작 · 10문제</a> <span class="small">last 7 days, 🔁 repeats first · fix it, then check yourself</span></p>
+          ${d0 ? `<p class="dm-dayhead"><span class="past-date">${dayLabel(d0.date)}</span> ✏️ ${d0.mistakes.length} · 💡 ${d0.natural.length}</p>${mistakeRows(d0)}` : '<p class="small">아직 없어요.</p>'}
+          ${older.length ? `<p class="dm-dayslabel small">지난 날 · tap a day</p><div class="dm-days">${chips}</div><div id="dm-dayview"></div>` : ""}
+        </div>
       </div>`,
+  };
+}
+
+// ===== 🎯 퀴즈 (#/quiz, asked 2026-12-10): 10 cards from the last 7 days, self-checked (never string-matched).
+// Reveal cards (✗ → say the fix) and fill-in-the-blank cards (from build_data's `blank`); 🔊 reads the fix.
+// ✗ cards come back once at the end; the score counts first tries. Nothing is saved.
+const QZ = { cards: [], i: 0, first: {}, again: [], phase: "main" };
+function quizPool() {
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 7);
+  const lim = ymd(cutoff);
+  const rows = [];
+  mistakeDays().filter((d) => d.date > lim).forEach((d) => {
+    d.mistakes.forEach((r) => r.type !== "맞춤법" && rows.push({ ...r, date: d.date, nat: false }));
+    d.natural.forEach((r) => rows.push({ ...r, date: d.date, nat: true }));
+  });
+  const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const pri = (r) => (r.top ? 0 : r.write ? 1 : r.nat ? 3 : 2);
+  return shuffle(rows).sort((p, q) => pri(p) - pri(q)).slice(0, 10).sort(() => Math.random() - 0.5);
+}
+function plainText(x) { return String(x || "").replace(/<[^>]+>/g, ""); }
+function quizCard(r, n, total) {
+  const blank = r.blank && (QZ.phase === "again" || n % 3 !== 2);   // mostly blanks when there is one; some reveal cards
+  const ask = blank
+    ? `<p class="qz-ask">${esc(r.blank.before)} <span class="qz-blank">____</span> ${esc(r.blank.after)}</p>
+       <p class="small">Fill the blank: what's the right form? <span class="dim">(you said: ${r.said})</span></p>`
+    : `<p class="qz-ask">✗ ${r.said}</p><p class="small">${r.nat ? "Right, but say it more naturally." : "Fix it: say the correct sentence out loud."}</p>`;
+  return `
+    <div class="qz-card ${r.top ? "top" : ""}" data-n="${n}">
+      <p class="qz-top small">${QZ.phase === "again" ? "↻ 다시" : `${n + 1}/${total}`} · ${dayLabel(r.date)}${r.top ? ' · <span class="dm-top">🔁 자주 틀려요</span>' : ""}${r.type ? ` · ${esc(r.type)}` : ""}</p>
+      ${ask}
+      <button class="qz-hint small" type="button">💡 힌트</button><p class="qz-why small" hidden>${r.why || "no hint"}</p>
+      <button class="qz-show" type="button">정답 보기</button>
+      <div class="qz-ans" hidden>
+        <p class="qz-better">✓ ${blank ? `${esc(r.blank.before)} <b>${esc(r.blank.answer)}</b> ${esc(r.blank.after)}` : r.better}</p>
+        ${r.example ? `<p class="small">예) ${r.example}</p>` : ""}
+        <button class="dm-say small" type="button" data-say="${esc(plainText(r.better))}">🔊 듣고 따라 하기</button>
+        <div class="qz-mark"><button class="qz-ok" type="button">알았어 ✔</button><button class="qz-no" type="button">몰랐어 ✗</button></div>
+      </div>
+    </div>`;
+}
+function quizRender() {
+  const box = document.getElementById("qz");
+  if (!box) return;
+  const list = QZ.phase === "again" ? QZ.again : QZ.cards;
+  if (!QZ.cards.length) { box.innerHTML = '<p class="small">No mistakes in the last 7 days. 🎉</p>'; return; }
+  if (QZ.i >= list.length) {
+    if (QZ.phase === "main" && QZ.again.length) {
+      QZ.phase = "again"; QZ.i = 0;
+      box.innerHTML = `<p class="qz-mid">${Object.values(QZ.first).filter(Boolean).length}/${QZ.cards.length} first try · ${QZ.again.length} coming back once more ↻</p><button class="qz-next" type="button">계속</button>`;
+      return;
+    }
+    const ok = Object.values(QZ.first).filter(Boolean).length;
+    box.innerHTML = `<p class="qz-score">${ok}/${QZ.cards.length} ✔</p>
+      <p class="small">${ok === QZ.cards.length ? "Perfect! 완벽해요 👏" : "Counted on the first try. Missed ones are worth writing in your notebook ✍️"}</p>
+      <button class="qz-restart" type="button">🎯 다시 하기 (새 10문제)</button> <a class="small" href="#/mistakes">오늘의 실수 »</a>`;
+    return;
+  }
+  box.innerHTML = quizCard(list[QZ.i], QZ.i, list.length) +
+    `<div class="qz-bar"><span style="width:${Math.round((QZ.i / list.length) * 100)}%"></span></div>`;
+}
+function quizStart() {
+  QZ.cards = quizPool(); QZ.i = 0; QZ.first = {}; QZ.again = []; QZ.phase = "main";
+  quizRender();
+}
+function viewQuiz() {
+  return {
+    title: "퀴즈",
+    html: `
+      <div class="box ac-mistake">
+        <div class="box-title">▼ 🎯 실수 퀴즈 · 최근 7일 <a class="title-link" href="#/mistakes">오늘의 실수 »</a></div>
+        <div class="box-body"><div id="qz"></div></div>
+      </div>`,
+    after: quizStart,
   };
 }
 
@@ -1522,6 +1601,7 @@ function route() {
     today: viewToday,
     preview: viewPreview,
     mistakes: viewMistakes,
+    quiz: viewQuiz,
     grammar: () => viewGrammar(param),
     listening: () => viewListening(param),
   };
@@ -1538,6 +1618,7 @@ function route() {
   if (view === "grammar") current = "#/grammar";
   if (view === "listening") current = "#/listening";
   if (view === "cards") current = "#/cards";
+  if (view === "quiz") current = "#/mistakes";
   if (view === "post") {
     const p = allPosts.find((x) => x.id === param);
     if (p) current = `#/category/${p.category}`;
@@ -1582,6 +1663,38 @@ document.addEventListener("click", (e) => {
     const on = pk.classList.toggle("shown");
     pk.innerHTML = on ? `${esc(pk.dataset.ko)} <span class="small">hide</span>` : '한국어 보기 <span class="small">tap</span>';
     return;
+  }
+  const say = e.target.closest("button.dm-say");
+  if (say) { speakKo(say.dataset.say); return; }
+  const day = e.target.closest("button.dm-day");
+  if (day) {
+    const view = document.getElementById("dm-dayview");
+    const on = !day.classList.contains("on");
+    document.querySelectorAll("button.dm-day.on").forEach((x) => x.classList.remove("on"));
+    if (on) {
+      day.classList.add("on");
+      const d = mistakeDays().find((x) => x.date === day.dataset.day);
+      view.innerHTML = d ? `<p class="dm-dayhead"><span class="past-date">${dayLabel(d.date)}</span> ✏️ ${d.mistakes.length} · 💡 ${d.natural.length}</p>${mistakeRows(d)}` : "";
+    } else view.innerHTML = "";
+    return;
+  }
+  if (e.target.closest("#qz")) {
+    const t = e.target;
+    const card = t.closest(".qz-card");
+    if (t.closest(".qz-hint")) { card.querySelector(".qz-why").hidden = false; t.closest(".qz-hint").hidden = true; return; }
+    if (t.closest(".qz-show")) {
+      card.querySelector(".qz-ans").hidden = false; t.closest(".qz-show").hidden = true;
+      const list = QZ.phase === "again" ? QZ.again : QZ.cards;
+      speakKo(plainText(list[QZ.i].better));
+      return;
+    }
+    const ok = t.closest(".qz-ok"), no = t.closest(".qz-no");
+    if (ok || no) {
+      if (QZ.phase === "main") { QZ.first[QZ.i] = !!ok; if (no) QZ.again.push(QZ.cards[QZ.i]); }
+      QZ.i += 1; quizRender(); return;
+    }
+    if (t.closest(".qz-next")) { quizRender(); return; }
+    if (t.closest(".qz-restart")) { quizStart(); return; }
   }
   const qt = e.target.closest("button.dm-quiztoggle");
   if (qt) {

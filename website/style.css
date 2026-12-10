@@ -917,3 +917,36 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .rec-plan tr.skip td:first-child { text-decoration: none; }
 .rec-plan tr.last td { color: var(--text); font-weight: bold; border-left: 0; }
 .rec-plan tr.last td:first-child { color: var(--accent-text); }
+
+/* 🎯 퀴즈 + compact day chips + 🔊 (2026-12-10) */
+.dm-say { margin-top: 4px; align-self: flex-start; background: var(--plastic); color: #fff; border: 0; border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+.dm-quizcta { margin: 0 0 10px; }
+.dm-quizbtn { display: inline-block; background: var(--blue); color: #fff !important; padding: 6px 14px; border-radius: 4px; font-weight: bold; text-decoration: none; }
+.dm-dayhead { margin: 6px 0; }
+.dm-dayslabel { margin: 14px 0 4px; color: var(--dim); }
+.dm-days { display: flex; flex-wrap: wrap; gap: 4px; }
+.dm-day { background: var(--deep); color: var(--text); border: 1px solid var(--line); border-radius: 3px; padding: 2px 7px; font-size: 13px; cursor: pointer; }
+.dm-day .small { color: var(--dim); }
+.dm-day.on { border-color: var(--orange-text); color: var(--orange-text); }
+#dm-dayview:not(:empty) { margin-top: 8px; border-top: 1px dotted var(--line); padding-top: 6px; }
+#qz { max-width: 640px; }
+.qz-card { background: var(--deep); border-left: 4px solid var(--blue); border-radius: 4px; padding: 12px 14px; font-family: var(--font-ko); }
+.qz-card.top { border-left-color: var(--grape); }
+.qz-top { margin: 0 0 6px; color: var(--dim); }
+.qz-ask { font-size: 18px; margin: 4px 0; color: var(--red-text); }
+.qz-blank { display: inline-block; min-width: 4em; border-bottom: 2px solid var(--blue-text); color: transparent; }
+.qz-card button { cursor: pointer; }
+.qz-hint { background: none; border: 1px solid var(--line); color: var(--dim); border-radius: 3px; padding: 1px 8px; margin: 6px 0; }
+.qz-why { margin: 4px 0; color: var(--yellow-text); }
+.qz-show { display: block; margin-top: 8px; background: var(--blue); color: #fff; border: 0; border-radius: 4px; padding: 6px 14px; font-weight: bold; }
+.qz-better { font-size: 18px; font-weight: bold; color: var(--green-text); margin: 8px 0 4px; }
+.qz-better b { text-decoration: underline; }
+.qz-mark { display: flex; gap: 8px; margin-top: 10px; }
+.qz-ok, .qz-no { flex: 1; border: 0; border-radius: 4px; padding: 8px; font-weight: bold; color: #fff; }
+.qz-ok { background: var(--green); }
+.qz-no { background: var(--red); }
+.qz-bar { height: 4px; background: var(--line); margin-top: 8px; border-radius: 2px; }
+.qz-bar span { display: block; height: 100%; background: var(--blue); border-radius: 2px; }
+.qz-score { font-size: 28px; font-weight: bold; margin: 4px 0; }
+.qz-mid { font-size: 16px; }
+.qz-next, .qz-restart { background: var(--blue); color: #fff; border: 0; border-radius: 4px; padding: 6px 14px; cursor: pointer; }
