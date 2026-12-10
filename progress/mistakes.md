@@ -26,7 +26,7 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 - [어순] N하다 + 안: 안 운전하려고 해요 → 운전 안 하려고 해요 (2026-11-22), 운동을 별로 안 운동하거든요 → 운동을 별로 안 하거든요 (2026-11-25 weekly)
 - [어휘] 늘 for 'lately / since then': 요즘 유산소 운동을 늘 해요 → 자주 (2026-11-20), 늘 약을 먹어요 → 그때부터 계속 약을 먹고 있어요 (2026-11-22) (늘 = a long habit)
 
-- [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05) · 2026-12-09 lesson review: 남해에서 빵집이 유명하다던데 → 남해에 있는 빵집이 · right 2026-12-09 (독일 마을에 있는 숙소)
+- [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05) · 2026-12-09 lesson review: 남해에서 빵집이 유명하다던데 → 남해에 있는 빵집이 · right 2026-12-09 (독일 마을에 있는 숙소) · L23 tutor: 남해에 독일 마을 → 남해 독일 마을
 - [어휘] Native numbers + counters: 알람 2개 → 알람을 두 개 (2026-12-01 homework), 커피 1잔 → 한 잔 (2026-12-03), 2026-12-09 lesson review: 알람 2개를 맞춰 놜걸 → 알람을 두 개 맞춰 놓을걸 · right 2026-12-08 homework (알람 두 개)
 
 ## Practice mistakes
@@ -57,3 +57,6 @@ Mistakes the tutor corrected (from `Homework/`). +1 for each session where it's 
 - [문법] 미국 곱창이랑 비교하면 훨씬 맛있어요 → 맛있거든요 (reason for the next sentence → -거든요) (L22) · 1/2 (right 2026-12-01 homework: 감기가 심해졌거든요 as the reason)
 - [어휘] 글램핑을 하면 좋겠는데 이번에는 제 처음이에요 → 항상 가고 싶었는데 이번에 처음 가요 (first time = 처음 가요, not 제 처음이에요) (L22) · 0/2
 - [어휘] 지금도 잠을 더 잔들 → 지금 잠을 더 잔들 (지금도 = still, the same thing going on) (L22) · 1/2 (right 2026-12-09 lesson review: 지금은 약간 나른한 것 같아요)
+- [어휘] 비가 오자마자 찜찜했어요 → 비에 젖자마자 찜찜했어요 (the unpleasant feeling starts when *you* get wet, not when the rain starts) (L23) · 0/2
+- [문법] 비가 오기 때문에 옷이 젖어서 찜찜했어요 → 옷이 비에 젖어서 찜찜했어요 (one cause is enough: don't stack 때문에 + -아/어서; got wet in the rain = 비에 젖다) (L23) · 0/2
+- [문법] 아들은 가족을 만나고 싶어요 → 만나고 싶어해요 (someone else's wish → -고 싶어하다; -고 싶다 is only for me / you) (L23) · 0/2

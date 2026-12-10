@@ -21,7 +21,13 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 | 2026-12-07 | P5 · P6 |
 | 2026-12-08 | P3 · P6 |
 | 2026-12-09 | P3 · P2 |
-| 2026-12-10 | P3 · P2 |
+| 2026-12-10 | P7 · P3 |
+| 2026-12-11 | P7 |
+| 2026-12-12 | P9 |
+| 2026-12-13 | P9 |
+| 2026-12-14 | P8 · P3 |
+| 2026-12-15 | P7 · P8 |
+| 2026-12-16 | P10 · P4 |
 
 ## Bank
 
@@ -68,6 +74,36 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - example: 알람을 두 개 미리 맞춰 놓을걸 그랬어요.
 - example: 네, 숙소를 미리 예약해 뒀거든요.
 - status: owned 2026-12-08
+
+### P7 · ___(V)-고 나니까 ___더라고요
+- meaning: After I finished V, I found / felt …
+- shape: ___고 나니까 (생각보다) ___더라고요.
+- from: #63 (L23 week) · 2026-11-25 weekly fix (숙제를 다 한 다음에 노곤했는데 → 하고 나면 노곤한데)
+- example: 드라마를 다 보고 나니까 좀 허전하더라고요.
+- example: 샤워하고 나니까 개운하더라고요.
+- status: learning
+
+### P8 · ___(A/V)-(으)니까 ___(으)세요 / ___(으)ㄹ까요?
+- meaning: Since …, (you should) … / shall we …? (reason + advice or suggestion)
+- shape: ___니까 ___세요. — or — ___니까 같이 ___ㄹ까요?
+- from: #64 · L7 fix (막힐 모양이라서 → 모양이니까) · homework 12-01 (추우니까 … 올지도 몰라요)
+- example: 밖이 추우니까 따뜻하게 입고 가세요.
+- example: 내일 쉬는 날이니까 같이 영화 볼까요?
+- status: learning
+
+### P9 · 항상 ___(V)-고 싶었는데, ___(V)-는 김에 이번에 처음 ___(V)-았/었어요
+- meaning: I'd always wanted to V, so since I was doing … anyway, I did it for the first time
+- shape: 항상 ___고 싶었는데, ___는 김에 이번에 처음 ___어요.
+- from: L23 homework 1–2 (✅) · #3 -는 김에 · L22 fix (제 처음이에요 → 이번에 처음 가요)
+- example: 항상 독일 마을을 보고 싶었는데 남해에 가는 김에 이번에 처음 갔어요.
+- status: learning
+
+### P10 · ___(V)-(으)려다가 ___밖에 없어서 그냥 ___(V)-았/었어요
+- meaning: I was going to V, but there was only …, so I just …
+- shape: ___려다가 ___밖에 없더라고요. 그래서 그냥 ___어요.
+- from: L23 homework 5 (✅) · #41 · #23
+- example: 옷을 갈아입으려다가 옷 한 벌밖에 없어서 그냥 참았어요.
+- status: learning
 
 ## Judged
 - 12-03 · P1 solid (no hint in podcast v3 ×2, v4, lesson review ×4; slips: 막상 dropped, -았/었더라고요 once) → next pattern; P1/P2 one more day each to own them. P2 solid enough (podcast v4 ✔ free speech; v3 half). Next: P3.

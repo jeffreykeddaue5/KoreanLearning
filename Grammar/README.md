@@ -82,6 +82,8 @@ Each point has spoken examples, ❌ → ✅ lines for common mistakes (many from
 | 60 | V-아/어 버리다 | [time-and-sequence](time-and-sequence.md) |
 | 61 | V-기로 하다 | [plans-wishes-regrets](plans-wishes-regrets.md) |
 | 62 | V-(으)ㄹ 만하다 | [plans-wishes-regrets](plans-wishes-regrets.md) |
+| 63 | V-고 나서 / 나면 / 나니(까) | [time-and-sequence](time-and-sequence.md) |
+| 64 | -(으)니까 vs -아/어서 | [reasons](reasons.md) |
 
 ## Adding a point
 

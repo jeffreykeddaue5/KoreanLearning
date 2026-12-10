@@ -89,3 +89,5 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 60 | -아/어 버리다 | 3 | 2026-12-13 | 2026-11-29 | 6 | Session 11-29 ✔ 다 먹어 버렸어요 (1:32 → same level) |
 | 61 | -기로 하다 | 2 | 2026-12-15 | 2026-12-08 | 9 | Homework 12-08 ✔ 일주일에 한 번 전화하기로 했어요 (no level change) |
 | 62 | -(으)ㄹ 만하다 | 2 | 2026-12-10 | 2026-12-03 | 7 | Session 12-03 ✔ 한번 먹어 볼 만해요 (0:46, no hint; capped at 2) |
+| 63 | -고 나서 / 나면 / 나니(까) | 0 | 2026-12-10 | — | 0 | New (week of 2026-12-09) |
+| 64 | -(으)니까 vs -아/어서 | 0 | 2026-12-10 | — | 0 | New (week of 2026-12-09) |

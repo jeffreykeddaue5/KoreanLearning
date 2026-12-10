@@ -148,14 +148,38 @@
 ✔ vs -탓에 (#7): -탓에 blames the cause; -는 바람에 just says it happened suddenly
 ✔ Adjectives can't take it: 추운 바람에 ✗ → 추워서
 
+### 64. -(으)니까 vs -아/어서
+**Form:** A/V-(으)니까 (가니까, 먹으니까, 추우니까) · A/V-아/어서 (가서, 먹어서, 추워서) · -아/어서 never takes a past tense (갔어서 ✗); -(으)니까 can (갔으니까)
+**Meaning:** both = because; -아/어서 is the plain cause, -(으)니까 is a reason you give for advice, a plan or a request, or "when I did A, I found B"
+
+- 추우니까 따뜻하게 입고 가세요.
+  🔁 It's cold, so dress warmly. (advice → -(으)니까)
+- 비가 와서 집에 있었어요.
+  🔁 It rained, so I stayed home. (plain cause → -아/어서)
+- 늦어서 미안해요. / 도와줘서 고마워요.
+  🔁 Sorry I'm late. / Thanks for helping. (미안하다/고맙다 → always -아/어서)
+- 밖에 나가니까 눈이 오고 있더라고요.
+  🔁 When I went outside, I found it was snowing. (discovery → -(으)니까)
+- 내일 쉬는 날이니까 같이 영화 볼까요?
+  🔁 Tomorrow's a day off, so shall we watch a movie? (suggestion → -(으)니까)
+
+❌ 날씨가 추워서 따뜻하게 입으세요. → ✅ 날씨가 추우니까 따뜻하게 입으세요. (command/suggestion after → -(으)니까)
+❌ 와 주니까 고마워요. → ✅ 와 줘서 고마워요. (thanks/sorry → -아/어서)
+❌ 비가 오기 때문에 옷이 젖어서 → ✅ 옷이 비에 젖어서 (one cause is enough; don't stack 때문에 + -아/어서, L23)
+
+✔ After -(으)니까 you can use -세요, -(으)ㅂ시다, -(으)ㄹ까요?, -(으)ㄹ래요?; after -아/어서 you can't
+✔ Past: 어제 많이 걸었으니까 오늘은 쉬어요 ✔ · 걸었어서 ✗ → 걸어서
+✔ Discovery -(으)니까 = #50 -아/어 보니까 without the "try" (가 보니까 / 가니까)
+✔ Tutor fix L7: 막힐 모양이라서 + -는 게 좋겠어요 → 모양이니까
+
 ---
 
 ## Compare
 
 | | Use it when… | Example |
 |---|---|---|
-| -아/어서 | plain reason (no commands after) | 비가 와서 늦었어요 |
-| -(으)니까 | reason + command or suggestion is OK | 비가 오니까 우산 가져가세요 |
+| -아/어서 (#64) | plain reason (no commands after; always with 고맙다/미안하다) | 비가 와서 늦었어요 |
+| -(으)니까 (#64) | reason + command or suggestion is OK; "when I did A, I found B" | 비가 오니까 우산 가져가세요 |
 | -길래 (#36) | something you noticed made you act | 비가 오길래 택시를 탔어요 |
 | -아/어서 그런지 (#38) | you're *guessing* the reason | 비가 와서 그런지 사람이 없어요 |
 | -탓에 (#7) | blaming the cause of a bad result | 비가 온 탓에 경기가 취소됐어요 |

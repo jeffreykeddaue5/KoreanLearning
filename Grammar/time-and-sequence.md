@@ -117,6 +117,7 @@
   🔁 I'll call you as soon as class is over.
 
 ❌ 교실에 오다가 바로 시험을 시작했어요 → ✅ 교실에 도착하자마자 바로 시험이 시작됐어요 (L14)
+❌ 비가 오자마자 찜찜했어요 → ✅ 비에 젖자마자 찜찜했어요 (A = the thing that triggers B: you got wet, L23)
 
 ✔ The second action happens right after the first one
 ✔ Attaches to the verb stem: 도착하다 → 도착하자마자, 먹다 → 먹자마자
@@ -193,6 +194,26 @@
 ✔ Relief: something you wanted gone is finished (다 끝내 버렸어요)
 ✔ vs -게 되다 (#25): -게 되다 = it came about through circumstances, neutral; -아/어 버리다 adds a feeling (oops, or finally)
 
+### 63. V-고 나서 / V-고 나면 / V-고 나니(까)
+**Form:** V-고 나서 (after doing) · V-고 나면 (once you've done) · V-고 나니(까) (now that I'd done, I found) · verbs only, no past tense before -고
+**Meaning:** after *finishing* A, then B; -고 나서 = plain order, -고 나면 = whenever / once A is done, -고 나니(까) = after A, I noticed or felt B
+
+- 숙제를 다 하고 나서 드라마를 봤어요.
+  🔁 After finishing my homework, I watched a drama.
+- 운동하고 나면 항상 노곤해요.
+  🔁 Whenever I've worked out, I always feel drowsy.
+- 샤워하고 나니까 개운하더라고요.
+  🔁 After I showered, I felt refreshed.
+- 이 드라마는 다 보고 나면 좀 허전할 것 같아요.
+  🔁 Once I finish this drama, I think I'll feel a bit empty.
+
+❌ 숙제를 했고 나서 → ✅ 숙제를 하고 나서 (no past before -고; the end of the sentence shows the time)
+❌ 비가 오고 나서 → ✅ 비가 그치고 나서 (-고 나서 stresses that A is *finished*: pick a verb that can finish)
+
+✔ -고 나서 vs -아/어서: 친구를 만나서 밥을 먹었어요 (met and ate *with* them, linked) · 친구를 만나고 나서 밥을 먹었어요 (after meeting them, then ate, maybe alone)
+✔ -고 나니(까) ends with what you found or felt, often -더라고요 or a feeling: 개운하다, 후련하다, 배가 부르다 (ties to #50 -아/어 보니까)
+✔ -고 나면 + present or future, for "every time" or "once": 다 먹고 나면 설거지할게요
+
 ---
 
 ## Compare
@@ -210,5 +231,6 @@
 | -는 김에 (#3) | since you're doing A, you also do B | 나가는 김에 쓰레기도 버릴게요 |
 | -(으)러 다니다 (#49) | you go regularly (or around) to do A | 맛집을 찾으러 다녀요 |
 | -아/어 버리다 (#60) | A happened completely, with regret or relief | 다 먹어 버렸어요 |
+| -고 나서 / 나면 / 나니까 (#63) | after A is *finished*: then B / whenever / I found B | 다 먹고 나니까 졸리더라고요 |
 
 For how long / since when (-(으)ㄴ 지, -는 데 걸리다, 만에, -기까지, 이후로), see [time-expressions](time-expressions.md).

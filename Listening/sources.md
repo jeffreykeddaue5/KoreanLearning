@@ -21,3 +21,4 @@ The skill adds one line per clip, so videos aren't reused (and moves it out of C
 - 2026-11-19 · Talk To Me In 100% Korean · 티티믹의 회식 문화 (0:00–8:52) · `Listening/2026-11-19-회식`
 - 2026-11-26 · Talk To Me In 100% Korean · 내가 싫어하는 계절은... (2:21–10:43) · `Listening/2026-11-26-계절`
 - 2026-12-03 · Talk To Me In 100% Korean · 점심 메뉴, 어떻게 고르세요? (0:00–7:20) · `Listening/2026-12-03-점심`
+- 2026-12-10 · Talk To Me In 100% Korean · 어른이 되고 나서 알게 된 것들이 있나요? (6:28–11:17) · `Listening/2026-12-10-부모님`

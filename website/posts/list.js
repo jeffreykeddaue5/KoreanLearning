@@ -12,6 +12,7 @@ const POST_FILES = [
   "2026-12-04-memo-week-12-02",
   "2026-12-03-podcast-week-12-02",
   "2026-11-26-podcast-week-11-25",
+  "2026-12-09-lesson-23",
   "2026-11-25-lesson-22",
   "2026-11-25-week-3-check",
   "2026-11-24-podcast-week-11-18",
