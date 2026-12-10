@@ -53,7 +53,7 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 24 | -지요 (-죠) | 0 | 2026-11-14 | 2026-11-13 | 0 | Right with hint (질렸죠); better 질릴 때도 있죠 |
 | 25 | -게 되다 | 2 | 2026-12-02 | 2026-11-25 | 3 | Weekly ✔ 배우게 됐어요 but 1:28 (over 60 s → same level) |
 | 26 | -는 게 좋겠어요 | 2 | 2026-11-15 | 2026-11-08 | 1 | Unprompted (밖에서 통화하는 게 좋겠어요) |
-| 27 | -는걸(요) | 0 | 2026-11-10 | 2026-11-09 | 0 | Form right with hint (쉬운걸요); 일은 for contrast |
+| 27 | -는걸(요) | 0 | 2026-11-10 | 2026-11-09 | 0 | Form right with hint (쉬운걸요); 일은 for contrast · ★ tutor homework L23 (practice before 12-16) |
 | 28 | -(으)ㄴ들 | 1 | 2026-11-20 | 2026-11-17 | 1 | Homework ✔ (지금 후회한들 어쩔 수 없어요) |
 | 29 | -나 보다 | 4 | 2027-01-07 | 2026-12-08 | 5 | Weekly 12-08 ✔ 0:42 인기가 많아서 품절됐나 봐요 |
 | 30 | -나요? | 1 | 2026-11-09 | 2026-10-17 | 0 | Right with hint (외국인인가요?); softer: 처음 오셨나요? |
@@ -62,18 +62,18 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | 33 | -(으)니만큼 | 1 | 2026-11-08 | 2026-10-12 | 0 | Right with hint (맛있으니만큼 추천하려고 해요) |
 | 34 | N(이)라도 | 2 | 2026-11-24 | 2026-11-17 | 2 | Homework ✔ meaning 2 (어른이라도 그만 보기 힘들어요); time noun keeps 에 (휴일에라도) |
 | 35 | -더라고요 | 2 | 2026-12-16 | 2026-12-09 | 4 | Lesson review 12-09 ✔ no hint 알아듣겠더라고요 / 봤더니 아늑하더라고요 |
-| 36 | -길래 | 1 | 2026-11-28 | 2026-11-25 | 3 | Homework ✔ (곱창이 맛있어 보이길래 2인분 시켰어요); no commands |
+| 36 | -길래 | 1 | 2026-11-28 | 2026-11-25 | 3 | Homework ✔ (곱창이 맛있어 보이길래 2인분 시켰어요); no commands · ★ tutor homework L23 (practice before 12-16) |
 | 37 | -다 보니(까) | 3 | 2026-12-09 | 2026-11-25 | 5 | Weekly ✔ unprompted 0:40 (공부하다 보니까 실력이 조금씩 늘었어요) |
 | 38 | -아/어서 그런지 | 1 | 2026-11-20 | 2026-11-17 | 1 | Check: not produced for an unsure reason (→ 비가 와서 그런지 사람이 없더라고요) |
 | 39 | -(으)ㄹ 텐데 | 4 | 2026-12-10 | 2026-11-10 | 3 | Weekly check ✔ (사람이 많을 텐데 예약해 두는 게 좋겠어요) |
-| 40 | -(으)ㄹ걸 그랬다 | 4 | 2027-01-07 | 2026-12-08 | 7 | Homework 12-08 ✔ 미리 알람 두 개를 맞춰 둘걸 그랬어요 (no level change) |
+| 40 | -(으)ㄹ걸 그랬다 | 4 | 2026-12-11 | 2026-12-08 | 7 | Homework 12-08 ✔ 미리 알람 두 개를 맞춰 둘걸 그랬어요 (no level change) · ★ tutor homework L23 (practice before 12-16) |
 | 41 | -(으)려다가 | 3 | 2026-11-27 | 2026-11-13 | 3 | Unprompted (친구하고 만나려다가) |
-| 42 | -다면서요? | 3 | 2026-12-01 | 2026-11-17 | 4 | Weekly check ✔ (새 직장을 찾았다면서요); drop 혹시; 이직했다면서요 |
+| 42 | -다면서요? | 3 | 2026-12-01 | 2026-11-17 | 4 | Weekly check ✔ (새 직장을 찾았다면서요); drop 혹시; 이직했다면서요 · ★ tutor homework L23 (practice before 12-16) |
 | 43 | -다던데(요) | 1 | 2026-12-12 | 2026-12-09 | 2 | Lesson review 12-09 ✔ 0:24 no hint 빵집이 유명하다던데 (fixed from 12-08) |
 | 44 | N치고(는) | 1 | 2026-11-09 | 2026-10-13 | 0 | Right with hint (처음 만든 것치고는 잘 만들었어요) |
 | 45 | -자마자 | 3 | 2026-12-01 | 2026-11-17 | 4 | Weekly check ✔ (집에 오자마자 잠이 들었어요) |
-| 46 | -아/어 두다 | 3 | 2026-12-22 | 2026-12-08 | 4 | Weekly 12-08 ✔ 0:42 no hint 저는 미리 코트를 사 뒀거든요 (+ homework 1, 3 ✔) |
-| 47 | -(으)ㄹ 뻔하다 | 1 | 2026-11-12 | 2026-10-26 | 0 | Right every turn with hint + 하마터면; not for feelings (창피할 뻔 ✗) |
+| 46 | -아/어 두다 | 3 | 2026-12-12 | 2026-12-08 | 4 | Weekly 12-08 ✔ 0:42 no hint 저는 미리 코트를 사 뒀거든요 (+ homework 1, 3 ✔) · ★ tutor homework L23 (practice before 12-16) |
+| 47 | -(으)ㄹ 뻔하다 | 1 | 2026-11-12 | 2026-10-26 | 0 | Right every turn with hint + 하마터면; not for feelings (창피할 뻔 ✗) · ★ tutor homework L23 (practice before 12-16) |
 | 48 | N(이)어도 / 여도 | 1 | 2026-11-07 | 2026-11-04 | 0 | Right with hint (고등학생 나이여도, L18) |
 | 49 | V-(으)러 다니다 | 0 | 2026-11-16 | 2026-11-15 | 0 | 가러 다녀요 ✗ (→ 쉬러); 찜질방에서 ✗ → 찜질방에 |
 | 50 | V-아/어 보니(까) | 2 | 2026-12-02 | 2026-11-25 | 4 | Homework ✔ (먹어 보니까 생각보다 …더라고요) |
