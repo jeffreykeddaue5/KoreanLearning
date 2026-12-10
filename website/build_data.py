@@ -469,6 +469,13 @@ def daily_mistakes(days=14):
         for r in v["mistakes"]:
             said, better = plain(r["said"]), plain(r["better"])
             r["top"] = r.get("type") != "맞춤법" and ((len(better) > 3 and better in known) or (len(said) > 3 and said in known))
+        # ✍️ 써 보기 (asked 2026-12-10): the 3 fixes to handwrite from memory the next morning. Top (🔁) first, then
+        # grammar-ish types; spelling slips never. r["write"] = 1..3.
+        order = ["문법", "시제", "조사", "어순", "어휘", "존댓말"]
+        cand = [r for r in v["mistakes"] if r.get("type") != "맞춤법" and len(plain(r["better"])) > 3]
+        cand.sort(key=lambda r: (not r["top"], order.index(r.get("type")) if r.get("type") in order else 9))
+        for i, r in enumerate(cand[:3]):
+            r["write"] = i + 1
     filled = [v for v in out.values() if v["mistakes"] or v["natural"] or v["notes"]]
     return sorted(filled, key=lambda v: v["date"], reverse=True)[:days]
 

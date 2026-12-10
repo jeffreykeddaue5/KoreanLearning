@@ -703,8 +703,8 @@ function contextLine(r, ctx, nat) {
 
 function mistakeCard(r, nat, ctx) {
   return `
-    <li class="dm-card ${nat ? "nat" : "fix"}${r.top ? " top" : ""}">
-      <div class="dm-pair">${r.top ? `<span class="dm-top">🔁 자주 틀려요</span>` : ""}
+    <li class="dm-card ${nat ? "nat" : "fix"}${r.top ? " top" : ""}${r.write ? " write" : ""}">
+      <div class="dm-pair">${r.write || r.top ? `<span class="dm-badges">${r.write ? `<span class="dm-write">✍️ 써 보기 ${r.write}/3</span>` : ""}${r.top ? `<span class="dm-top">🔁 자주 틀려요</span>` : ""}</span>` : ""}
         <span class="dm-said">${nat ? "○" : "✗"} ${r.said}</span>
         <span class="dm-better">${nat ? "★" : "✓"} ${r.better}</span>
         <span class="dm-reveal">▸ ${nat ? "더 자연스럽게?" : "어떻게 고칠까?"} <span class="small">tap to check</span></span>
@@ -817,12 +817,14 @@ function mistakesMini(n) {
   const today = ymd(new Date());
   const y = new Date(); y.setDate(y.getDate() - 1);
   const when = day.date === today ? "오늘" : day.date === ymd(y) ? "어제" : "최근";   // 2026-11-30: no "어제" for older days
-  const rows = [...day.mistakes].sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0)).slice(0, n);   // 🔁 top first (2026-12-10)
+  // ✍️ the 3 to handwrite first, then 🔁 top (2026-12-10)
+  const rank = (r) => (r.write ? r.write : r.top ? 10 : 20);
+  const rows = [...day.mistakes].sort((a, b) => rank(a) - rank(b)).slice(0, n);
   const rest = day.mistakes.length + day.natural.length - rows.length;
   return `
     <section class="box ac-mistake">
       <div class="box-title">▣ ${when}의 실수 <span class="small">· ${dayLabel(day.date)} · ✏️ ${day.mistakes.length} · 💡 ${day.natural.length}</span> <a class="title-link" href="#/mistakes">전체 보기 »</a></div>
-      <div class="box-body"><ul class="mm-list dm-wrap quiz">${rows.map((r) => `<li class="dm-card mini${r.top ? " top" : ""}">${r.top ? `<span class="dm-top">🔁</span> ` : ""}<span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span><span class="dm-reveal small">▸ tap to check</span></li>`).join("")}</ul>
+      <div class="box-body">${rows.some((r) => r.write) ? `<p class="small dm-write-tip">✍️ 손으로 써 보기: cover the fix, write it from memory, then one new sentence of your own each (out loud)</p>` : ""}<ul class="mm-list dm-wrap quiz">${rows.map((r) => `<li class="dm-card mini${r.top ? " top" : ""}${r.write ? " write" : ""}">${r.write ? `<span class="dm-write">✍️ ${r.write}</span> ` : ""}${r.top ? `<span class="dm-top">🔁</span> ` : ""}<span class="dm-said">✗ ${r.said}</span> → <span class="dm-better">✓ ${r.better}</span><span class="dm-reveal small">▸ tap to check</span></li>`).join("")}</ul>
         ${rest > 0 ? `<p class="all"><a href="#/mistakes">→ ${rest}개 더 보기</a></p>` : ""}</div>
     </section>`;
 }
