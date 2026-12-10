@@ -1068,24 +1068,21 @@ function speakKo(text) {
   speechSynthesis.speak(u);
 }
 
-// deck "" = 오늘 집중 (최대 5개) · "pinned" = 📌 최근 7일 동안 고정한 단어 전부 (asked 2026-11-30)
-function viewCards(deck = "") {
-  const fallback = { date: pinnedWords.date, words: pinnedWords.words };
-  const today5 = (S.anki && S.anki.focus && S.anki.focus.words.length) ? S.anki.focus : fallback;
+// 단어 카드 (2026-12-10): only the 📌 top 20 pinned words of the last 7 days (the 오늘 집중 5 list is gone).
+// ← → move through the cards, Space flips, 1 다시 / 2 알아요 mark and go on; 📋 dropdown = the full list to jump to.
+function viewCards() {
   const pw = (S.anki && S.anki.pinned_week) || { date: "", days: 7, words: [] };
-  const isPinned = deck === "pinned";
-  const focus = isPinned ? pw : today5;
-  const isToday = focus.date === ymd(new Date());
-  const title = isPinned ? `📌 고정한 단어 (${pw.days}일)` : isToday ? "오늘의 단어" : `${normDate(focus.date)} 단어`;
-  const tabs = `<p class="deck-tabs"><a href="#/cards" class="${isPinned ? "" : "on"}">오늘 집중 ${today5.words.length}</a>
-    <a href="#/cards/pinned" class="${isPinned ? "on" : ""}">📌 고정한 단어 top ${pw.words.length} <span class="small">(${pw.days}일)</span></a></p>`;
+  const words = pw.words;
+  const total = words.length;
+  const title = `📌 고정한 단어 top ${total}`;
+  const list = words.map((w, i) => `<li><button type="button" class="cl-go" data-i="${i}"><span class="cl-n">${i + 1}</span> <b>${escapeHtml(w.word)}</b> <span class="small">${escapeHtml(w.meaning)}</span>${w.pins > 1 ? ` <span class="badge">📌${w.pins}</span>` : ""}<span class="cl-ok">✓</span></button></li>`).join("");
   return {
     title,
     html: `
-      ${tabs}
       <div class="box ac-green">
-        <div class="box-title">▣ ${title} · ${isPinned ? "많이 고정한 순" : "집중"} ${focus.words.length}개</div>
+        <div class="box-title">▣ ${title} <span class="small">· 최근 ${pw.days}일 · 많이 고정한 순</span></div>
         <div class="box-body">
+          <details class="card-list"><summary>📋 전체 목록 ${total}개 <span class="small">tap a word to jump</span></summary><ol>${list}</ol></details>
           <div class="card-top">
             <div class="card-mode" role="group" aria-label="방향">
               <button type="button" data-mode="ko">한 → 영</button>
@@ -1093,7 +1090,11 @@ function viewCards(deck = "") {
             </div>
             <span id="card-count" class="small"></span>
           </div>
-          <div id="card" class="card" role="button" tabindex="0" aria-live="polite"></div>
+          <div class="card-nav">
+            <button id="card-prev" type="button" aria-label="이전">◀</button>
+            <div id="card" class="card" role="button" tabindex="0" aria-live="polite"></div>
+            <button id="card-next" type="button" aria-label="다음">▶</button>
+          </div>
           <form id="card-type" class="card-type">
             <input id="card-input" type="text" size="1" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false"
                    placeholder="한국어로 써 보세요 (Enter)">
@@ -1103,38 +1104,38 @@ function viewCards(deck = "") {
             <button id="card-again" type="button">✕ 다시 <kbd>1</kbd></button>
             <button id="card-know" type="button">○ 알아요 <kbd>2</kbd></button>
           </div>
-          <p class="small card-keys">Space 뒤집기 · 1 다시 · 2 알아요</p>
+          <p class="small card-keys">← → 이동 · Space 뒤집기 · 1 다시 · 2 알아요</p>
         </div>
       </div>`,
     after() {
       const $c = (id) => document.getElementById(id);
       const card = $c("card"), count = $c("card-count"), grade = $c("card-grade");
       const typeForm = $c("card-type"), input = $c("card-input");
-      const total = focus.words.length;
-      const knownKey = isPinned ? "cards-known-pinned" : "cards-known";
+      const knownKey = "cards-known-pinned";
       let mode = cardStore.get("cards-mode", "ko");
-      let queue, flipped, typed;
+      let i = 0, flipped = false, typed = null;
 
       const known = () => {
         const k = cardStore.get(knownKey, {});
-        return k.date === focus.date ? k.words || [] : [];
+        return k.date === pw.date ? k.words || [] : [];
       };
-      const markKnown = (word) => cardStore.set(knownKey, { date: focus.date, words: [...new Set([...known(), word])] });
+      const setKnown = (word, on) => {
+        const ws = new Set(known());
+        on ? ws.add(word) : ws.delete(word);
+        cardStore.set(knownKey, { date: pw.date, words: [...ws] });
+      };
 
       function badges(w) {
         const b = [];
-        if (w.again) b.push(`<span class="badge bad">✕${w.again} ${isPinned ? "이번 주" : "오늘"} 틀림</span>`);
+        if (known().includes(w.word)) b.push(`<span class="badge good">○ 알아요</span>`);
+        if (w.again) b.push(`<span class="badge bad">✕${w.again} 이번 주 틀림</span>`);
         if (w.trouble) b.push(`<span class="badge warn">trouble</span>`);
         if (w.pins > 1) b.push(`<span class="badge">📌${w.pins}</span>`);
         return b.length ? `<span class="card-badges">${b.join("")}</span>` : "";
       }
-
-      function front(w) {
-        return mode === "ko"
-          ? `${badges(w)}<b>${escapeHtml(w.word)}</b>`
-          : `${badges(w)}<span class="card-meaning big">${escapeHtml(w.meaning)}</span><small>한국어로?</small>`;
-      }
-
+      const front = (w) => mode === "ko"
+        ? `${badges(w)}<b>${escapeHtml(w.word)}</b>`
+        : `${badges(w)}<span class="card-meaning big">${escapeHtml(w.meaning)}</span><small>한국어로?</small>`;
       function back(w) {
         let check = "";
         if (mode === "en" && typed !== null) {
@@ -1152,73 +1153,84 @@ function viewCards(deck = "") {
       }
 
       function show() {
-        flipped = false;
-        typed = null;
+        flipped = false; typed = null;
         grade.classList.remove("on");
-        count.textContent = `남은 카드 ${queue.length} / ${total}`;
-        typeForm.hidden = !(mode === "en" && queue.length);
+        const k = known();
+        count.textContent = total ? `${i + 1} / ${total} · 알아요 ${k.length}` : "";
+        document.querySelectorAll(".cl-go").forEach((b) => {
+          const w = words[+b.dataset.i];
+          b.classList.toggle("on", +b.dataset.i === i);
+          b.classList.toggle("ok", k.includes(w.word));
+        });
+        typeForm.hidden = !(mode === "en" && total);
         input.value = "";
-        card.innerHTML = queue.length
-          ? front(queue[0])
-          : "<b>끝!</b><small>누르면 처음부터 다시 해요</small>";
+        card.innerHTML = total ? front(words[i]) : "<b>아직 없어요</b><small>Anki에서 단어를 고정하면 (P) 여기에 나와요</small>";
+        $c("card-prev").disabled = i === 0;
+        $c("card-next").disabled = i >= total - 1;
         if (!typeForm.hidden && matchMedia("(hover: hover)").matches) input.focus();
       }
-
+      function go(n) { if (!total) return; i = Math.max(0, Math.min(total - 1, n)); show(); }
       function flip() {
-        if (!queue.length) return restart(true);
+        if (!total) return;
         flipped = !flipped;
         grade.classList.toggle("on", flipped);
         typeForm.hidden = flipped || mode !== "en";
-        card.innerHTML = flipped ? back(queue[0]) : front(queue[0]);
+        card.innerHTML = flipped ? back(words[i]) : front(words[i]);
         if (flipped) card.focus();
       }
-
-      function restart(clear) {
-        if (clear) cardStore.set(knownKey, {});
-        const skip = known();
-        queue = focus.words.filter((w) => !skip.includes(w.word));   // 많이 틀린 순서 그대로
-        show();
-      }
-
-      function again() { if (flipped) { queue.push(queue.shift()); show(); } }
-      function know() { if (flipped) { markKnown(queue[0].word); queue.shift(); show(); } }
+      function mark(ok) { if (!flipped) return; setKnown(words[i].word, ok); i < total - 1 ? go(i + 1) : show(); }
 
       function setMode(m) {
         mode = m;
         cardStore.set("cards-mode", m);
         document.querySelectorAll(".card-mode button").forEach((b) =>
           b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
-        if (queue) show();
+        show();
       }
 
       card.addEventListener("click", (e) => {
-        const sp = e.target.closest(".card-speak");
-        if (sp) { e.stopPropagation(); return speakKo(queue[0].example); }
+        if (e.target.closest(".card-speak")) { e.stopPropagation(); return speakKo(words[i].example); }
         flip();
       });
       typeForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        typed = input.value;   // back()이 이 값으로 맞는지 보여 준다
+        typed = input.value;
         if (!flipped) flip();
-        typed = null;          // 다음 뒤집기에는 다시 비교하지 않는다
+        typed = null;
       });
-      $c("card-again").addEventListener("click", again);
-      $c("card-know").addEventListener("click", know);
+      $c("card-prev").addEventListener("click", () => go(i - 1));
+      $c("card-next").addEventListener("click", () => go(i + 1));
+      $c("card-again").addEventListener("click", () => mark(false));
+      $c("card-know").addEventListener("click", () => mark(true));
       document.querySelectorAll(".card-mode button").forEach((b) =>
         b.addEventListener("click", () => setMode(b.dataset.mode)));
+      document.querySelectorAll(".cl-go").forEach((b) => b.addEventListener("click", () => {
+        go(+b.dataset.i);
+        b.closest("details").open = false;
+        card.scrollIntoView({ block: "center" });
+      }));
 
-      // 단축키 (다른 화면으로 가면 스스로 빠진다)
       function onKey(e) {
         if (!document.getElementById("card")) return document.removeEventListener("keydown", onKey);
         if (e.target === input || e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === " " || (e.key === "Enter" && e.target === card)) { e.preventDefault(); flip(); }
-        else if (e.key === "1") again();
-        else if (e.key === "2") know();
+        else if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+        else if (e.key === "1") mark(false);
+        else if (e.key === "2") mark(true);
       }
       document.addEventListener("keydown", onKey);
 
+      // swipe on phones
+      let x0 = null;
+      card.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      card.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) { e.preventDefault(); go(i + (dx < 0 ? 1 : -1)); }
+      });
+
       setMode(mode === "en" ? "en" : "ko");
-      restart(false);
     },
   };
 }
@@ -1596,7 +1608,7 @@ function route() {
     category: () => viewCategory(param),
     tag: () => viewTag(param),
     post: () => viewPost(param),
-    cards: () => viewCards(param),
+    cards: viewCards,
     week: viewWeek,
     today: viewToday,
     preview: viewPreview,
