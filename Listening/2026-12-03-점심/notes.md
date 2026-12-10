@@ -1,7 +1,7 @@
 # 점심 — 문장 & 패턴
 
-**Progress:** 1 ✔ (25–30%) · 2 ✔ (missed: 17 단어 incl. 1 name, 8 lines: 5 문법, 3 소리/속도) · 3 ✔ (6 patterns) · 4 ✔ (8 lines + 1-min passage 4:44–5:33) · 5 ☐
-**Listening:** 25–30% (gist right: how each picks lunch — efficiency / fullness / taste / health, 양 vs 질, diet, mood, what each ate; more grammar and patterns recognized than last week; lost on unknown food words and on known words not recognized by sound) → (final)
+**Progress:** 1 ✔ (25–30%) · 2 ✔ (missed: 17 단어 incl. 1 name, 8 lines: 5 문법, 3 소리/속도) · 3 ✔ (6 patterns) · 4 ✔ (8 lines + 1-min passage 4:44–5:33) · 5 ✔ (60%)
+**Listening:** 25–30% → 60% (still hard: 승완 님's part, 2:17–3:02)
 Source: Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? (0:00–7:20) · https://www.youtube.com/watch?v=uuDjr_EGfBs&t=0 · ~92% known · Full text: [transcript.md](transcript.md)
 
 ## Missed (step 2)
@@ -77,3 +77,13 @@ Source: Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? (0:00�
 - ~아/어 가지고 (spoken reason) → 쇼핑을 너무 오래 해 가지고 감기가 다시 심해졌어요.
 - 그럼 ~는 거네요? (check you understood) → 그럼 선물은 다 산 거네요?
 - 어땠어요, N는? (ask back) → 피클볼이요? 어땠어요, 피클볼은?
+
+## Looked up (step 5, 12-09: 승완 님's part, 2:07–3:02)
+| 표현 | 뜻 | Lines |
+|---|---|---|
+| 엘리베이터 앞에서 서성이다가 다른 분들 가는 거 따라 가고 | hovering in front of the elevator, then just following where the others go · 서성이다 = hover, pace around undecided | [39]–[40] |
+| 승완 님은 '맛있는 걸 먹고 싶다' 이런 게 좀 적지 않아요? | (the others tease him) You don't really get the "I want something tasty" feeling, do you? | [41] |
+| 다른 분들에 비해서는 적은 편인 것 같아요. | Compared to others, I tend to have less of it. · N에 비해서 = compared to N · -는 편이다 = tend to | [42] |
+| 크게 없는데, 가끔 먹고 싶은 게 떠오를 때가 있는데… 그럴 때는 조금 기대가 돼요. | Not really, but now and then a food pops into my head, and then I look forward to lunch a bit. · 크게 + negative = not really · 떠오르다 = come to mind | [44]–[45] |
+| 저도 모르게 이유는 모르겠는데 그런 메뉴가 떠오르는 날이 있어요. | Some days, without knowing why, a dish just comes to mind. · 저도 모르게 = without realizing | [47] |
+| 제가 혼자 가게 되더라도, 아무도 그 메뉴에 동참하지 않더라도 저는 그걸 먹으러 가요. | Even if I end up going alone, even if nobody joins me, I go eat it. · -더라도 = even if (×2) · 동참하다 = join in · His reasoning in short: most days he follows the group; on the rare day a craving hits, he goes for it, even alone. | [48]–[49] |
