@@ -966,3 +966,7 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .card-nav > button { background: var(--deep); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 0 12px; font-size: 18px; cursor: pointer; }
 .card-nav > button:disabled { opacity: 0.3; cursor: default; }
 .badge.good { color: var(--green-text); }
+.card-nav .qz-card { flex: 1; min-width: 0; }
+.qz-list { margin-bottom: 8px; }
+.qz-list ol { columns: 1; }
+.qz-st { display: inline-block; min-width: 1.2em; color: var(--dim); }

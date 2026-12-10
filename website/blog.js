@@ -949,8 +949,47 @@ function quizRender() {
       <button class="qz-restart" type="button">🎯 다시 하기 (새 10문제)</button> <a class="small" href="#/mistakes">오늘의 실수 »</a>`;
     return;
   }
-  box.innerHTML = quizCard(list[QZ.i], QZ.i, list.length) +
-    `<div class="qz-bar"><span style="width:${Math.round((QZ.i / list.length) * 100)}%"></span></div>`;
+  // 📋 dropdown + ◀ ▶ (2026-12-10, same as 단어 카드). Marks: ✔ / ✗ per card, · = not marked yet.
+  const mark = (n) => QZ.phase === "again" ? "↻" : n in QZ.first ? (QZ.first[n] ? "✔" : "✗") : "·";
+  const items = list.map((r, n) => `<li><button type="button" class="cl-go qz-go${n === QZ.i ? " on" : ""}" data-i="${n}"><span class="cl-n">${n + 1}</span> <span class="qz-st">${mark(n)}</span> ${r.blank ? `${esc(r.blank.before)} ___ ${esc(r.blank.after)}` : r.said}${r.top ? ' <span class="small">🔁</span>' : ""}</button></li>`).join("");
+  const wasOpen = !!box.querySelector(".card-list[open]");
+  box.innerHTML = `<details class="card-list qz-list"${wasOpen ? " open" : ""}><summary>📋 전체 목록 ${list.length}개 <span class="small">${Object.keys(QZ.first).length}/${QZ.cards.length} marked · tap to jump</span></summary><ol>${items}</ol></details>
+    <div class="card-nav">
+      <button class="qz-prev" type="button" aria-label="이전"${QZ.i === 0 ? " disabled" : ""}>◀</button>
+      ${quizCard(list[QZ.i], QZ.i, list.length)}
+      <button class="qz-nextcard" type="button" aria-label="다음">${QZ.i >= list.length - 1 ? "끝 ▶" : "▶"}</button>
+    </div>
+    <div class="qz-bar"><span style="width:${Math.round((QZ.i / list.length) * 100)}%"></span></div>
+    <p class="small card-keys">← → 이동 · Space 정답 보기 · 1 몰랐어 · 2 알았어</p>`;
+}
+function quizGo(n) {
+  const list = QZ.phase === "again" ? QZ.again : QZ.cards;
+  if (n < 0) return;
+  if (n >= list.length) {   // past the last card → results (unmarked cards just don't count)
+    QZ.i = list.length;
+  } else QZ.i = n;
+  quizRender();
+}
+function quizMark(ok) {
+  const box = document.getElementById("qz"), ans = box && box.querySelector(".qz-ans");
+  if (!ans || ans.hidden) return;
+  if (QZ.phase === "main") {
+    QZ.first[QZ.i] = ok;
+    const card = QZ.cards[QZ.i];
+    QZ.again = QZ.again.filter((c) => c !== card);
+    if (!ok) QZ.again.push(card);
+  }
+  quizGo(QZ.i + 1);
+}
+function quizKey(e) {
+  if (!document.getElementById("qz")) return document.removeEventListener("keydown", quizKey);
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const box = document.getElementById("qz");
+  if (e.key === "ArrowRight") { e.preventDefault(); quizGo(QZ.i + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); quizGo(QZ.i - 1); }
+  else if (e.key === " ") { const b = box.querySelector(".qz-show:not([hidden])"); if (b) { e.preventDefault(); b.click(); } }
+  else if (e.key === "1") quizMark(false);
+  else if (e.key === "2") quizMark(true);
 }
 function quizStart() {
   QZ.cards = quizPool(); QZ.i = 0; QZ.first = {}; QZ.again = []; QZ.phase = "main";
@@ -964,7 +1003,19 @@ function viewQuiz() {
         <div class="box-title">▼ 🎯 실수 퀴즈 · 최근 7일 <a class="title-link" href="#/mistakes">오늘의 실수 »</a></div>
         <div class="box-body"><div id="qz"></div></div>
       </div>`,
-    after: quizStart,
+    after() {
+      quizStart();
+      document.removeEventListener("keydown", quizKey);
+      document.addEventListener("keydown", quizKey);
+      const box = document.getElementById("qz");
+      let x0 = null;
+      box.addEventListener("touchstart", (e) => { if (e.target.closest(".qz-card")) x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) quizGo(QZ.i + (dx < 0 ? 1 : -1));
+      });
+    },
   };
 }
 
@@ -1701,10 +1752,11 @@ document.addEventListener("click", (e) => {
       return;
     }
     const ok = t.closest(".qz-ok"), no = t.closest(".qz-no");
-    if (ok || no) {
-      if (QZ.phase === "main") { QZ.first[QZ.i] = !!ok; if (no) QZ.again.push(QZ.cards[QZ.i]); }
-      QZ.i += 1; quizRender(); return;
-    }
+    if (ok || no) { quizMark(!!ok); return; }
+    if (t.closest(".qz-prev")) { quizGo(QZ.i - 1); return; }
+    if (t.closest(".qz-nextcard")) { quizGo(QZ.i + 1); return; }
+    const go = t.closest(".qz-go");
+    if (go) { quizGo(+go.dataset.i); return; }
     if (t.closest(".qz-next")) { quizRender(); return; }
     if (t.closest(".qz-restart")) { quizStart(); return; }
   }
