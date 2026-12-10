@@ -26,7 +26,8 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 - [어순] N하다 + 안: 안 운전하려고 해요 → 운전 안 하려고 해요 (2026-11-22), 운동을 별로 안 운동하거든요 → 운동을 별로 안 하거든요 (2026-11-25 weekly)
 - [어휘] 늘 for 'lately / since then': 요즘 유산소 운동을 늘 해요 → 자주 (2026-11-20), 늘 약을 먹어요 → 그때부터 계속 약을 먹고 있어요 (2026-11-22) (늘 = a long habit)
 
-- [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05)
+- [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05) · 2026-12-09 lesson review: 남해에서 빵집이 유명하다던데 → 남해에 있는 빵집이 · right 2026-12-09 (독일 마을에 있는 숙소)
+- [어휘] Native numbers + counters: 알람 2개 → 알람을 두 개 (2026-12-01 homework), 커피 1잔 → 한 잔 (2026-12-03), 2026-12-09 lesson review: 알람 2개를 맞춰 놜걸 → 알람을 두 개 맞춰 놓을걸 · right 2026-12-08 homework (알람 두 개)
 
 ## Practice mistakes
 
@@ -41,7 +42,7 @@ Mistakes corrected in sessions. Each session's warm-up picks from here (lowest c
 - [어휘] 집에서 게임에 도전하고 있어요 → 게임을 했어요 (도전하다 = take on something new or hard) (2026-12-01 weekly) · 0/2
 - [어휘] 피클볼을 안 하기로 했어요 → 피클볼은 안 치기로 했어요 (ball/racket sports = 치다) (2026-12-01 homework) · 1/2 (right 2026-12-08 homework: 피클볼 칠 수 없어요)
 - [어휘] 인기가 많아서 곧 살 것 같더라고요 → 곧 품절될 것 같더라고요 (살 = I'll buy; sells out = 품절되다) (2026-12-06) · 1/2 (right 2026-12-08 weekly: 품절됐나 봐요)
-- [문법] 남해에 있는 빵집이 유명하던데 → 유명하다던데 (heard it → -다던데; -던데 = something you saw yourself) (2026-12-08 weekly) · 0/2
+- [문법] 남해에 있는 빵집이 유명하던데 → 유명하다던데 (heard it → -다던데; -던데 = something you saw yourself) (2026-12-08 weekly) · 1/2 (right 2026-12-09 lesson review: 빵집이 유명하다던데)
 
 ## Lesson mistakes
 
@@ -55,4 +56,4 @@ Mistakes the tutor corrected (from `Homework/`). +1 for each session where it's 
 - [문법] 공부하기 시작하게 됐어요 → 공부를 시작하게 됐어요 (don't stack -기 시작하다 + -게 되다) (L12) · 1/2
 - [문법] 미국 곱창이랑 비교하면 훨씬 맛있어요 → 맛있거든요 (reason for the next sentence → -거든요) (L22) · 1/2 (right 2026-12-01 homework: 감기가 심해졌거든요 as the reason)
 - [어휘] 글램핑을 하면 좋겠는데 이번에는 제 처음이에요 → 항상 가고 싶었는데 이번에 처음 가요 (first time = 처음 가요, not 제 처음이에요) (L22) · 0/2
-- [어휘] 지금도 잠을 더 잔들 → 지금 잠을 더 잔들 (지금도 = still, the same thing going on) (L22) · 0/2
+- [어휘] 지금도 잠을 더 잔들 → 지금 잠을 더 잔들 (지금도 = still, the same thing going on) (L22) · 1/2 (right 2026-12-09 lesson review: 지금은 약간 나른한 것 같아요)

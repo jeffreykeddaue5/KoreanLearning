@@ -21,6 +21,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 | 2026-12-07 | P5 · P6 |
 | 2026-12-08 | P3 · P6 |
 | 2026-12-09 | P3 · P2 |
+| 2026-12-10 | P3 · P2 |
 
 ## Bank
 
@@ -79,6 +80,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-06 · P6 ✔ no hint on a card (Q8) but still 1 free-speech use (podcast v1) → not solid; tomorrow P5 · P6 as planned (P5 came out right with no hint in Q1 T2 → good for v2's story surprise). P4 ✔ with the frame.
 - 12-07 · P5 solid in free speech (memo 12-06 + podcast v2, no hint) → keep it in the podcast, no repeat needed. P6 in podcast v2 but without 미리 (💡) → not solid; tomorrow P3 · P6 as planned (v3 adds 원래는 ~었었거든요 + 미리미리). P4 → owned 12-07 (no hint 12-05, 12-06, 12-07).
 - 12-08 · P6 → owned (no hint 12-06 Q8, 12-07 podcast v2, 12-08 weekly 6 + homework 1, 3). P3 ✔ no hint twice in the test (weekly 4, homework 4) but not yet in free speech → tomorrow P3 · P2 (P6 owned, swapped out); try P3 in podcast v4.
+- 12-09 · lesson review: neither P3 nor P2 fit the items naturally (no uses, no evidence) → P3 still not in free speech; tomorrow P3 · P2 again (lesson-intake may replace it with the new week's plan). Try P3 in podcast v4 tonight.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.

@@ -14,6 +14,7 @@ One line per week, newest first, written by the weekly check.
 
 One line per session, newest first. Keep the last 15 lines; older lines move to `archive.md`.
 
+- 2026-12-09 · lesson review (no lesson last week: focus list + L22) · 6 items, 3/6 first try · avg 0:38 · strong: 남해에 있는 빵집이 유명하다던데 (-다던데 fixed), 지금은 (L22 ✔), 아늑하다 · fix: 오늘 → 그날, 알람을 두 개 맞춰 놓을걸, -는 바람에 not used
 - 2026-12-06 · weekend (GUI, conversation mode; stopped at Q7, 2/4 threads) · Q1 주말, Q8 크리스마스 선물 (new) · avg 0:39/turn (talk 1:38, 2:16; last 0:34/turn) · start 10s/2s/1s, 7s/1s/4s · patterns P4 1 (frame), P6 1 (no hint), P5 1 (no hint) · strong: 원래는 하루 종일 쇼핑하기로 했는데…, 많을 거라고 생각했는데 별로 없는 거예요!, 다섯 시간이나 걸었더니 다리가 뻐근하더라고요, 미리미리 선물을 사 뒀어요 · fix: 곧 품절될 것 같더라고요, 한산했어요 · no react / ask-back yet
 - 2026-12-05 · review (Fri catch-up, GUI, conversation mode; stopped at 2/3 threads + Q7 unanswered) · Q2, Q4 as 3-turn threads (incl. 1 statement turn) · avg 0:34/turn (talk 1:29, 1:55; last 1:12/answer) · start 32s+/12s/1s, 10s/2s/16s (goal ≤5 s) · patterns P6 2/2 (frame) · strong: 알람이 안 울리는 바람에, '미리 맞춰 놓을걸' 하고 생각했어요, 많이 마셨더니 어지럽더라고요, 다섯 잔이나요? 어쩐지… (game misses 마시다 + 생각했어요 fixed) · fix: 늦게 갔어요 (past), 두 개 ×3, ask back
 - 2026-12-05 · review (Fri catch-up, GUI; stopped at 1/6) · Q3 (first time) · avg 1:38 (last 1:12; frame, starter) · patterns P6 1/1 (frame) · strong: 미리 예약해 뒀어요 · fix: 남해에 있는 독일 식당 (recurring 는), -다던데 flows on, 예약
@@ -28,4 +29,3 @@ One line per session, newest first. Keep the last 15 lines; older lines move to 
 - 2026-11-21 · practice-mistakes · drill 10/10 + 2 redos · strong: 맛있어 보이길래 (L21, no hint), 배터리가 다 돼서, 아무도 없더라고요 (0:10), 갈걸 그랬어요, redo 일어나려고 해요 (0:07) · fix: 꺼지다 / 열리다 (2×), 웬만하면 + -려고 해요, 지나가다가, 먹으러 갈걸
 - 2026-11-20 · practice-mistakes · drill (stopped at 1/10) · strong: 그 중국집은 짜장면이 너무 맛있어서 · fix: —
 - 2026-11-20 · review #61, #62 (stopped at 6/8 + warm-up) · week set Q8, Q9, Q4, Q2, Q1, Q5 · warm-up: react · avg 0:44 (last 1:02; warm-ups 0:44) · strong: Q9 in 0:07, 미국 곱창도 먹을 만해요 (0:29, no hint), 가기로 했어요 (0:20, no hint), 동호회에 가입했어요, 따라 하기로 했어요 · fix: 실력이 늘고 싶어요 → 늘리고 싶어요, 요즘 + 늘 → 자주, 운동장 → 수영장, 솜씨 (person, not country), -았겠어요 for 맞장구
-- 2026-11-19 · new #61, #62 (+ #36) · week set Q1–Q7 (first time) · warm-up: ask · avg 1:02 (warm-ups 0:48) · strong: 보기로 했어요, 완전 볼만해요 in 0:25, 3D 모델링에 도전하기로 했어요, 맛있어 보이길래 (L21 fix) · fix: -다면서요 to the teller, food = 맛있다 (실력), 빠졌어요, 2000년대 초반
