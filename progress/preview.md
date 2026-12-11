@@ -4,6 +4,30 @@ Written at the end of every korean-mentor run for the **next GUI grammar session
 
 Format: `## YYYY-MM-DD · kind · rounds` then one `### n · Qid · Korean opener` per round with `about`, `follow-ups`, `think`, `watch`, `word` bullets.
 
+## 2026-12-12 · spot (틀린 그림 찾기) · 3 paragraphs · ~15 min
+- patterns: P9 항상 ___고 싶었는데, ___는 김에 이번에 처음 ___었어요
+
+### 1 · P1 · (paragraph: 해가 빨리 지는 겨울, 퇴근하고 나면)
+- about: Your Thursday story about short winter days, naps after work and feeling drowsy. Mistakes stay hidden until you find them.
+- follow-ups: —
+- think: How does your evening go after work these days?
+- watch: —
+- word: 나른하다
+
+### 2 · P2 · (paragraph: 남해 캠핑, 비)
+- about: The Namhae camping trip and the rain, retold in your voice.
+- follow-ups: —
+- think: What happened right after you pitched the tent?
+- watch: —
+- word: 찜찜하다
+
+### 3 · P3 · (paragraph: 이번 주말 + 드라마)
+- about: Your weekend plan and the drama 하늘만큼 땅만큼.
+- follow-ups: —
+- think: What's the situation in the drama right now?
+- watch: —
+- word: 갈등
+
 ## 2026-12-13 · weekend session · 4 rounds × 3 turns · ~20 min
 - patterns: P9 항상 ___고 싶었는데, ___는 김에 이번에 처음 ___었어요
 
