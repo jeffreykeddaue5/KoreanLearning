@@ -39,20 +39,26 @@ Grammar sessions (new, review, weekend) run as **threads** (session.md → Conve
 
   `time` = total talk time, `result` = ✏️ if any turn is ✏️. `answered_first`: false if any turn buried or skipped the answer. `moves.try`: one natural ask-back line for this topic when they didn't ask back. `[retry Qn]` still works on any turn (label `Qn · retry`).
 
-## prep: redo-day card (Friday, 2026-12-11)
+## spot: 틀린 그림 찾기 (Friday, 2026-12-11)
 
-The first message of a **redo** session (session.md → Redo day), before any prompt. Untimed. The page shows a big **I'm ready** button that sends `ready`. Questions typed there are answered as plain notes, and the card stays up.
+Session kind **spot** (session.md → 틀린 그림 찾기). No timer, no threads, no `prompt` cards. Send one `spot` card per paragraph:
 
 ```gui
-{"type": "prep", "title": "Redo day · Thursday's questions again",
- "rounds": [{"label": "Q3", "ko": "요즘 해가 빨리 지죠? 퇴근하고 나면 보통 뭐 해요?",
-   "best": "퇴근하고 나면 보통 낮잠을 자요. 근데 자고 나면 오히려 더 피곤한 편이에요.",
-   "fixes": [{"said": "배가 빨리 져요", "better": "해가 빨리 져요", "why": "the sun = 해"}]}],
- "note": ""}
+{"type": "spot", "label": "P1 / 3", "title": "Find my mistakes", "context": "Your story from yesterday: the drama",
+ "sentences": ["요즘 보는 드라마 제목은 하늘만큼 땅만큼이에요.", "아들이 가족을 만나고 싶어 했는데 이혼했으니까 못 만났어요.", "…"],
+ "hidden": 2, "hint": [2, 4], "word": "갈등", "gloss": "conflict"}
 ```
 
-- One round per Thursday thread, in the order they'll be asked. `best` = their own answer with every fix applied (not a new model answer). Keep it to 1–3 `fixes` per round.
-- After `ready`, send the first `prompt` as usual (with `intro: true` for the patterns).
+The user clicks sentences (copies them into the box), fixes them and sends `[spot P1 / 3]` (`· used: hint` if they opened it) + lines like `2) 고친 문장`. Answer with:
+
+```gui
+{"type": "spot_result", "label": "P1 / 3", "found": "1/2",
+ "items": [{"n": 2, "said": "이혼했으니까 못 만났어요", "you": "이혼해서 못 만났어요", "better": "지금은 … 이혼해서 못 만나요", "why": "plain cause → -아/어서 ✔, but it's the situation now → present", "result": "✏️"},
+           {"n": 4, "said": "갈등이 너무 슬프고", "you": "", "better": "갈등 때문에 좀 슬프고", "why": "the conflict causes the sadness → 때문에", "result": "missed"}],
+ "fixed": "the whole corrected paragraph", "note": "", "last": false}
+```
+
+`result` ✔ / ✏️ / missed. The page shows `fixed` with 🔊 and a Next button (`ready`); `last: true` on the final paragraph (button: Finish; then send the `summary`). Partial answers or questions: plain one-line notes, the card stays up.
 
 ## prompt: every question
 

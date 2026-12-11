@@ -312,9 +312,15 @@ table.beat td { padding: 3px 14px 3px 0; }
 .moves { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; font-size: 15px; }
 .doneBanner { background: var(--okbg); color: var(--ok); border-radius: 8px; padding: 10px 14px; font-weight: 600; margin-bottom: 10px; }
 
-/* Redo-day prep card (2026-12-11) */
-.prep .head { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
-.prepQ { background: var(--me); border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
-.prepQ .q { font-size: 17px; margin-bottom: 4px; }
-.prepQ .best { font-size: 16px; margin: 2px 0; }
-.prepQ .fix { font-size: 14px; margin: 2px 0; }
+/* 틀린 그림 찾기 (2026-12-11) */
+.spot .head { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.spotP { font-size: 20px; line-height: 1.9; }
+.spotS { cursor: pointer; border-radius: 6px; padding: 1px 2px; }
+.spotS:hover { background: var(--me); }
+.spotS sup { color: var(--dim); font-size: 11px; margin-right: 2px; }
+.spotS.hinted { text-decoration: underline wavy var(--accent); text-underline-offset: 5px; }
+.spotBar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.spotItem { border-left: 3px solid var(--dim); padding: 4px 10px; margin: 6px 0; font-size: 16px; }
+.spotItem.ok { border-color: var(--ok); } .spotItem.half { border-color: var(--accent); } .spotItem.miss { border-color: #c55; }
+.spotItem .why { font-size: 14px; color: var(--dim); }
+.spotFixed { background: var(--me); border-radius: 10px; padding: 8px 12px; margin-top: 10px; font-size: 18px; }

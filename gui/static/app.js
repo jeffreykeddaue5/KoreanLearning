@@ -219,12 +219,15 @@ function onBlock(b, isNew) {
     phase = "feedback";
     drawLive();
     if (isNew && b.reaction) afterPaint(() => play(b.reaction));
-  } else if (b.type === "prep") {             // Friday redo day (2026-12-11): untimed look at yesterday first
-    live.kind = "prep"; live.block = b;
+  } else if (b.type === "spot" || b.type === "spot_result") {   // 틀린 그림 찾기 (Friday, 2026-12-11)
+    live.kind = b.type; live.block = b;
+    if (b.type === "spot") live.spotHint = false;
     stopTimer(true);
-    if (viewing !== null) { savedPhase = "feedback"; drawNav(); return; }
-    phase = "feedback";
+    const ph = b.type === "spot" ? "spot" : "feedback";
+    if (viewing !== null) { savedPhase = ph; drawNav(); return; }
+    phase = ph;
     drawLive();
+    if (isNew && b.type === "spot") $("input").value = "";
   } else if (b.type === "summary") {
     live.kind = "summary"; live.block = b;
     if (isNew) saveNotes(b);
@@ -335,9 +338,12 @@ function drawLive() {
       lastKo = b.reaction;
     }
     setCard(feedbackHtml(b, cur.rec, cur.used));
-  } else if (live.kind === "prep") {
-    setPicture("📝", "");
-    setCard(prepHtml(b));
+  } else if (live.kind === "spot") {
+    setPicture("🔍", "");
+    setCard(spotHtml(b));
+  } else if (live.kind === "spot_result") {
+    setPicture("🔍", b.speaker || "");
+    setCard(spotResultHtml(b));
   } else if (live.kind === "summary") {
     setPicture("🎉", "");
     setCard((live.saved ? '<div class="doneBanner">✔ All done · saved, website updated · today\'s mistakes below</div>' : '<p class="dim typing">saving</p>') +
@@ -479,16 +485,28 @@ function drawBubble(text) {
   $("bubble").hidden = false;
 }
 
-// Redo-day prep card (asked 2026-12-11): untimed, before the first prompt. Yesterday's questions,
-// the user's best (fixed) answer and the fixes; no timer runs until "I'm ready".
-function prepHtml(b) {
-  const rs = (b.rounds || []).map((r) => `<div class="prepQ">
-      <div class="q"><b>${esc(r.label || "")}</b> ${esc(r.ko || "")} ${r.ko ? speakerBtn(r.ko, "Hear the question") : ""}</div>
-      ${r.best ? `<div class="best">✔ ${esc(r.best)} ${speakerBtn(r.best, "Hear it")}</div>` : ""}
-      ${(r.fixes || []).map((f) => `<div class="fix"><s>${esc(f.said || "")}</s> → <b>${esc(f.better || "")}</b> <span class="dim">${esc(f.why || "")}</span></div>`).join("")}
-    </div>`).join("");
-  return `<div class="prep"><div class="head">${esc(b.title || "Prep · yesterday's questions")}</div>
-    <p class="dim">No timer. Read each one, say the ✔ answer out loud once, then press I'm ready.</p>${rs}
+// 틀린 그림 찾기 (asked 2026-12-11): a short paragraph in the user's voice with `hidden` of their own
+// mistakes planted. Click a sentence to copy it into the box, fix it, send. Untimed; the hint
+// (free) underlines the sentences that hold a mistake.
+function spotHtml(b) {
+  const hint = new Set(live.spotHint ? (b.hint || []) : []);
+  const ss = (b.sentences || []).map((x, i) => `<span class="spotS${hint.has(i + 1) ? " hinted" : ""}" data-pick="${i + 1}" title="Click to fix this sentence"><sup>${i + 1}</sup>${esc(x)}</span>`).join(" ");
+  return `<div class="spot"><div class="head">${esc(b.label || "")} · ${esc(b.title || "Find my mistakes")}</div>
+    ${b.context ? `<p class="dim">${esc(b.context)}</p>` : ""}
+    <p class="spotP">${ss}</p>
+    <div class="spotBar"><span>🔍 <b>${esc(String(b.hidden || "?"))}</b> hidden</span>
+      <button class="trap${live.spotHint ? " on" : ""}" data-spothint="1">${live.spotHint ? "Hide hint" : "Hint: underline them (free)"}</button>
+      ${b.word ? `<span class="sWord"><b>${esc(b.word)}</b> ${esc(b.gloss || "")}</span>` : ""}</div>
+    <p class="dim">Click a sentence to put it in the box, fix it, then send. Several fixes in one message is fine.</p></div>`;
+}
+function spotResultHtml(b) {
+  const mark = { "✔": "ok", "✏️": "half", "missed": "miss", "✘": "miss" };
+  const items = (b.items || []).map((x) => `<div class="spotItem ${mark[x.result] || ""}">
+      <span class="res">${esc(x.result || "")}</span> <s>${esc(x.said || "")}</s> → <b>${esc(x.better || "")}</b>
+      ${x.you && x.result !== "✔" ? `<div class="dim">you: ${esc(x.you)}</div>` : ""}
+      <div class="why">${esc(x.why || "")}</div></div>`).join("");
+  return `<div class="spot"><div class="head">${esc(b.label || "")} · found ${esc(b.found || "")}</div>${items}
+    ${b.fixed ? `<div class="spotFixed"><div class="dim">Read it out loud once ${speakerBtn(b.fixed, "Hear the fixed paragraph")}</div><p>${esc(b.fixed)}</p></div>` : ""}
     ${b.note ? `<p class="dim">${esc(b.note)}</p>` : ""}</div>`;
 }
 function summaryHtml(b) {
@@ -718,15 +736,15 @@ function setPicture(scene, speaker) { $("scene").textContent = scene || ""; $("s
 function setPhase(p) {
   phase = p;
   const speaking = p === "speak" || p === "rspeak";
-  $("doneLabel").textContent = p === "feedback" && live.kind === "prep" ? "I'm ready" : { feedback: "Next question", rfeedback: "Back to live" }[p] || "Done speaking";
+  $("doneLabel").textContent = p === "feedback" && live.kind === "spot_result" ? (live.block.last ? "Finish" : "Next paragraph") : { feedback: "Next question", rfeedback: "Back to live" }[p] || "Done speaking";
   $("done").hidden = !["speak", "rspeak", "feedback", "rfeedback"].includes(p);
   $("rec").hidden = !canRecord();
   $("typeInstead").hidden = !speaking || typeOpen;
   $("actions").hidden = $("done").hidden && $("rec").hidden;
-  const typing = ["type", "rtype", "feedback", "rfeedback", "summary"].includes(p) || (speaking && typeOpen);
+  const typing = ["type", "rtype", "feedback", "rfeedback", "summary", "spot"].includes(p) || (speaking && typeOpen);
   $("typing").hidden = !typing;
   const fb = p === "feedback" || p === "rfeedback";
-  $("inputLabel").textContent = fb ? "Ask about the fix" : p === "summary" ? "Message" : "Your answer";
+  $("inputLabel").textContent = fb ? "Ask about the fix" : p === "summary" ? "Message" : p === "spot" ? "Your fixes" : "Your answer";
   $("input").placeholder = fb ? "Question about the fix? (empty Enter = " + (p === "feedback" ? "next)" : "back)")
     : p === "type" || p === "rtype" ? "Now type what you said · Enter = send" : "대답 · Enter = send · Shift+Enter = new line";
   if (typing && !fb) $("input").focus();
@@ -868,6 +886,7 @@ async function send(text) {
   // `· used: frame, trap, text` = the hints opened and whether the Korean was shown (gui-mode.md).
   const used = usedTag(retrying ? retry.used : (turns[turns.length - 1] || {}).used);
   if (control) { /* sent as is */ }
+  else if (phase === "spot") text = `[spot ${live.block.label || ""}]${live.spotHint ? " · used: hint" : ""}\n${text}`;
   else if (phase === "type" || phase === "rtype") text = `⏱ ${elapsed} spoken${startTag()}${used}\n${text}`;
   else if ((phase === "speak" || phase === "rspeak") && timer.start && !/^[a-zA-Z]/.test(text)) {
     const t = fmtAnswer(seconds());
@@ -882,7 +901,7 @@ async function send(text) {
   if (!r.ok) { addHistory("error", "Session is not running."); return; }
   $("input").value = "";
   if (retrying && text !== "그만") { phase = "rwait"; drawTurn(retry.i); updateBar(); }
-  else if (phase === "type" || phase === "speak") setPhase("wait");
+  else if (phase === "type" || phase === "speak" || phase === "spot") setPhase("wait");
 }
 
 // Done speaking: stop the clock and the recording locally (no Claude call), then type it.
@@ -1015,6 +1034,15 @@ document.addEventListener("click", (e) => {
   if (h) return toggleHint(h.dataset.hint);
   const say = e.target.closest("[data-say]");
   if (say) return play(say.dataset.say);
+  if (e.target.closest("[data-spothint]")) { live.spotHint = !live.spotHint; return drawLive(); }
+  const pk = e.target.closest("[data-pick]");
+  if (pk && phase === "spot") {
+    const n = Number(pk.dataset.pick), line = `${n}) ${live.block.sentences[n - 1]}`;
+    const inp = $("input");
+    inp.value = (inp.value.trim() ? inp.value.replace(/\s*$/, "\n") : "") + line;
+    inp.focus();
+    return;
+  }
   const r = e.target.closest("[data-rec]");
   if (r) return playUrl(r.dataset.rec);
   const fl = e.target.closest("[data-filter]");
