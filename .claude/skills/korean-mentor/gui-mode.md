@@ -39,6 +39,21 @@ Grammar sessions (new, review, weekend) run as **threads** (session.md → Conve
 
   `time` = total talk time, `result` = ✏️ if any turn is ✏️. `answered_first`: false if any turn buried or skipped the answer. `moves.try`: one natural ask-back line for this topic when they didn't ask back. `[retry Qn]` still works on any turn (label `Qn · retry`).
 
+## prep: redo-day card (Friday, 2026-12-11)
+
+The first message of a **redo** session (session.md → Redo day), before any prompt. Untimed. The page shows a big **I'm ready** button that sends `ready`. Questions typed there are answered as plain notes, and the card stays up.
+
+```gui
+{"type": "prep", "title": "Redo day · Thursday's questions again",
+ "rounds": [{"label": "Q3", "ko": "요즘 해가 빨리 지죠? 퇴근하고 나면 보통 뭐 해요?",
+   "best": "퇴근하고 나면 보통 낮잠을 자요. 근데 자고 나면 오히려 더 피곤한 편이에요.",
+   "fixes": [{"said": "배가 빨리 져요", "better": "해가 빨리 져요", "why": "the sun = 해"}]}],
+ "note": ""}
+```
+
+- One round per Thursday thread, in the order they'll be asked. `best` = their own answer with every fix applied (not a new model answer). Keep it to 1–3 `fixes` per round.
+- After `ready`, send the first `prompt` as usual (with `intro: true` for the patterns).
+
 ## prompt: every question
 
 ```gui

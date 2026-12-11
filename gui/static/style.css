@@ -311,3 +311,10 @@ table.beat td { padding: 3px 14px 3px 0; }
 .tRes .bad { color: var(--warn); }
 .moves { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; font-size: 15px; }
 .doneBanner { background: var(--okbg); color: var(--ok); border-radius: 8px; padding: 10px 14px; font-weight: 600; margin-bottom: 10px; }
+
+/* Redo-day prep card (2026-12-11) */
+.prep .head { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.prepQ { background: var(--me); border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
+.prepQ .q { font-size: 17px; margin-bottom: 4px; }
+.prepQ .best { font-size: 16px; margin: 2px 0; }
+.prepQ .fix { font-size: 14px; margin: 2px 0; }

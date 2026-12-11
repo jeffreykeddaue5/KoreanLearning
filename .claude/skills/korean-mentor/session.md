@@ -36,8 +36,11 @@ The day's Schedule row says which kind; arguments override it (`/korean-mentor 3
 | Kind | When | Main block | Turns |
 |---|---|---|---|
 | **new** | Thu | intro of the 2 new points, then **this week's question set**, first time | 3 threads × 3 turns |
-| **review** | Fri (and catch-up days) | the week's question set again + 1 rough question from earlier weeks | 4 threads × 3 turns |
+| **redo** | Fri (since 2026-12-11) | **only Thursday's questions again**, same openers in the same order, after an untimed prep card (below) | Thursday's threads (3 × 3) |
+| **review** | catch-up days, Sun extras | the week's question set again + 1 rough question from earlier weeks | 4 threads × 3 turns |
 | **weekend** | Sun | the weekend questions in the past, with follow-ups that build the story (feeds Monday's podcast) | 4 threads × 3 turns |
+
+**Redo day (Friday, asked 2026-12-11):** Friday felt rushed: no time to prep for new questions or look at Thursday's mistakes. So Friday asks nothing new. Before any timed prompt, send one untimed `prep` card (gui-mode.md → **prep**): each of Thursday's openers, the user's best answer with all fixes applied (`best`), and that thread's fixes and 💡 lines (`fixes`), from `progress/daily/<Thu>.md` and the Q history. The user reads it, says each ✔ answer once, then presses I'm ready (`ready`). Then ask Thursday's openers word for word in the same order. Follow-ups may differ a bit, but stay close to Thursday's so the fixed sentences get used. Feedback compares with Thursday: time then → now, fixed or not (`last` = Thursday's turn). No new points are introduced. Due ★ points only go in follow-ups where they fit naturally; otherwise they move to Sunday. Catch-up rules still apply: if there was no Thursday session, Friday is a normal **review**. In the terminal, show the prep as a plain list and wait for `ready`. The preview for Friday (written Thursday night) lists the same openers, plus `watch` = Thursday's main fix.
 
 **Introducing a new point** (kind new, or a point the user hasn't seen): before the timer starts, explain in English in 4–6 lines: meaning, form (one irregular example if relevant), when to use it, how it differs from the closest point they know (the file's **Compare** table). 2 examples with translations. Then one easy prompt with a hint, untimed.
 

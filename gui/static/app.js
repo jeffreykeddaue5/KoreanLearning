@@ -219,6 +219,12 @@ function onBlock(b, isNew) {
     phase = "feedback";
     drawLive();
     if (isNew && b.reaction) afterPaint(() => play(b.reaction));
+  } else if (b.type === "prep") {             // Friday redo day (2026-12-11): untimed look at yesterday first
+    live.kind = "prep"; live.block = b;
+    stopTimer(true);
+    if (viewing !== null) { savedPhase = "feedback"; drawNav(); return; }
+    phase = "feedback";
+    drawLive();
   } else if (b.type === "summary") {
     live.kind = "summary"; live.block = b;
     if (isNew) saveNotes(b);
@@ -329,6 +335,9 @@ function drawLive() {
       lastKo = b.reaction;
     }
     setCard(feedbackHtml(b, cur.rec, cur.used));
+  } else if (live.kind === "prep") {
+    setPicture("📝", "");
+    setCard(prepHtml(b));
   } else if (live.kind === "summary") {
     setPicture("🎉", "");
     setCard((live.saved ? '<div class="doneBanner">✔ All done · saved, website updated · today\'s mistakes below</div>' : '<p class="dim typing">saving</p>') +
@@ -470,6 +479,18 @@ function drawBubble(text) {
   $("bubble").hidden = false;
 }
 
+// Redo-day prep card (asked 2026-12-11): untimed, before the first prompt. Yesterday's questions,
+// the user's best (fixed) answer and the fixes; no timer runs until "I'm ready".
+function prepHtml(b) {
+  const rs = (b.rounds || []).map((r) => `<div class="prepQ">
+      <div class="q"><b>${esc(r.label || "")}</b> ${esc(r.ko || "")} ${r.ko ? speakerBtn(r.ko, "Hear the question") : ""}</div>
+      ${r.best ? `<div class="best">✔ ${esc(r.best)} ${speakerBtn(r.best, "Hear it")}</div>` : ""}
+      ${(r.fixes || []).map((f) => `<div class="fix"><s>${esc(f.said || "")}</s> → <b>${esc(f.better || "")}</b> <span class="dim">${esc(f.why || "")}</span></div>`).join("")}
+    </div>`).join("");
+  return `<div class="prep"><div class="head">${esc(b.title || "Prep · yesterday's questions")}</div>
+    <p class="dim">No timer. Read each one, say the ✔ answer out loud once, then press I'm ready.</p>${rs}
+    ${b.note ? `<p class="dim">${esc(b.note)}</p>` : ""}</div>`;
+}
 function summaryHtml(b) {
   const done = turns.filter((t) => t.prompt && t.feedback);
   const heard = done.filter((t) => !t.used.text).length;
@@ -697,7 +718,7 @@ function setPicture(scene, speaker) { $("scene").textContent = scene || ""; $("s
 function setPhase(p) {
   phase = p;
   const speaking = p === "speak" || p === "rspeak";
-  $("doneLabel").textContent = { feedback: "Next question", rfeedback: "Back to live" }[p] || "Done speaking";
+  $("doneLabel").textContent = p === "feedback" && live.kind === "prep" ? "I'm ready" : { feedback: "Next question", rfeedback: "Back to live" }[p] || "Done speaking";
   $("done").hidden = !["speak", "rspeak", "feedback", "rfeedback"].includes(p);
   $("rec").hidden = !canRecord();
   $("typeInstead").hidden = !speaking || typeOpen;

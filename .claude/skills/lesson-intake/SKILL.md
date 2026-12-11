@@ -83,7 +83,7 @@ Listen + record every day (asked 2026-11-26, for consistency): each day has one 
 | Day | Blocks |
 |---|---|
 | Thu 11-12 | ☐ Anki · ☐ grammar: new #57, #58 🖥️ · ☐ listening: step 1 (pick TTMIK clip, listen with no transcript, %) · ☐ podcast v1: my weekend plans (1–2 min) · ☐ 회화: step 4 (role play, record both roles) |
-| Fri 11-13 | ☐ Anki · ☐ grammar: review 🖥️ · ☐ listening: step 2 (transcript + why I missed it) · ☐ recording: 1-min voice memo (one of this week's questions, out loud) · ☐ 회화: step 5 (make it yours: change 1–2 details, record, type the changed lines) |
+| Fri 11-13 | ☐ Anki · ☐ grammar: redo (Thursday's questions, prep card first) 🖥️ · ☐ listening: step 2 (transcript + why I missed it) · ☐ recording: 1-min voice memo (one of this week's questions, out loud) · ☐ 회화: step 5 (make it yours: change 1–2 details, record, type the changed lines) |
 | Sat 11-14 | optional: ☐ listening: the clip once more, no transcript (5 min) · ☐ recording: 1-min voice memo (오늘 뭐 했어요?) · ☐ Anki · ☐ mistakes drill (5 items) 🖥️ |
 | Sun 11-15 | ☐ Anki · ☐ grammar: weekend session (what I did this weekend) 🖥️ · ☐ listening: step 3 (speech patterns to borrow) · ☐ recording: 1-min voice memo (주말에 뭐 했어요? → feeds podcast v2) |
 | Mon 11-16 | ☐ Anki · ☐ listening: step 4 (shadowing) · ☐ podcast v2: link my weekend answers into one story, record, mark 1–2 unsure lines · ☐ 회화: step 1 (new conversation; shadow, record one take) |
