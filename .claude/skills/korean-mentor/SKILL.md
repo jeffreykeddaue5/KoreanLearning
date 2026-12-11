@@ -49,6 +49,7 @@ Next: grammar (~30 min). Go?
 |---|---|
 | point numbers or names (`35-44`, `3 17`, `-길래`) | a grammar session on those points |
 | `review` | a review grammar session (due points only) |
+| `redo` | a redo-day grammar session (session.md → Redo day): prep card, then the last `new` session's questions again |
 | `listening` | the listening skill's next step |
 | `check` / `weekly` | the weekly check |
 | `lesson-review` / `lesson` | the lesson review block |
