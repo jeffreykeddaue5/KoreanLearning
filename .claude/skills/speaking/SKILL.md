@@ -17,7 +17,7 @@ A short warm-up episode, **1–2 minutes**, about what the user plans to do this
 
 Read the newest plan in `weeks/` (new grammar, the **Podcast** section with the patterns from listening step 3), `progress/questions.md` (this week's set), `Speaking/log.md` (last lengths), `progress/mistakes.md` (Recurring), and `python3 -I .claude/skills/_shared/anki.py trouble`.
 
-**Built from the user's answers (2026-11-18):** the podcast isn't a fresh story. Take the user's latest (fixed) answers to this week's weekend questions, in their past version from Sunday's weekend session, plus any other set answers that fit the story, and put them in story order as the **Outline**: one keyword line per part, each with the user's own best sentence. The user has already said these 2–3 times; v2 links them into one story and adds the borrowed patterns as glue (and, where it fits, what changed from Thursday's plans). If the weekend questions weren't answered (missed session), fall back to the topic-only setup.
+**Built from the user's answers (2026-11-18):** the podcast isn't a fresh story. Take the user's latest (fixed) answers to this week's weekend questions, in their past version from Sunday's 4-3-2 (its `fixed` story, in `progress/daily/<Sun>.md`; older weeks: the Sunday weekend session), plus any other set answers that fit the story, and put them in story order as the **Outline**: one keyword line per part, each with the user's own best sentence. The user has already said these 2–3 times; v2 links them into one story and adds the borrowed patterns as glue (and, where it fits, what changed from Thursday's plans). If the weekend questions weren't answered (missed session), fall back to the topic-only setup.
 
 Show:
 

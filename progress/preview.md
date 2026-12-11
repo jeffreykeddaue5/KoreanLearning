@@ -28,36 +28,15 @@ Format: `## YYYY-MM-DD · kind · rounds` then one `### n · Qid · Korean opene
 - watch: —
 - word: 갈등
 
-## 2026-12-13 · weekend session · 4 rounds × 3 turns · ~20 min
+## 2026-12-13 · 4-3-2 retell · 3 takes (2:00 → 1:30 → 1:00) · ~10 min
 - patterns: P9 항상 ___고 싶었는데, ___는 김에 이번에 처음 ___었어요
 
-### 1 · Q1 · 주말에 뭐 했어요?
-- about: What you did this weekend (the plan was dramas at home). It's past now, so everything in the past tense.
-- follow-ups: did you stay home as planned → why / why not → how it felt
-- think: one thing that went as planned and one that didn't
-- watch: past tense for the weekend; 북적였어요 (ㅜ)
-- word: 뒹굴뒹굴하다 — laze around
-
-### 2 · Q2 · 그 드라마 주말에 더 봤어요? 지금은 무슨 상황이에요?
-- about: The drama (하늘만큼 땅만큼): what happened in the episodes you watched, and the situation now.
-- follow-ups: what happened → who you feel for → what you think comes next
-- think: the situation now in two short present-tense sentences
-- watch: 지금은 … 만나고 싶어하는데, 부모님이 이혼해서 못 만나요 (now → present; plain cause → -아/어서)
-- word: 숨기다 — hide, keep secret
-
-### 3 · Q5 · 크리스마스 선물은 이제 다 샀어요?
-- about: The eight gifts that were left on Friday: did you buy more this weekend?
-- follow-ups: what you bought → where (online? store?) → how many are still left
-- think: how many you bought, and how you feel about what's left
-- watch: native numbers (여덟 개, 두 개); 마음이 좀 무거워요 / 홀가분해요
-- word: 홀가분하다 — feel relieved, light
-
-### 4 · friend · 저 이번 주말에 처음으로 김장을 해 봤어요!
-- about: 💬 Your friend shares something (making kimchi for the first time): react, then ask back.
-- follow-ups: your reaction → you ask them something → they ask about your weekend
-- think: one reaction (진짜요? / 힘들지 않았어요?) and one question to ask back
-- watch: start with 아, 진짜요?, end with a question
-- word: 힘들다 — hard, tiring
+### 1 · 4-3-2 · 주말에 뭐 했어요?
+- about: Your whole weekend as one story, told three times, shorter each time. Past tense throughout.
+- follow-ups: —
+- think: Saturday, Sunday, and one thing that went differently than you planned.
+- watch: —
+- word: 결국
 
 ## 2026-12-11 · review · 4 rounds × 3 turns · ~25 min
 - patterns: P7 ___고 나니까 ___더라고요

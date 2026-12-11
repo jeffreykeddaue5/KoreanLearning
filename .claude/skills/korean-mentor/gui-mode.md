@@ -60,6 +60,25 @@ The user clicks sentences (copies them into the box), fixes them and sends `[spo
 
 `result` ✔ / ✏️ / missed. The page shows `fixed` with 🔊 and a Next button (`ready`); `last: true` on the final paragraph (button: Finish; then send the `summary`). Partial answers or questions: plain one-line notes, the card stays up.
 
+## retell: 4-3-2 (Sunday, 2026-12-11)
+
+Session kind **retell** (session.md → 4-3-2 retell). Send one card; the page runs the three takes itself (countdown from each length, recording on, take ends at 0 or on Done), then asks for a rough transcript of the last take.
+
+```gui
+{"type": "retell", "title": "주말 이야기", "ko": "주말에 뭐 했어요?", "context": "Saturday, Sunday, and one thing that didn't go as planned.",
+ "takes": [120, 90, 60], "word": "결국", "gloss": "in the end"}
+```
+
+The user sends `[retell] takes 2:00/2:00 1:27/1:30 0:58/1:00` + newline + the take-3 text. Answer with:
+
+```gui
+{"type": "retell_result", "label": "주말 이야기", "flow": "Take 1 used the full 2:00; take 3 fit in 0:58 and kept all three parts.",
+ "fixes": [{"said": "…", "better": "…", "why": "…"}], "natural": [{"said": "…", "better": "…", "why": "…"}],
+ "fixed": "their take-3 story with the fixes applied", "note": ""}
+```
+
+The page shows it with the three takes to play back and a Finish button (`ready`); then send the `summary`.
+
 ## prompt: every question
 
 ```gui

@@ -38,7 +38,8 @@ The day's Schedule row says which kind; arguments override it (`/korean-mentor 3
 | **new** | Thu | intro of the 2 new points, then **this week's question set**, first time | 3 threads × 3 turns |
 | **spot** (틀린 그림 찾기) | Fri (since 2026-12-11) | find-my-mistakes paragraphs built from Thursday's session (below); untimed, no question threads | one paragraph per Thursday thread (~3) |
 | **review** | catch-up days, Sun extras | the week's question set again + 1 rough question from earlier weeks | 4 threads × 3 turns |
-| **weekend** | Sun | the weekend questions in the past, with follow-ups that build the story (feeds Monday's podcast) | 4 threads × 3 turns |
+| **retell** (4-3-2) | Sun (since 2026-12-13) | the weekend story told 3 times, shorter each time: 2:00 → 1:30 → 1:00, recorded; feedback only at the end (below) | 3 takes |
+| **weekend** | on request / older plans | the weekend questions in the past, with follow-ups that build the story | 4 threads × 3 turns |
 
 **틀린 그림 찾기 (Friday, asked 2026-12-11; replaced the prep-card redo idea the same day):** Friday felt rushed: new questions the day after Thursday, and no time to look at the mistakes. A card that showed the fixes up front felt like information shoved in the user's face, so the user finds the mistakes instead. It's untimed and has no question threads.
 - **Build (silently, at setup):** one short paragraph per Thursday thread (`progress/daily/<Thu>.md` + Thursday's Q history lines), written **in the user's voice** about the same story (their real answers, first person, 3–5 sentences). Plant **1–2 of their real Thursday mistakes** per paragraph, word for word as they said them (✏️ fixes first; 💡 lines only if there aren't enough). Every other sentence is correct and natural, built on what they got right. Never plant mistakes they didn't make. Total 4–6 hidden. If Thursday had fewer threads, use the newest open Practice / Recurring mistakes on the same theme. With no Thursday session at all, use the newest `progress/daily/` day.
@@ -156,7 +157,16 @@ Ready? Send anything for Q3.
 - A mistake the tutor already corrected: say so with the tutor's wording `(same as L14: …)`. The tutor comes first; if you think a tutor correction is wrong, add it to **To verify** in `progress/notes.md` instead of contradicting it.
 - Nuance-dependent fixes: `(⚠ nuance, worth checking with your tutor)` + **To verify**. Never present a guess as a rule.
 
-## Weekend session (Sun)
+## 4-3-2 retell (Sun, asked 2026-12-11)
+
+Replaces the Sunday weekend session **and** the Sunday 1-min memo. One job: tell **what you did this weekend** three times, each take shorter (default 2:00 → 1:30 → 1:00), so by Monday's podcast v2 the story has been told three times and gets smoother each time. A known fluency technique: same content, less time → faster, fewer pauses, the key points only.
+- **One card** (gui-mode.md → retell): `ko` = 주말에 뭐 했어요?, `context` = one English line (what to cover: e.g. "Saturday, Sunday, one thing that went differently than planned"), one Anki word. **No outline, no frames, no model sentences** (the user tells it from memory; no info before the session). The page runs all three takes on its own (countdown, recording, a take ends at 0), so you send nothing between takes.
+- **After take 3** the user types roughly what they said in the last take: `[retell] takes 2:00/2:00 1:27/1:30 0:58/1:00` + the text. Judge it (Claude, never string matching) and send `retell_result`: `flow` (one English line on how the takes went from the times: e.g. "Take 1 used the full 2:00, take 3 finished in 0:58: you kept the key points."), 2–3 `fixes` (✏️ only the important ones), up to 2 `natural` (💡), and `fixed` = their take-3 story with the fixes applied, in story order. Then the usual `summary` after `ready`.
+- **Logging:** every fix and 💡 → `progress/daily/` (Block `4-3-2`, plus a 🗒️ 전체 문장 row: their take-3 text → fixed); mistakes.md and grammar levels as in normal sessions (a point used right without a hint → +1 No-hint; levels don't move). History line under the set's weekend question in questions.md: `- 12-13 · 4-3-2 · takes 2:00 1:27 0:58 · …`.
+- **For podcast v2:** the `fixed` story is the start of Monday's Outline (speaking skill: it uses the Sunday answers).
+- Missed on Sunday → do it Monday before podcast v2 (it replaces nothing else).
+
+## Weekend session (on request; Sundays before 2026-12-13)
 
 One focused job (asked 2026-11-24: focused, not stuffed): **tell what you did this weekend**, because these answers become Monday's podcast v2. Normal length, same timer and feedback, **8 turns** after the warm-up.
 

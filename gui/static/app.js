@@ -219,6 +219,19 @@ function onBlock(b, isNew) {
     phase = "feedback";
     drawLive();
     if (isNew && b.reaction) afterPaint(() => play(b.reaction));
+  } else if (b.type === "retell") {           // 4-3-2 (Sunday, 2026-12-11): three takes, run by the page
+    live.kind = "retell"; live.block = b;
+    if (!live.retell || live.retell.key !== JSON.stringify(b)) live.retell = { key: JSON.stringify(b), take: 0, urls: [], times: [], running: false };
+    stopTimer(true);
+    if (viewing !== null) { savedPhase = "retell"; drawNav(); return; }
+    phase = "retell";
+    drawLive();
+  } else if (b.type === "retell_result") {
+    live.rtBlock = live.kind === "retell" ? live.block : live.rtBlock;
+    live.kind = "retell_result"; live.block = b;
+    if (viewing !== null) { savedPhase = "feedback"; drawNav(); return; }
+    phase = "feedback";
+    drawLive();
   } else if (b.type === "spot" || b.type === "spot_result") {   // 틀린 그림 찾기 (Friday, 2026-12-11)
     live.kind = b.type; live.block = b;
     if (b.type === "spot") live.spotHint = false;
@@ -338,6 +351,12 @@ function drawLive() {
       lastKo = b.reaction;
     }
     setCard(feedbackHtml(b, cur.rec, cur.used));
+  } else if (live.kind === "retell") {
+    setPicture("🎙", "");
+    setCard(retellHtml(b));
+  } else if (live.kind === "retell_result") {
+    setPicture("🎙", "");
+    setCard(retellResultHtml(b));
   } else if (live.kind === "spot") {
     setPicture("🔍", "");
     setCard(spotHtml(b));
@@ -498,6 +517,64 @@ function spotHtml(b) {
       <button class="trap${live.spotHint ? " on" : ""}" data-spothint="1">${live.spotHint ? "Hide hint" : "Hint: underline them (free)"}</button>
       ${b.word ? `<span class="sWord"><b>${esc(b.word)}</b> ${esc(b.gloss || "")}</span>` : ""}</div>
     <p class="dim">Click a sentence to put it in the box, fix it, then send. Several fixes in one message is fine.</p></div>`;
+}
+// 4-3-2 (asked 2026-12-11): the same story three times, shorter each time (default 2:00, 1:30, 1:00).
+// Each take is recorded; the clock counts down and the take ends at 0. No feedback until the end.
+const retellTakes = (b) => b.takes && b.takes.length ? b.takes : [120, 90, 60];
+function retellTakesHtml(b) {
+  const R = live.retell || { urls: [], times: [] };
+  return `<div class="rtTakes">${retellTakes(b).map((t, i) => `<div class="rtTake${i === R.take && R.running ? " now" : ""}">
+      <b>Take ${i + 1}</b> · ${fmt(t)}${R.times[i] != null ? ` · ${R.times[i] >= t ? "full" : fmt(R.times[i])}` : ""}
+      ${R.urls[i] ? recBtn(R.urls[i]) : ""}</div>`).join("")}</div>`;
+}
+function retellHtml(b) {
+  const R = live.retell, ts = retellTakes(b), n = R.take;
+  const left = R.running ? Math.max(0, ts[n] - Math.floor((Date.now() - R.startedAt) / 1000)) : null;
+  const main = R.running
+    ? `<div class="rtClock" id="rtClock">${fmt(left)}</div><button class="rtBtn" data-retell="stop">Done (end take ${n + 1})</button>`
+    : n < ts.length
+      ? `<button class="rtBtn" data-retell="start">${n ? "Start take " + (n + 1) : "Start take 1"} · ${fmt(ts[n])}</button>
+         <p class="dim">${n ? "Same story, shorter. Keep the key points and drop the extras." : "Tell the whole story. The take ends when the clock hits 0."}</p>`
+      : `<p><b>All three takes done.</b> Type roughly what you said in take ${ts.length} (the shortest), then send.</p>`;
+  return `<div class="rt"><div class="head">4-3-2 · ${esc(b.title || "")}</div>
+    <p class="ko">${esc(b.ko || "")} ${b.ko ? speakerBtn(b.ko, "Hear it") : ""}</p>
+    ${b.context ? `<p class="dim">${esc(b.context)}</p>` : ""}
+    ${b.word ? `<div class="suggest"><span class="sTag">try</span><span class="sWord"><b>${esc(b.word)}</b> ${esc(b.gloss || "")}</span></div>` : ""}
+    ${main}${retellTakesHtml(b)}</div>`;
+}
+let rtTick = null;
+async function retellStart() {
+  const R = live.retell;
+  if (!R || R.running) return;
+  await recStart(`retell-${R.take + 1}`);
+  R.running = true; R.startedAt = Date.now();
+  drawLive();
+  clearInterval(rtTick);
+  rtTick = setInterval(() => {
+    const t = retellTakes(live.block)[R.take], el = $("rtClock"), left = t - Math.floor((Date.now() - R.startedAt) / 1000);
+    if (el) { el.textContent = fmt(Math.max(0, left)); el.className = "rtClock" + (left <= 10 ? " late" : ""); }
+    if (left <= 0) retellStop();
+  }, 250);
+}
+async function retellStop() {
+  const R = live.retell;
+  if (!R || !R.running) return;
+  clearInterval(rtTick);
+  R.running = false;
+  R.times[R.take] = Math.min(retellTakes(live.block)[R.take], Math.round((Date.now() - R.startedAt) / 1000));
+  R.urls[R.take] = await recStop();
+  R.take += 1;
+  setPhase("retell");
+  drawLive();
+}
+function retellResultHtml(b) {
+  const items = (b.fixes || []).map((x) => `<div class="spotItem half"><s>${esc(x.said || "")}</s> → <b>${esc(x.better || "")}</b><div class="why">${esc(x.why || "")}</div></div>`).join("");
+  const nat = (b.natural || []).map((x) => `<div class="spotItem ok">💡 <s>${esc(x.said || "")}</s> → <b>${esc(x.better || "")}</b><div class="why">${esc(x.why || "")}</div></div>`).join("");
+  return `<div class="rt"><div class="head">4-3-2 · ${esc(b.label || "how it went")}</div>
+    ${b.flow ? `<p>${esc(b.flow)}</p>` : ""}${retellTakesHtml(live.rtBlock || b)}
+    ${items}${nat}
+    ${b.fixed ? `<div class="spotFixed"><div class="dim">Your story, fixed ${speakerBtn(b.fixed, "Hear it")}</div><p>${esc(b.fixed)}</p></div>` : ""}
+    ${b.note ? `<p class="dim">${esc(b.note)}</p>` : ""}</div>`;
 }
 function spotResultHtml(b) {
   const mark = { "✔": "ok", "✏️": "half", "missed": "miss", "✘": "miss" };
@@ -736,15 +813,16 @@ function setPicture(scene, speaker) { $("scene").textContent = scene || ""; $("s
 function setPhase(p) {
   phase = p;
   const speaking = p === "speak" || p === "rspeak";
-  $("doneLabel").textContent = p === "feedback" && live.kind === "spot_result" ? (live.block.last ? "Finish" : "Next paragraph") : { feedback: "Next question", rfeedback: "Back to live" }[p] || "Done speaking";
+  $("doneLabel").textContent = p === "feedback" && live.kind === "spot_result" ? (live.block.last ? "Finish" : "Next paragraph") : p === "feedback" && live.kind === "retell_result" ? "Finish" : { feedback: "Next question", rfeedback: "Back to live" }[p] || "Done speaking";
   $("done").hidden = !["speak", "rspeak", "feedback", "rfeedback"].includes(p);
   $("rec").hidden = !canRecord();
   $("typeInstead").hidden = !speaking || typeOpen;
   $("actions").hidden = $("done").hidden && $("rec").hidden;
-  const typing = ["type", "rtype", "feedback", "rfeedback", "summary", "spot"].includes(p) || (speaking && typeOpen);
+  const rtDone = p === "retell" && live.retell && live.block && live.retell.take >= retellTakes(live.block).length;
+  const typing = ["type", "rtype", "feedback", "rfeedback", "summary", "spot"].includes(p) || rtDone || (speaking && typeOpen);
   $("typing").hidden = !typing;
   const fb = p === "feedback" || p === "rfeedback";
-  $("inputLabel").textContent = fb ? "Ask about the fix" : p === "summary" ? "Message" : p === "spot" ? "Your fixes" : "Your answer";
+  $("inputLabel").textContent = fb ? "Ask about the fix" : p === "summary" ? "Message" : p === "spot" ? "Your fixes" : p === "retell" ? "What you said in the last take" : "Your answer";
   $("input").placeholder = fb ? "Question about the fix? (empty Enter = " + (p === "feedback" ? "next)" : "back)")
     : p === "type" || p === "rtype" ? "Now type what you said · Enter = send" : "대답 · Enter = send · Shift+Enter = new line";
   if (typing && !fb) $("input").focus();
@@ -886,6 +964,7 @@ async function send(text) {
   // `· used: frame, trap, text` = the hints opened and whether the Korean was shown (gui-mode.md).
   const used = usedTag(retrying ? retry.used : (turns[turns.length - 1] || {}).used);
   if (control) { /* sent as is */ }
+  else if (phase === "retell") text = `[retell] takes ${retellTakes(live.block).map((t, i) => fmt(live.retell.times[i] || 0) + "/" + fmt(t)).join(" ")}\n${text}`;
   else if (phase === "spot") text = `[spot ${live.block.label || ""}]${live.spotHint ? " · used: hint" : ""}\n${text}`;
   else if (phase === "type" || phase === "rtype") text = `⏱ ${elapsed} spoken${startTag()}${used}\n${text}`;
   else if ((phase === "speak" || phase === "rspeak") && timer.start && !/^[a-zA-Z]/.test(text)) {
@@ -901,7 +980,7 @@ async function send(text) {
   if (!r.ok) { addHistory("error", "Session is not running."); return; }
   $("input").value = "";
   if (retrying && text !== "그만") { phase = "rwait"; drawTurn(retry.i); updateBar(); }
-  else if (phase === "type" || phase === "speak" || phase === "spot") setPhase("wait");
+  else if (phase === "type" || phase === "speak" || phase === "spot" || phase === "retell") setPhase("wait");
 }
 
 // Done speaking: stop the clock and the recording locally (no Claude call), then type it.
@@ -1034,6 +1113,8 @@ document.addEventListener("click", (e) => {
   if (h) return toggleHint(h.dataset.hint);
   const say = e.target.closest("[data-say]");
   if (say) return play(say.dataset.say);
+  const rt = e.target.closest("[data-retell]");
+  if (rt) return rt.dataset.retell === "start" ? retellStart() : retellStop();
   if (e.target.closest("[data-spothint]")) { live.spotHint = !live.spotHint; return drawLive(); }
   const pk = e.target.closest("[data-pick]");
   if (pk && phase === "spot") {

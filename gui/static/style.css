@@ -324,3 +324,11 @@ table.beat td { padding: 3px 14px 3px 0; }
 .spotItem.ok { border-color: var(--ok); } .spotItem.half { border-color: var(--accent); } .spotItem.miss { border-color: #c55; }
 .spotItem .why { font-size: 14px; color: var(--dim); }
 .spotFixed { background: var(--me); border-radius: 10px; padding: 8px 12px; margin-top: 10px; font-size: 18px; }
+/* 4-3-2 (2026-12-11) */
+.rt .head { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.rtClock { font-size: 56px; font-weight: 700; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
+.rtClock.late { color: #c55; }
+.rtBtn { display: block; margin: 10px auto; font-size: 18px; padding: 10px 22px; border-radius: 10px; }
+.rtTakes { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.rtTake { background: var(--me); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.rtTake.now { outline: 2px solid var(--accent); }
