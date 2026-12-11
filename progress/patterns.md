@@ -119,6 +119,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-09 · lesson review: neither P3 nor P2 fit the items naturally (no uses, no evidence) → P3 still not in free speech; tomorrow P3 · P2 again (lesson-intake may replace it with the new week's plan). Try P3 in podcast v4 tonight.
 - 12-09 · podcast v4: no P3 (no -느라고) and no P2 → still no free-speech use; tomorrow stays P3 · P2 unless lesson-intake replaces it.
 - 12-10 · P7 ✔ no hint once on a card (텐트를 치고 나니까 비가 오더라고요, Q4 T1) but nothing in free speech yet → tomorrow P7 as planned. P3 fit only Q1 and wasn't used (no evidence) → stays learning.
+- 12-11 · short GUI review (Q5 thread + Q6 T2): no turn fit P7 (-고 나니까), so no uses, no evidence → P7 not solid yet; it comes back 12-15. Tomorrow P9 as planned (Sat, optional day).
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.

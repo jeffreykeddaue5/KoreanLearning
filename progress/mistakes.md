@@ -8,7 +8,7 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 
 **Exit rule (2026-12-10):** right on **3 different days** after the last wrong one, and no wrong for **14 days** → move the line to `archive.md` (Recurring ✓) with `· ✓ <date>`. Wrong again later → back here with the new date. **Keep lines short:** the description, the last wrong example and the last 3 dated entries; older history goes to `archive.md` (Recurring history).
 
-- [시제] Tense doesn't match the time: past events → past, plans → future, habits and now → present (since 2026-10-08; full history in archive.md) · 2026-12-05: 알람이 안 울리는 바람에 회사에 늦에 와요 (one past morning) → 늦게 갔어요 · right 2026-12-05 (그때 … 하고 생각했어요) · right 2026-12-06 (weekend session: past tense in all 6 turns) · right 2026-12-08 weekly (주말에 … 쇼핑했어요, 쇼핑했더니) · 2026-12-10: 지금 상황은 … 만나고 싶어 했는데 … 못 만났어요 → 지금은 … 싶어하는데 … 못 만나요 (the situation now → present)
+- [시제] Tense doesn't match the time: past events → past, plans → future, habits and now → present (since 2026-10-08; full history in archive.md) · 2026-12-05: 알람이 안 울리는 바람에 회사에 늦에 와요 (one past morning) → 늦게 갔어요 · right 2026-12-05 (그때 … 하고 생각했어요) · right 2026-12-06 (weekend session: past tense in all 6 turns) · right 2026-12-08 weekly (주말에 … 쇼핑했어요, 쇼핑했더니) · 2026-12-10: 지금 상황은 … 만나고 싶어 했는데 … 못 만났어요 → 지금은 … 싶어하는데 … 못 만나요 (the situation now → present) · 2026-12-11: 어렵지 않았어요? → 네, 너무 어려워요 → 어려웠어요 (past question, past answer)
 - [문법] -(으)ㄹ까 봐: adds -서 (걸릴까 봐서, L7; 멀미할까 봐서, 2026-10-17) and drops 못 (갈까 봐, L16; 받을까 봐, 2026-10-17) · right 2026-10-18
 - [문법] Discovery → -아/어 보니까: 확인하다 보니 (2026-10-17), 찾아볼 때 가다 보니 (2026-10-18), 확인해서 품절됐어요 (2026-10-23), 확인하자마자 품절됐어요 (2026-10-26 warm-up) → 확인해 보니까 품절됐더라고요 · right unprompted 2026-10-29
 - [조사] N에 N for a compound noun: 한국에 여행은 → 한국 여행은 (2026-10-17), 일본에 여행은 → 일본 여행은 (2026-10-20 warm-up)
@@ -34,10 +34,10 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 
 Mistakes corrected in sessions. Each session's warm-up picks from here (lowest count, then oldest). +1 when fixed, reset to 0/2 when wrong, delete at 2/2. Same mistake again in a later session → move to Recurring. Max 10 items, drop the oldest.
 
-- [문법] 너무 추워서 … 그래서 피클볼을 칠지도 몰라요 → 안 칠지도 몰라요 (그래서 + a result that follows) (2026-11-28) · 0/2
-- [문법] 메쉬 포테이토 사고 데웠어요 → 매시드 포테이토를 사서 데웠어요 (did something to the same thing, then the next step → -아/어서, not -고) (2026-11-29) · 0/2
 - [어휘] 자막 없이 굉장히 볼 만해요 → 자막 없이 보는 거, 한번 해 볼 만해요 (볼 만하다 = worth watching; worth trying = 해 볼 만하다) (2026-12-01 weekly) · 1/2 (right 2026-12-02 lesson review: 한번 가 볼 만해요)
 - [어휘] 집에서 게임에 도전하고 있어요 → 게임을 했어요 (도전하다 = take on something new or hard) (2026-12-01 weekly) · 0/2
+- [어휘] 생일 파티에 가는 김에 선물 샀어요 → 가는 길에 (on the way = -는 길에; -는 김에 = an extra errand while doing the main one) (2026-12-11) · 0/2
+- [문법] 요즘 취향이 독특해요 → 가족들 취향이 요즘 독특해요 (say whose taste, or it sounds like yours) (2026-12-11) · 0/2
 - [어휘] 피클볼을 안 하기로 했어요 → 피클볼은 안 치기로 했어요 (ball/racket sports = 치다) (2026-12-01 homework) · 1/2 (right 2026-12-08 homework: 피클볼 칠 수 없어요)
 - [어휘] 인기가 많아서 곧 살 것 같더라고요 → 곧 품절될 것 같더라고요 (살 = I'll buy; sells out = 품절되다) (2026-12-06) · 1/2 (right 2026-12-08 weekly: 품절됐나 봐요)
 - [문법] 남해에 있는 빵집이 유명하던데 → 유명하다던데 (heard it → -다던데; -던데 = something you saw yourself) (2026-12-08 weekly) · 1/2 (right 2026-12-09 lesson review: 빵집이 유명하다던데)

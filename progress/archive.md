@@ -56,6 +56,7 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 
 ## Session log (older)
 
+- 2026-11-20 · review #61, #62 (stopped at 6/8 + warm-up) · week set Q8, Q9, Q4, Q2, Q1, Q5 · warm-up: react · avg 0:44 (last 1:02; warm-ups 0:44) · strong: Q9 in 0:07, 미국 곱창도 먹을 만해요 (0:29, no hint), 가기로 했어요 (0:20, no hint), 동호회에 가입했어요, 따라 하기로 했어요 · fix: 실력이 늘고 싶어요 → 늘리고 싶어요, 요즘 + 늘 → 자주, 운동장 → 수영장, 솜씨 (person, not country), -았겠어요 for 맞장구
 - 2026-11-20 · practice-mistakes · drill (stopped at 1/10) · strong: 그 중국집은 짜장면이 너무 맛있어서 · fix: —
 - 2026-11-19 · new #61, #62 (+ #36) · week set Q1–Q7 (first time) · warm-up: ask · avg 1:02 (warm-ups 0:48) · strong: 보기로 했어요, 완전 볼만해요 in 0:25, 3D 모델링에 도전하기로 했어요, 맛있어 보이길래 (L21 fix) · fix: -다면서요 to the teller, food = 맛있다 (실력), 빠졌어요, 2000년대 초반
 - 2026-11-16 · review #59, #60 (stopped at 2/7; Mon review dropped, schedule reworked) · conversation · strong: 결항되는 바람에 숙소를 취소해야 했어요, 치킨 한 마리를 먹어 버렸어요, warm-up 4/4 · fix: 버렸어요 (spelling), 웬만하면 … 안 먹으려고 해요, 한 게 (past) 
@@ -86,6 +87,8 @@ Anki words the user finds hard to use (added with `/hard-words`). Each item is m
 
 ## Practice mistakes (dropped, max 10)
 
+- [문법] 너무 추워서 … 그래서 피클볼을 칠지도 몰라요 → 안 칠지도 몰라요 (그래서 + a result that follows) (2026-11-28) · 0/2 · dropped 2026-12-11
+- [문법] 메쉬 포테이토 사고 데웠어요 → 매시드 포테이토를 사서 데웠어요 (did something to the same thing, then the next step → -아/어서, not -고) (2026-11-29) · 0/2 · dropped 2026-12-11
 - [어휘] 카페에 아무것도 없더라고요 (no people) → 아무도 없더라고요 (people = 아무도) (2026-11-17 weekly) · 1/2 · dropped 2026-11-22
 - [문법] 배가 아프는 바람에 → 배탈이 나는 바람에 / 배가 아파서 (-는 바람에 = verbs only) (2026-11-17 weekly) · 1/2 · dropped 2026-11-22
 - [어휘] 알람이 안 돼서 → 알람이 안 울려서 (an alarm goes off = 울리다) (2026-11-17 homework) · 1/2 · dropped 2026-11-22

@@ -29,7 +29,7 @@ Intermediate. Comfortable with points 1–34, working on 35–62. Builds multi-c
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | -(으)ㄴ 채로 | 1 | 2026-11-10 | 2026-10-22 | 0 | Right with hint (불이 켜진 채로 잤어요) |
 | 2 | -(으)ㄴ/는 걸 보니(까) | 2 | 2026-12-02 | 2026-11-25 | 1 | Weekly ✔ 0:54 (빵이 다 품절된 걸 보니까 …가 봐요); guess after, not a decision |
-| 3 | -는 김에 | 1 | 2026-11-09 | 2026-10-17 | 0 | Right with hint (숙소에 가는 김에) |
+| 3 | -는 김에 | 0 | 2026-12-12 | 2026-12-11 | 0 | ✏️ 12-11 used for 'on the way' (가는 김에 선물 샀어요 → 가는 길에); 김에 = extra errand |
 | 4 | -(으)ㄴ/는 만큼 | 1 | 2026-11-13 | 2026-10-29 | 0 | Form right with hint (많은 만큼); mixed with 어쩐지 in one clause |
 | 5 | -(으)ㄴ/는 반면(에) | 1 | 2026-11-18 | 2026-11-15 | 1 | Unprompted (어른들끼리 말려 보는 반면에) |
 | 6 | -는 법이다 | 0 | 2026-11-16 | 2026-11-15 | 0 | Right with hint (결국 다투는 법이에요) |
