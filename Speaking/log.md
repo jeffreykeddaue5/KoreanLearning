@@ -1,5 +1,6 @@
 # Speaking log
 
+2026-12-12 · memo (Sat, moved from Fri) · 남해에서 비 맞았다면서요? · 0:56 · patterns: P7 ✔, P9 half (no -는 김에) · fixes: 냄해 → 남해, 감기가 → 감기에 · 💡 가 보고 싶었는데, 옷이 비에 젖어서 바로
 2026-12-10 · podcast v1 · 주말 계획 + 드라마 (하늘만큼 땅만큼) · 1:20 · all ✔ (-고 싶어하다, -는걸요, -더라고요) · not yet: 차라리 -느니
 
 2026-12-09 · podcast v4 · 주말에 한 일 + 남은 선물 (no notes) · 3:00 (first time at the aim) · new part: family gifts → online this weekend · ✔ 북적, 사람이 별로 없는 거예요, 여자친구 선물을 미리 사 뒀거든요 · fixes: 품절될 것 같아요 → 품절될 뻔했어요, 2-3주일 남은 것 같아요 → 크리스마스까지 이삼 주 남았어요, 백화점에서 사람을 많을텐데 → 백화점에는 사람이 많을 텐데, 개이나 → 개나 · 차라리 -느니 still not used (💡 spot: last line)

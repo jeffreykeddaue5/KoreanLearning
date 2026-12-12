@@ -120,6 +120,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-09 · podcast v4: no P3 (no -느라고) and no P2 → still no free-speech use; tomorrow stays P3 · P2 unless lesson-intake replaces it.
 - 12-10 · P7 ✔ no hint once on a card (텐트를 치고 나니까 비가 오더라고요, Q4 T1) but nothing in free speech yet → tomorrow P7 as planned. P3 fit only Q1 and wasn't used (no evidence) → stays learning.
 - 12-11 · short GUI review (Q5 thread + Q6 T2): no turn fit P7 (-고 나니까), so no uses, no evidence → P7 not solid yet; it comes back 12-15. Tomorrow P9 as planned (Sat, optional day).
+- 12-12 · P9 first half in free speech (memo, no hint) but no -는 김에 → not solid; tomorrow P9 as planned (Sun 4-3-2). P7 ✔ in free speech (memo) → 1 of 2.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -168,3 +169,5 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-08 · P3 · ✔ · no hint · 한국어를 공부하느라고 가족한테 전화하지 못했어요. (homework 4)
 - 12-08 · P6 · ✔ · no hint · podcast v3: 지난주에 미리 여자친구의 선물을 사 뒀거든요. (💡 여자친구 선물)
 - 12-10 · P7 · ✔ · no hint · 텐트를 치고 나니까 비가 오더라고요. (grammar Q4 T1)
+- 12-12 · P9 · ✔ · no hint · memo: 남해에 항상 가고 싶었는데 이번에 처음 갔어요. (half: no -는 김에; 💡 가 보고 싶었는데 … 가 봤어요)
+- 12-12 · P7 · ✔ · no hint · memo: 텐트를 치고 나니까 비가 오더라고요. (first free-speech use)

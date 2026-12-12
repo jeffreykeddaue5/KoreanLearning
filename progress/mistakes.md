@@ -30,6 +30,7 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 - [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05) · 2026-12-09 lesson review: 남해에서 빵집이 유명하다던데 → 남해에 있는 빵집이 · right 2026-12-09 (독일 마을에 있는 숙소) · L23 tutor: 남해에 독일 마을 → 남해 독일 마을
 - [맞춤법] 북적이다 (ㅜ), not 복적: 복적여요 (2026-12-06), 복적일 것 같아요 (2026-12-10), 2026-12-12 spot: changed a correct 북적일 → 복적일
 - [어휘] Native numbers + counters: 알람 2개 → 알람을 두 개 (2026-12-01 homework), 커피 1잔 → 한 잔 (2026-12-03), 2026-12-09 lesson review: 알람 2개를 맞춰 놜걸 → 알람을 두 개 맞춰 놓을걸 · right 2026-12-08 homework (알람 두 개)
+- [조사] 감기에 걸리다 (걸리다 takes 에), not 감기가: 감기가 걸렸어요 (2026-12-10), missed in 2026-12-12 spot, 2026-12-12 memo: 결국 감기가 걸렸어요 → 감기에
 
 ## Practice mistakes
 
@@ -41,7 +42,6 @@ Mistakes corrected in sessions. Each session's warm-up picks from here (lowest c
 - [어휘] 피클볼을 안 하기로 했어요 → 피클볼은 안 치기로 했어요 (ball/racket sports = 치다) (2026-12-01 homework) · 1/2 (right 2026-12-08 homework: 피클볼 칠 수 없어요)
 - [어휘] 인기가 많아서 곧 살 것 같더라고요 → 곧 품절될 것 같더라고요 (살 = I'll buy; sells out = 품절되다) (2026-12-06) · 1/2 (right 2026-12-08 weekly: 품절됐나 봐요)
 - [문법] 남해에 있는 빵집이 유명하던데 → 유명하다던데 (heard it → -다던데; -던데 = something you saw yourself) (2026-12-08 weekly) · 1/2 (right 2026-12-09 lesson review: 빵집이 유명하다던데)
-- [조사] 감기가 걸렸어요 → 감기에 걸렸어요 (걸리다 takes 에) (2026-12-10) · 0/2 (missed 2026-12-12 spot)
 - [문법] 부모님이 이혼했으니까 못 만나요 → 이혼해서 (plain cause → -아/어서; -(으)니까 = advice, plans, 'I found', #64) (2026-12-10) · 1/2 (right 2026-12-12 spot: 부모님이 이혼해서; tense → Recurring 시제)
 - [어휘] 갈등이 너무 슬프고 힘들어요 → 갈등 때문에 좀 슬프고 보기 힘들어요 (the conflict makes it sad) (2026-12-10) · 0/2 (missed 2026-12-12 spot)
 - [문법] 텐트를 치고 나고 비가 오더라요 → 치고 나니까 비가 오더라고요 (-고 나니까 = once I'd done X, I found…; -더라요 isn't a form) (2026-12-12 spot) · 0/2
