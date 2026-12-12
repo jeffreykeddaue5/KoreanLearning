@@ -965,7 +965,13 @@ async function send(text) {
   const used = usedTag(retrying ? retry.used : (turns[turns.length - 1] || {}).used);
   if (control) { /* sent as is */ }
   else if (phase === "retell") text = `[retell] takes ${retellTakes(live.block).map((t, i) => fmt(live.retell.times[i] || 0) + "/" + fmt(t)).join(" ")}\n${text}`;
-  else if (phase === "spot") text = `[spot ${live.block.label || ""}]${live.spotHint ? " · used: hint" : ""}\n${text}`;
+  else if (phase === "spot") {
+    // More sentences changed than are hidden → one chance to look again (asked 2026-12-12: correct lines got "fixed").
+    const picked = new Set((text.match(/^\s*(\d+)\)/gm) || []).map((m) => parseInt(m, 10)));
+    const hidden = Number(live.block.hidden) || 0;
+    if (hidden && picked.size > hidden && !confirm(`You changed ${picked.size} sentences, but only ${hidden} are wrong. Send anyway?`)) return;
+    text = `[spot ${live.block.label || ""}]${live.spotHint ? " · used: hint" : ""}\n${text}`;
+  }
   else if (phase === "type" || phase === "rtype") text = `⏱ ${elapsed} spoken${startTag()}${used}\n${text}`;
   else if ((phase === "speak" || phase === "rspeak") && timer.start && !/^[a-zA-Z]/.test(text)) {
     const t = fmtAnswer(seconds());

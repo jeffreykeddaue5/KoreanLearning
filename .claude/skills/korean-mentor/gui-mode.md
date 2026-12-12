@@ -49,7 +49,7 @@ Session kind **spot** (session.md → 틀린 그림 찾기). No timer, no thread
  "hidden": 2, "hint": [2, 4], "word": "갈등", "gloss": "conflict"}
 ```
 
-The user clicks sentences (copies them into the box), fixes them and sends `[spot P1 / 3]` (`· used: hint` if they opened it) + lines like `2) 고친 문장`. Answer with:
+If they change more sentences than `hidden`, the page asks once before sending ("Send anyway?", 2026-12-12). The user clicks sentences (copies them into the box), fixes them and sends `[spot P1 / 3]` (`· used: hint` if they opened it) + lines like `2) 고친 문장`. Answer with:
 
 ```gui
 {"type": "spot_result", "label": "P1 / 3", "found": "1/2",
