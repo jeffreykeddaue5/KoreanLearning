@@ -1327,13 +1327,15 @@ function viewWeek() {
 // ===== 듣기 (#/listening, #/listening/<folder>) =====
 // 이번 주 디디 클립을 YouTube에서 그 구간만 재생한다 (mp3는 공개 사이트에 올리지 않는다).
 // 스크립트는 1단계(스크립트 없이 듣기)가 끝나기 전에는 숨기고, 그 뒤에는 눌러서 보기.
-const STEP_NAMES = ["스크립트 없이 듣기", "스크립트로 확인", "말투 패턴", "따라 말하기"];
+const STEP_NAMES = ["스크립트 없이 듣기", "스크립트로 확인", "말투 패턴", "따라 말하기", "마지막 듣기"];
 const STEP_TIPS = [
   "자막 없이 끝까지 들어요. 몇 % 알아들었는지 생각해 보세요.",
-  "스크립트를 눌러서 보면서, 놓친 부분이 왜 안 들렸는지 확인해요.",
-  "디디가 이야기를 시작하고, 잇고, 끝내는 말투를 찾아요.",
-  "한 줄씩 🔁 반복: 0.75×로 따라 말하고, 1×로 한 번 더.",
+  "스크립트를 보면서 다시 듣고, 놓친 부분을 적어요.",
+  "이야기를 시작하고, 잇고, 끝내는 말투를 찾아요.",
+  "★ 줄을 🔁 반복: 0.75×로 따라 말하고, 1×로 한 번 더.",
+  "스크립트 없이 한 번 더. 몇 %로 올랐는지 확인해요.",
 ];
+const NSTEPS = STEP_NAMES.length;
 const fmtTime = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const shortTitle = (c) => String(c.title || c.folder).split("|")[0].trim();
 const allClips = () => S.clips || [];
@@ -1345,7 +1347,7 @@ function currentClip() {
 
 function stepIndex(c) {
   const i = (c.steps || []).indexOf(false);
-  return i < 0 ? 4 : i;   // 0..3 = next step, 4 = all done
+  return i < 0 ? NSTEPS : i;   // 0..4 = next step, 5 = all done
 }
 
 // 홈: 이번 주 듣기로 가는 한 줄
@@ -1353,10 +1355,10 @@ function listenLink() {
   const c = currentClip();
   if (!c) return "";
   const next = stepIndex(c);
-  const state = next >= 4 ? "4단계 모두 완료 ✔" : `다음: ${next + 1}단계 ${STEP_NAMES[next]}`;
+  const state = next >= NSTEPS ? `${NSTEPS}단계 모두 완료 ✔` : `다음: ${next + 1}단계 ${STEP_NAMES[next]}`;
   return `
     <a class="box today-link ac-blue" href="#/listening">
-      <div class="box-title">▼ 이번 주 듣기 <span class="title-link">${(c.steps || []).filter(Boolean).length}/4 단계 »</span></div>
+      <div class="box-title">▼ 이번 주 듣기 <span class="title-link">${(c.steps || []).filter(Boolean).length}/${NSTEPS} 단계 »</span></div>
       <div class="box-body"><p class="today-peek">🎧 ${esc(shortTitle(c))} <span class="small">(${esc(c.section)}) · ${state}</span></p></div>
     </a>`;
 }
@@ -1412,7 +1414,7 @@ function viewListening(folder) {
       <p class="listen-title">🎧 <a href="${ytLink}" target="_blank" rel="noopener">${esc(shortTitle(c))}</a></p>
       <p class="small">${esc(c.channel || "")}${c.result ? ` · 알아들은 정도 ${esc(c.result)}` : ""}</p>
       <div class="steps">${chips}</div>
-      ${next < 4 ? `<p class="step-tip"><b>${next + 1}단계</b> ${STEP_TIPS[next]}</p>` : `<p class="step-tip">4단계 모두 끝났어요. 처음부터 다시 들어 보세요.</p>`}
+      ${next < NSTEPS ? `<p class="step-tip"><b>${next + 1}단계</b> ${STEP_TIPS[next]}</p>` : `<p class="step-tip">모두 끝났어요. 처음부터 다시 들어 보세요.</p>`}
       <div class="player-wrap"><div id="yt-player"></div></div>
       <div class="player-bar">
         <button type="button" class="en-toggle" id="pl-play">▶ 재생</button>
@@ -1422,60 +1424,28 @@ function viewListening(folder) {
       </div>
       <p class="small">재생이 안 되면 <a href="${ytLink}" target="_blank" rel="noopener">YouTube에서 열기</a> (${esc(c.section)} 구간)</p>`);
 
-  html += box(`▣ 스크립트 (${c.lines.length}줄)`, `
-      <p class="small">시간을 누르면 그 줄로 가요 · 🔁 그 줄만 반복 · 문장을 누르면 보여요${showMissed ? " · <span class=\"missed-key\">빨간 줄</span> = 놓친 부분" : ""}</p>
+  // Condensed 2026-12-12 (asked: "way too much"): 3 boxes. Once step 2 is done the script opens on
+  // the missed lines only (전체 보기 for all); 🗣/🔎 stay as marks; only ★ picks + ≤ 8 words, folded.
+  const onlyMissed = showMissed && missedLine.size > 0;
+  html += box(`▣ 스크립트 ${onlyMissed ? `· 놓친 줄 ${missedLine.size}` : `(${c.lines.length}줄)`}`, `
+      <p class="small">시간 = 그 줄로 · 🔁 = 그 줄 반복${onlyMissed ? "" : " · 문장을 누르면 보여요"}</p>
       ${scriptHidden ? `<p class="script-gate"><button type="button" class="en-toggle" id="script-show">그래도 스크립트 보기</button> <span class="small">1단계는 스크립트 없이 들어요</span></p>` : ""}
-      <p class="script-tools"${scriptHidden ? " hidden" : ""}><button type="button" class="en-toggle" id="script-all">모두 보기</button></p>
-      <ol class="lines blur"${scriptHidden ? " hidden" : ""} id="lines">${lines}</ol>`);
+      <p class="script-tools"${scriptHidden ? " hidden" : ""}>${onlyMissed
+        ? `<button type="button" class="en-toggle" id="script-missed">전체 보기 (${c.lines.length}줄)</button>`
+        : `<button type="button" class="en-toggle" id="script-all">모두 보기</button>`}</p>
+      <ol class="lines${onlyMissed ? " only-missed" : " blur"}"${scriptHidden ? " hidden" : ""} id="lines">${lines}</ol>`);
 
-  const nums = (ids) => {   // [2, 3] → "2–3", [37] → "38" (1-based like the notes)
-    const a = ids.map((i) => i + 1);
-    return a.length > 1 && a[a.length - 1] - a[0] === a.length - 1 ? `${a[0]}–${a[a.length - 1]}` : a.join(", ");
-  };
-  if ((c.shadowed || []).length) {
-    html += box("🗣 따라 한 줄 (4단계)", `<p class="small">스크립트에서 🗣 표시 · 줄 번호는 노트와 같아요</p><ul class="study-list">${c.shadowed.map((x) =>
-      `<li><span class="tag">${nums(x.ids)}</span> ${esc(x.what)}</li>`).join("")}</ul>`);
-  }
-  if ((c.lookups || []).length) {
-    html += box("🔎 찾아본 문법", `<p class="small">스크립트에서 🔎 표시</p><ul class="study-list">${c.lookups.map((x) =>
-      `<li><span class="tag">${nums(x.ids)}</span> <b>${esc(x.expr)}</b><br><span class="small">${esc(x.meaning)}</span></li>`).join("")}</ul>`);
-  }
-  // 말투 패턴 (reorganized 2026-11-29): ★ my picks as cards in story order, then the rest by kind
-  if (c.patterns && c.patterns.length) {
-    const KIND = { Opener: "시작", Connector: "연결", Ending: "어미", Softener: "부드럽게", "Fillers & softeners": "부드럽게",
-                   Aside: "혼잣말", "Reactions & asides": "반응", Reaction: "반응", Story: "이야기", Closer: "마무리" };
-    const kindKo = (k) => KIND[k] || k;
-    const picks = c.patterns.filter((x) => x.borrow);
-    const rest = c.patterns.filter((x) => !x.borrow);
-    const card = (x, n) => `
-      <div class="pat-card">
-        <div class="pat-head"><span class="pat-n">${n}</span><span class="tag">${esc(kindKo(x.kind))}</span><b>${esc(x.pattern)}</b></div>
-        ${x.mine ? `<p class="pat-mine">🎙 ${esc(x.mine)}</p>` : ""}
-        <p class="pat-clip">🎧 ${esc(x.sentence)}${x.en ? `<br><i>${esc(x.en)}</i>` : ""}</p>
-        <p class="small">${esc(x.does)}</p>
-      </div>`;
-    if (picks.length) {
-      html += box(`★ 이번 주 내 패턴 (${picks.length})`,
-        `<p class="small">팟캐스트 v2 이야기 순서 · 🎙 내 문장 · 🎧 클립 문장</p>${picks.map((x, k) => card(x, k + 1)).join("")}`, "ac-yellow");
-    }
-    if (rest.length) {
-      const kinds = [...new Set(rest.map((x) => kindKo(x.kind)))];
-      html += box(picks.length ? `▣ 다른 말투 패턴 (${rest.length})` : "▣ 말투 패턴 (팟캐스트에 써 보기)",
-        kinds.map((k) => `<p class="pat-kind">${esc(k)}</p>` + rest.filter((x) => kindKo(x.kind) === k)
-          .map((x) => ko(`${x.pattern} · ${x.sentence}`, [x.en, x.does].filter(Boolean).join(" · "))).join("")).join("") +
-        `<p class="small hover-tip">눌러서 뜻 보기</p>`);
-    }
-  }
-  if (c.sentences.length) {
-    html += box("▣ 문장", c.sentences.map((x) => ko(`${x.ko}${/^#/.test(x.n) ? "  " + x.n : ""}`, x.why)).join(""));
-  }
-  if (c.words.length) {
-    html += box(`▣ 단어 (${c.words.length})`, c.words.map((w) => ko(`${w.word} · ${w.example}`, w.meaning)).join("") +
-      `<p class="small hover-tip">눌러서 뜻 보기</p>`, "ac-green");
+  const picks = (c.patterns || []).filter((x) => x.borrow);
+  const words = (c.words || []).slice(0, 8);
+  if (picks.length || words.length) {
+    html += box(`★ 내 것`, `
+      ${picks.length ? `<ul class="study-list">${picks.map((x) => `<li><b>${esc(x.pattern)}</b>${x.mine ? `<br><span class="small">🎙 ${esc(x.mine)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+      ${words.length ? `<details class="listen-words"><summary>놓친 단어 ${words.length}</summary>${words.map((w) => ko(`${w.word} · ${w.example}`, w.meaning)).join("")}<p class="small hover-tip">눌러서 뜻 보기</p></details>` : ""}`, "ac-yellow");
   }
   const others = allClips().filter((x) => x.folder !== c.folder);
-  if (others.length || !isCurrent) {
-    html += box("▣ 다른 클립", `<ul>${allClips().map((x) => `<li>${x.folder === c.folder ? "▶ " : ""}<a href="#/listening/${encodeURIComponent(x.folder)}">${esc(x.folder.slice(0, 10))} · ${esc(shortTitle(x))}</a> <span class="small">${esc(x.section)}${x.result ? " · " + esc(x.result) : ""}</span></li>`).join("")}</ul>`);
+  if (others.length) {
+    html += `<p class="small clip-row">다른 클립: ${allClips().map((x) => x.folder === c.folder ? `<b>${esc(x.folder.slice(5, 10))}</b>`
+      : `<a href="#/listening/${encodeURIComponent(x.folder)}" title="${esc(shortTitle(x))}">${esc(x.folder.slice(5, 10))}</a>`).join(" · ")}</p>`;
   }
   return { title: "듣기", html, after: () => setupListening(c) };
 }
@@ -1514,9 +1484,15 @@ function setupListening(c) {
   };
   const gateBtn = document.getElementById("script-show");
   if (gateBtn) gateBtn.addEventListener("click", showScript);
-  document.getElementById("script-all").addEventListener("click", (e) => {
+  const allBtn = document.getElementById("script-all");
+  if (allBtn) allBtn.addEventListener("click", (e) => {
     const blurred = list.classList.toggle("blur");
     e.target.textContent = blurred ? "모두 보기" : "다시 가리기";
+  });
+  const missedBtn = document.getElementById("script-missed");
+  if (missedBtn) missedBtn.addEventListener("click", (e) => {
+    const only = list.classList.toggle("only-missed");
+    e.target.textContent = only ? `전체 보기 (${c.lines.length}줄)` : "놓친 줄만";
   });
 
   const setLoop = (i) => {

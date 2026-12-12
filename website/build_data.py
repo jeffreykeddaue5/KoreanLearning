@@ -159,7 +159,7 @@ def clip(folder):
     meta = json.loads((d / "info.json").read_text()) if (d / "info.json").exists() else {}
     get = lambda k: (re.search(rf"\*\*{k}:\*\*\s*(.*)", txt) or [None, None])[1]
     progress = get("Progress") or ""
-    steps = {int(n): mark == "✔" for n, mark in re.findall(r"([1-4])\s*([✔☐])", progress)}
+    steps = {int(n): mark == "✔" for n, mark in re.findall(r"([1-5])\s*([✔☐])", progress)}
     section = meta.get("section") or ""
     start, end = 0.0, float(meta.get("duration") or 0)
     if "-" in section:
@@ -209,7 +209,7 @@ def clip(folder):
         "folder": folder, "title": meta.get("title"), "channel": meta.get("channel"),
         "url": meta.get("webpage_url"), "id": meta.get("id"), "section": section,
         "start": start, "end": end, "progress": progress, "result": get("Listening"),
-        "steps": [steps.get(n, False) for n in (1, 2, 3, 4)],
+        "steps": [steps.get(n, False) for n in (1, 2, 3, 4, 5)],
         "lines": lines, "missed": missed,
         "sentences": [{"n": r[0], "ko": r[1], "why": r[2] if len(r) > 2 else ""} for r in _table(txt, "문장") if len(r) > 1],
         "words": [{"word": r[0], "meaning": r[1], "example": r[2] if len(r) > 2 else ""} for r in _table(txt, "단어") if len(r) > 1],

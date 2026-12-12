@@ -53,3 +53,6 @@ Real sentences from listening clips, dramas or conversations that use a grammar 
 | 2026-11-13 | 항상 노트북 들고 다니죠 | #24 | Didi's Korean Culture Podcast, 한국에서 인생 첫 차를 샀어요! |
 | 2026-12-05 | 저는 좀 효율성을 따지는 편이에요 | #14 | Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? |
 | 2026-12-05 | 무조건 제가 배가 부르는지 안 부르는지 그것만 따져요 | #12 | Talk To Me In 100% Korean, 점심 메뉴, 어떻게 고르세요? |
+| 2026-12-12 | 제가 부모님 물건을 들어드리기 시작한 그런 포인트가 있더라고요 | #35 | Talk To Me In 100% Korean, 어른이 되고 나서 알게 된 것들이 있나요? |
+| 2026-12-12 | 이제 나이가 드니까 왜 부모님이 등산을 좋아하셨는지 알 것 같은 거예요 | #64 | Talk To Me In 100% Korean, 어른이 되고 나서 알게 된 것들이 있나요? |
+| 2026-12-12 | 이렇게 시간을 보낼 때 등산이 굉장히 좋더라고요 | #35 | Talk To Me In 100% Korean, 어른이 되고 나서 알게 된 것들이 있나요? |

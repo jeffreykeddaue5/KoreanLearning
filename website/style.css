@@ -970,3 +970,8 @@ ul.title-list .small { margin-right: 6px; font-variant-numeric: tabular-nums; }
 .qz-list { margin-bottom: 8px; }
 .qz-list ol { columns: 1; }
 .qz-st { display: inline-block; min-width: 1.2em; color: var(--dim); }
+
+/* 듣기 condensed (2026-12-12): missed lines only until 전체 보기 */
+.lines.only-missed .ln:not(.missed) { display: none; }
+.listen-words summary { cursor: pointer; font-weight: 600; margin-top: 6px; }
+.clip-row { margin: 4px 2px 12px; }

@@ -50,7 +50,8 @@ Write `notes.md` (see **Notes format**) with the Progress line `1 ✔ (60%) · 2
    - **속도**: knew it but it was too fast → play that line at 0.8× and then at normal speed
    - **소리**: sounds changed in speech: 연음 (linking, 먹어요 [머거요]), 경음화 (tensing, 학교 [학꾜]), ㅎ dropping (좋아요 [조아요]), nasalization (합니다 [함니다]), contractions (그런데 → 근데, 것 → 거) → write the sound out
    - **문법**: grammar they don't know or didn't recognize → explain, and link the `Grammar/` point if it's numbered
-4. Fill in `notes.md`: the **Missed** list (with type), the **문장** table (useful sentences, grammar # from `Grammar/README.md`, why it's useful) and the **단어** table (new words with the example from the clip).
+   **Keep it short (asked 2026-12-12: "way too much"):** in chat, explain the misses in **4 groups**, not one row each: long sentences (show how to chunk one, the same trick for the rest), words worth keeping (≤ 6–8, one line each), words to let go (recognise only), grammar and sounds (1–2 lines each). The user may write their misses straight into `transcript.md` under each paragraph; read them from there.
+4. Fill in `notes.md`: the **Missed** list (with type and `[n]` line numbers; these drive the site), and the **단어** table with **only the words worth keeping (max 8)**. No 문장 table any more (older clips keep theirs). The 듣기 page shows only: the player and step, the script opening on the missed lines (전체 보기 for all), the ★ borrow patterns and the ≤ 8 words, folded.
 5. **Heard in the wild:** add 2–4 sentences that use numbered points to `progress/notes.md` (`| date | sentence | # | channel, clip title |`).
 6. **No Anki cards.** Don't add sentences or words from the clip to Anki (no `card`, no `anki.py add`). The 단어 table stays in `notes.md` for reference only; Anki vocab comes only from the anki-vocab skill.
 
