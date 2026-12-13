@@ -36,7 +36,6 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 
 Mistakes corrected in sessions. Each session's warm-up picks from here (lowest count, then oldest). +1 when fixed, reset to 0/2 when wrong, delete at 2/2. Same mistake again in a later session → move to Recurring. Max 10 items, drop the oldest.
 
-- [어휘] 집에서 게임에 도전하고 있어요 → 게임을 했어요 (도전하다 = take on something new or hard) (2026-12-01 weekly) · 0/2
 - [어휘] 생일 파티에 가는 김에 선물 샀어요 → 가는 길에 (on the way = -는 길에; -는 김에 = an extra errand while doing the main one) (2026-12-11) · 0/2
 - [문법] 요즘 취향이 독특해요 → 가족들 취향이 요즘 독특해요 (say whose taste, or it sounds like yours) (2026-12-11) · 0/2
 - [어휘] 피클볼을 안 하기로 했어요 → 피클볼은 안 치기로 했어요 (ball/racket sports = 치다) (2026-12-01 homework) · 1/2 (right 2026-12-08 homework: 피클볼 칠 수 없어요)
@@ -44,7 +43,8 @@ Mistakes corrected in sessions. Each session's warm-up picks from here (lowest c
 - [문법] 남해에 있는 빵집이 유명하던데 → 유명하다던데 (heard it → -다던데; -던데 = something you saw yourself) (2026-12-08 weekly) · 1/2 (right 2026-12-09 lesson review: 빵집이 유명하다던데)
 - [문법] 부모님이 이혼했으니까 못 만나요 → 이혼해서 (plain cause → -아/어서; -(으)니까 = advice, plans, 'I found', #64) (2026-12-10) · 1/2 (right 2026-12-12 spot: 부모님이 이혼해서; tense → Recurring 시제)
 - [어휘] 갈등이 너무 슬프고 힘들어요 → 갈등 때문에 좀 슬프고 보기 힘들어요 (the conflict makes it sad) (2026-12-10) · 0/2 (missed 2026-12-12 spot)
-- [문법] 텐트를 치고 나고 비가 오더라요 → 치고 나니까 비가 오더라고요 (-고 나니까 = once I'd done X, I found…; -더라요 isn't a form) (2026-12-12 spot) · 0/2
+- [문법] 텐트를 치고 나고 비가 오더라요 → 치고 나니까 비가 오더라고요 (-고 나니까 = once I'd done X, I found…; -더라요 isn't a form) (2026-12-12 spot) · 0/2 · 2026-12-13 4-3-2: 다 먹고 나니까 맛있더라고요 → 먹어 보니까 (tasty is found while eating, not after)
+- [문법] 한 시간이나 기다려도 맛있었어요 → 기다렸는데도 (past fact → -았/었는데도; -아/어도 = even if) (2026-12-13 4-3-2) · 0/2
 
 ## Lesson mistakes
 

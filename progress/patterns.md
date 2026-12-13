@@ -121,6 +121,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-10 · P7 ✔ no hint once on a card (텐트를 치고 나니까 비가 오더라고요, Q4 T1) but nothing in free speech yet → tomorrow P7 as planned. P3 fit only Q1 and wasn't used (no evidence) → stays learning.
 - 12-11 · short GUI review (Q5 thread + Q6 T2): no turn fit P7 (-고 나니까), so no uses, no evidence → P7 not solid yet; it comes back 12-15. Tomorrow P9 as planned (Sat, optional day).
 - 12-12 · P9 first half in free speech (memo, no hint) but no -는 김에 → not solid; tomorrow P9 as planned (Sun 4-3-2). P7 ✔ in free speech (memo) → 1 of 2.
+- 12-13 · P9 first half again in free speech (4-3-2, no hint), 2nd day running, but never the second half (이번에 처음 ~어 봤어요 / -는 김에) → not solid; it comes back in the 12-16 test. Tomorrow P8 · P3 as planned (Mon podcast v2 + 회화). P7 ✏️ once (먹고 나니까 맛있더라고요 → 먹어 보니까) → back 12-15 as planned.
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -171,3 +172,6 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-10 · P7 · ✔ · no hint · 텐트를 치고 나니까 비가 오더라고요. (grammar Q4 T1)
 - 12-12 · P9 · ✔ · no hint · memo: 남해에 항상 가고 싶었는데 이번에 처음 갔어요. (half: no -는 김에; 💡 가 보고 싶었는데 … 가 봤어요)
 - 12-12 · P7 · ✔ · no hint · memo: 텐트를 치고 나니까 비가 오더라고요. (first free-speech use)
+- 12-13 · P9 · ✔ · no hint · 4-3-2: 그 식당은 항상 가 보고 싶었는데 … (half again: no 이번에 처음 가 봤어요, no -는 김에)
+- 12-13 · P5 · ✔ · no hint · 4-3-2: 막상 가 보니까 사람이 엄청 많더라고요.
+- 12-13 · P7 · ✏️ · no hint · 4-3-2: 다 먹고 나니까 너무 맛있더라고요 (→ 먹어 보니까; -고 나니까 fits 배가 불렀어요)
