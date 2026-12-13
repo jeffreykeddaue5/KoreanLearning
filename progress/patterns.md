@@ -175,3 +175,4 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-13 · P9 · ✔ · no hint · 4-3-2: 그 식당은 항상 가 보고 싶었는데 … (half again: no 이번에 처음 가 봤어요, no -는 김에)
 - 12-13 · P5 · ✔ · no hint · 4-3-2: 막상 가 보니까 사람이 엄청 많더라고요.
 - 12-13 · P7 · ✏️ · no hint · 4-3-2: 다 먹고 나니까 너무 맛있더라고요 (→ 먹어 보니까; -고 나니까 fits 배가 불렀어요)
+- 12-13 · P5 · ✔ · no hint · 회화 step 5: 사람이 별로 없을 거라고 생각했는데 엄청 많은 거예요. (flipped the surprise ✔)

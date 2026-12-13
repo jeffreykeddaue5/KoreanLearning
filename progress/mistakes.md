@@ -25,7 +25,7 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 
 - [어휘] Food quality = 맛있다, not 좋다 / 실력 / 솜씨 (솜씨 = a person's or kitchen's skill) (since 2026-11-17; full history in archive.md) · 2026-11-20: 한국 솜씨가 더 좋아요 → 한국 곱창이 훨씬 맛있어요 · right 2026-11-21 drill (갈비가 너무 맛있어서) · right 2026-11-25 weekly (한국 곱창이 훨씬 맛있어요)
 - [어순] N하다 + 안: 안 운전하려고 해요 → 운전 안 하려고 해요 (2026-11-22), 운동을 별로 안 운동하거든요 → 운동을 별로 안 하거든요 (2026-11-25 weekly)
-- [어휘] 늘 for 'lately / since then': 요즘 유산소 운동을 늘 해요 → 자주 (2026-11-20), 늘 약을 먹어요 → 그때부터 계속 약을 먹고 있어요 (2026-11-22) (늘 = a long habit)
+- [어휘] 늘 for 'lately / since then': 요즘 유산소 운동을 늘 해요 → 자주 (2026-11-20), 늘 약을 먹어요 → 그때부터 계속 약을 먹고 있어요 (2026-11-22) (늘 = a long habit) · 2026-12-13 회화: 항상 오래 걸어 가지고 (one day) → 너무 오래
 
 - [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05) · 2026-12-09 lesson review: 남해에서 빵집이 유명하다던데 → 남해에 있는 빵집이 · right 2026-12-09 (독일 마을에 있는 숙소) · L23 tutor: 남해에 독일 마을 → 남해 독일 마을
 - [맞춤법] 북적이다 (ㅜ), not 복적: 복적여요 (2026-12-06), 복적일 것 같아요 (2026-12-10), 2026-12-12 spot: changed a correct 북적일 → 복적일
