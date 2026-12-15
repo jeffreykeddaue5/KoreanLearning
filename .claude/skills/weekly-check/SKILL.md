@@ -5,6 +5,8 @@ description: Tuesday test/review before the Wednesday lesson — the week's ques
 
 # Weekly check
 
+**Since 2026-12-15 the test itself is a 대화 run (`korean-mentor/conversation.md`, Tuesday row: keys support, scored).** Skip **Format** and **How it runs** below; this skill still does the setup reads, the level changes, the podcast unsure check, `## My homework`, the weekly report and the tutor questions.
+
 Runs the night before the lesson, so what goes wrong becomes Wednesday's questions. Prompts are in Korean, feedback in English. **Normal review format with hints (asked 2026-11-25, replaced the no-hint fun mode):** every item is a regular prompt card like a grammar session, with the 💬 format hint (`frame`) and 🔁 past-mistake hint (`trap`) behind their buttons, and one suggested word that fits the question (an Anki pinned/`use_trouble` word when one fits; optional, no penalty). Hints carry no penalty (see **How it runs**).
 
 ## Setup

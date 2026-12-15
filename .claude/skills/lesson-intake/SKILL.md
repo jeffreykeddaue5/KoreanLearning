@@ -74,7 +74,7 @@ If the tutor gave homework, do that and use this week's points where they fit. O
 … 5 in total
 
 ## Schedule
-Each skill ticks its own block (☐ → ☑). The weekly check counts them (not optional ones). 🖥️ = runs in the browser GUI (`/korean-mentor gui`); every GUI session starts with yesterday's 실수 game (once a day). Everything else runs in the terminal.
+(Since 2026-12-15: write `대화: … (EN)` for Thu/Fri, `대화 test (keys) + homework` for Tue, `대화 (free) + lesson words` for Wed, optional `대화 (keys) or spot` on Sat, and the 4-3-2 without 🖥️; write the week's 6-question 대화 set into `progress/questions.md` (korean-mentor `conversation.md`). The table below is the old example.) Each skill ticks its own block (☐ → ☑). The weekly check counts them (not optional ones). 🖥️ = runs in the browser GUI (`/korean-mentor gui`); every GUI session starts with yesterday's 실수 game (once a day). Everything else runs in the terminal.
 
 Listen + record every day (asked 2026-11-26, for consistency): each day has one listening and one recording; on days without a clip step or podcast version they're 5-minute ones (clip re-listen, 1-min voice memo).
 

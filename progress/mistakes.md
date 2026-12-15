@@ -30,7 +30,7 @@ Mistakes that happened in 2 or more sessions. No count; being right adds `· rig
 - [조사] 는 inside a place + noun: 남해는 독일 마을 → 남해 독일 마을 (2026-12-01 homework), 남해는 독일 식당이 맛있다던데요 → 남해에 있는 독일 식당이 (2026-12-05) · 2026-12-09 lesson review: 남해에서 빵집이 유명하다던데 → 남해에 있는 빵집이 · right 2026-12-09 (독일 마을에 있는 숙소) · L23 tutor: 남해에 독일 마을 → 남해 독일 마을
 - [맞춤법] 북적이다 (ㅜ), not 복적: 복적여요 (2026-12-06), 복적일 것 같아요 (2026-12-10), 2026-12-12 spot: changed a correct 북적일 → 복적일
 - [어휘] Native numbers + counters: 알람 2개 → 알람을 두 개 (2026-12-01 homework), 커피 1잔 → 한 잔 (2026-12-03), 2026-12-09 lesson review: 알람 2개를 맞춰 놜걸 → 알람을 두 개 맞춰 놓을걸 · right 2026-12-08 homework (알람 두 개)
-- [조사] 감기에 걸리다 (걸리다 takes 에), not 감기가: 감기가 걸렸어요 (2026-12-10), missed in 2026-12-12 spot, 2026-12-12 memo: 결국 감기가 걸렸어요 → 감기에
+- [조사] 감기에 걸리다 (걸리다 takes 에), not 감기가: 감기가 걸렸어요 (2026-12-10), missed in 2026-12-12 spot, 2026-12-12 memo: 결국 감기가 걸렸어요 → 감기에 · right 2026-12-15 (대화 test: 하마터면 감기에 걸 뻔했어요 → 걸릴, 에 ✔)
 
 ## Practice mistakes
 

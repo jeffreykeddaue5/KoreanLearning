@@ -179,3 +179,6 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-13 · P5 · ✔ · no hint · 회화 step 5: 사람이 별로 없을 거라고 생각했는데 엄청 많은 거예요. (flipped the surprise ✔)
 - 12-15 · P7 · ✔ · card · podcast v2+v3: 다 먹고 나니까 배가 불러서 기분이 너무 좋았어요. (먹어 보니까 vs 먹고 나니까 both right; read from the prep, not free speech yet)
 - 12-15 · P8 · ✔ · card · podcast v2+v3: 한 시간이나 기다렸는데도 정말 맛있었어요. 그러니까 꼭 가 보세요.
+- 12-15 · P8 · ✔ · hint · 대화 test 3: 모두 취향이 다르잖아요. 그러니까 꼭 사 보세요. (💡 사람마다 … 다르니까 in one sentence)
+- 12-15 · P7 · ✔ · hint · 대화 test 4: 텐트를 치고 나니까 바로 비가 오더라고요.
+- 12-15 · P7 ✔ ×2, P8 ✔ ×2 today, all with a card/hint → not owned yet; 12-16 stays P7 · P8 as planned (D5 homework 5 and D6 podcast carry both).

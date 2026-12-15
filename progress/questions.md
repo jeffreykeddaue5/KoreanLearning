@@ -2,6 +2,28 @@
 
 Real-life questions from grammar sessions. Each comes back until it's smooth (✔ without a hint, ≤ 30 s, twice in a row). Format and rules: `.claude/skills/korean-mentor/session.md`.
 
+## Week of 12-09 · 대화 set (from 12-15; support EN Tue 12-15 → free Wed 12-16)
+### D1 · (homework 1) 새 드라마 시작했다면서요? (#42, #36 -길래, 듣기 처음에는 ~거든요. 근데 이제 ~니까)
+EN: Yes, the poster looked interesting, so I started watching it. At first I thought it would be boring, you know. But now that the story is getting interesting, I'm already on episode 10.
+- 12-15 · EN · ✏️ (test) · 포트서가 흥미로워 보여서 … 지루한 것 같거든요 … 재미있어서 … 10회까지 보더라고요 (→ 포스터, 보이길래 #36 not used, 지루할 줄 알았거든요, 재미있어지니까, 봤어요) · no react/ask-back
+### D2 · (homework 2) 내일 회사 송년회라면서요? (#42 N-(이)라면서요, #47, #40 + #46, 듣기 근데 지금 생각하니까)
+EN: Yes, but I almost forgot. Now that I think about it, I should have written it in my calendar in advance.
+- 12-15 · EN+hints · ✔ (test) · 하마터면 깜빡할 뻔했어요 (#47 ✔) · 지금 생각하니까 (듣기 ✔) · 미리미리 써 둘걸 그랬어요 (#40 + #46 ✔) · ask-back ✔ but 연말도 있나요 → 그쪽 회사도 송년회 있어요?
+### D3 · (homework 3) 선물 고르는 거 어렵지 않았어요? (#27 -는걸요, #46, -거든요, #64 + P8)
+EN: Not at all, it was easy, actually. I'd bought gift cards in advance, you see. Since everyone's taste is different, get gift cards too.
+- 12-15 · EN+hints · ✏️ (test) · 네, 어렵지 않았어요 (#27 not used → 오히려 쉬웠는걸요) · 미리미리 사 뒀거든요 (#46 ✔) · 다르잖아요. 그러니까 꼭 사 보세요 (P8 ✔, 💡 사람마다 … 다르니까) · ask-back ✔ (아무튼)
+### D4 · (homework 4) 남해 날씨가 따뜻하다면서요? (#42 A-다면서요, #27, P7 -고 나니까 …더라고요, 비에 젖다, #47, 감기에)
+EN: Actually, it was colder than I thought. After we put up the tent, it started raining. My clothes got soaked in the rain, so I almost caught a cold.
+- 12-15 · EN+hints · ✔ (test) · 사실 생각보다 추웠는걸요 (#27 ✔) · 치고 나니까 바로 비가 오더라고요 (P7 ✔) · 비에 젖어서 ✔ · 감기에 걸 뻔했어요 (#47 ✔, 에 ✔; 걸 → 걸릴) · 집에도 → 거기도
+### D5 · (homework 5) 요즘 해가 빨리 지죠? 퇴근하고 나서 산책해요? (#63 -고 나니까, #64 -(으)니까, #40, 해가 지다)
+EN: Not really. After I finish work, it's already dark. Since the days are short, I should have gone for a walk in the morning.
+### D6 · (podcast) 주말에 뭐 했어요? (P9, 듣기 ~ㄴ 거예요, P5 막상 가 보니까, 먹어 보니까 vs 먹고 나니까 P7, -았/었는데도, P8 그러니까 …세요)
+EN: I'd always wanted to try that burger place, and this weekend I finally went for the first time. But when we actually got there, there were SO many people. Even though we waited an hour, it was really good. So you should definitely go.
+### D7 · (podcast, tutor's question) 요즘 보는 드라마 무슨 상황이에요? (-고 싶어하다 present, 듣기 처음에는 ~거든요. 근데 이제 ~니까, ~게 됐달까?, 갈등 때문에)
+EN: The divorced son wants to see his family, but he can't because of a visa problem. At first I didn't understand why they kept fighting, you know. But now that I know the story, I've kind of become attached to the family, I guess?
+### D8 · (듣기: 부모님) 부모님하고 자주 연락해요? (듣기 저 같은 경우는 ~었는데, 지나고 나니까 #63, #40, -(으)려고 해요)
+EN: In my case, I didn't call them much when I was younger. But looking back, I should have called more often. So these days I try to call them every weekend.
+
 ## Week of 12-09 · theme: weekend plans + the drama I'm watching · short winter days · Namhae rain (L23)
 ### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (#64 -(으)니까 + plan/suggestion; P8)
 - 12-10 · start 9s/2s/3s · talk 0:40/0:44/0:37 · ✔✏️✏️ · T1 이번 주말에 드라마를 보기로 했어요. 크리스마스가 곧 다가오니까 … 북적일 것 같아요 (#61 ✔, #64 ✔, future ✔; 복적일 → 북적일; 💡 그래서 집에서) / T2 (Q2 drama) 아들이 가족을 만나고 싶어 했는데 이혼했으니까 못 만났어요 (-고 싶어하다 ✔ L23; → 지금은 … 싶어하는데, 부모님이 이혼해서 못 만나요: present + #64 plain cause -아/어서; 제목은 …이에요) / T3 갈등이 너무 슬프고 → 갈등 때문에; 💡 어떻게 해결될지 궁금해서 계속 보게 되는걸요 (#27 not used) · no react / ask-back
