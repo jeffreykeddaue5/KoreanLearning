@@ -4,7 +4,7 @@
     python3 -I website/make_recordings.py      (build_data.py runs it on every rebuild)
 
 Source: the 🗒️ 전체 문장 rows in progress/daily/*.md whose Block starts with "podcast" or
-"recording" (podcast v1–v4, 1-min memos); the Fixed column is the corrected transcript.
+"recording" or "4-3-2" (podcast v1–v4, 1-min memos, Sunday's 4-3-2 take 3); the Fixed column is the corrected transcript.
 A study week runs from the Thursday after a lesson (weeks/<Wed>.md) to the next Wednesday.
 Writes posts/<Thu>-recordings.js for every week with at least one transcript and keeps
 posts/list.js in step. No notes, no corrections list, no schedule: just the transcripts.
@@ -45,14 +45,14 @@ def rows():
             block, question, fixed = cells[0], cells[1], cells[-1]
             if fixed.startswith("("):  # "(all ✔) + …": nothing to fix, so the transcript is what they said
                 fixed = cells[2]
-            if not re.match(r"(podcast|recording)", block):
+            if not re.match(r"(podcast|recording|4-3-2)", block):
                 continue
             yield d, block, question, fixed
 
 
 def label(d, block, question):
     m = re.search(r"podcast (v\d)", block)
-    kind = f"팟캐스트 {m.group(1)}" if m else "1분 메모"
+    kind = f"팟캐스트 {m.group(1)}" if m else ("4-3-2" if block.startswith("4-3-2") else "1분 메모")
     ln = re.search(r"\b(\d{1,2}:\d\d)\b", question)
     return f"{DAYS[d.weekday()]} {d.month}/{d.day} · {kind}" + (f" · {ln.group(1)}" if ln else "")
 
