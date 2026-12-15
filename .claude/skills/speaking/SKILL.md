@@ -43,6 +43,28 @@ Word: 실컷
 
 Add the same block under **Podcast** in the plan.
 
+**One-page prep routine (asked 2026-12-14: "just looking at notes doesn't help"):** every podcast setup (v2, v3, v4; the 1-min memo uses ① ③ ⑤ only) is shown as **one message, top to bottom**, never split over turns, with the steps numbered ①–⑥ (no "step/part" mix):
+
+```
+🎙 v2 prep: everything on one page. Go top to bottom, about 10 minutes, then record.
+
+① Card: copy only the Keyword and Pattern columns onto paper.
+② Parts: say each row aloud twice (the second time without looking).
+| # | Keyword | Pattern | 예 |
+| 1 | 햄버거 (항상 → 처음) | 저 같은 경우는 | <the user's own fixed sentence> |
+| … 4–5 rows, one per outline part, one borrowed pattern each |
+③ Hard lines: say each one 3×. (the 2 sentences most likely to go wrong: last fixes / the Watch line)
+④ 1-minute run: the whole story in 1 minute, card only.
+⑤ Record: <length>, in one go, card only, no stopping.
+⑥ Listen back: mark the worst sentence with (?).
+Then paste the transcript and the length here.
+```
+
+- The **예** column is for practising in ② only; say once that only Keyword + Pattern go on the card (the user asked).
+- 예 sentences are the user's own fixed answers (4-3-2 `fixed`, set answers), not new model text.
+- Run it on the user's own; don't walk through it line by line in chat unless they ask.
+- The site's 🎙 다음 card shows the same thing in short: the card (Keyword · Pattern lines), the 2 hard lines, and one line `① card ② parts ×2 ③ hard lines ×3 ④ 1-min run ⑤ record ⑥ (?)`.
+
 **Post layout (asked 2026-12-06: "so messy that I don't want to even look at it"; replaces every earlier layout rule: no 📌 takeaways card, no tracker line, no folded notes of past versions).** Model: `2026-12-03-podcast-week-12-02.js`. The week's podcast post has exactly three parts: (**update 2026-12-06, "it should be super clear when my recordings are or when the next recording is":** part 1 is a `<table class='rec-plan'>` 녹음 일정: one row per recording day (`✔` done with its length, the most recent done row = class `done last` labelled `◀ 지난` and its fold titled `◀ 지난 녹음: …`, `▶ 다음` row = class `next`, highlighted; skipped = class `skip`), with the story topic in its `<h3>`; the next card's heading is `▶ 다음 녹음: 월요일 12/7 · v2 · 3:00`; each recorded fold starts `✔ 녹음함: 목 12/3 · v1 · 1:30 · <topic>`. The memo post uses the same table; when the week's memos are done its card says `▶ 다음 녹음: 금요일 <date>` and that it comes in next week's post.)
 1. **이번 주 이야기** (`next-card`): the story arc in one keyword line (계획 → 반전 → …) and one small line with the versions' status (`v1 ☑ 목 1:30 · v2 월 · v3 화 · v4 수 (노트 없이) · 목표 3:00`). Written Thursday; change it only if the story changes.
 2. **🎙 다음: <version> · <day> · <length>** (`next-card`, max 4 lines): notes for the **next recording only**: keywords in story order, 1–2 patterns, a word, one Watch line. **Notes a day ahead:** put it up at the end of the day before. **Dates stay fixed (asked 2026-12-06: a post dated tomorrow was confusing):** the post's `date` is the week's first day (the Thursday after the lesson) and never moves; the `title` is short and never changes: `🎙 팟캐스트 · 12/3–12/9 · <topic in 1–3 words>` and `🎤 녹음 메모 · 12/3–12/9` (the 팟캐스트 list shows only titles, so no status, version or takeaways in titles; `tags: []`). The 🎙 card's heading says exactly which day the notes are for: `🎙 다음 녹음: v2 · 월 12/7`. After the last version (v4) it goes away.
