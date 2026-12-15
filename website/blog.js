@@ -829,6 +829,30 @@ function mistakesMini(n) {
     </section>`;
 }
 
+// #/mistakes: newest day open, older days as a compact row of chips (asked 2026-12-10: the stack was too tall)
+function viewMistakes() {
+  const days = mistakeDays();
+  const [d0, ...older] = days;
+  const chips = older.map((d) => {
+    const [, m, dd] = d.date.split("-");
+    const wd = "일월화수목금토"[new Date(d.date + "T12:00").getDay()];
+    return `<button class="dm-day" type="button" data-day="${d.date}">${+m}/${+dd} ${wd} <span class="small">✏️${d.mistakes.length} 💡${d.natural.length}</span></button>`;
+  }).join("");
+  return {
+    title: "오늘의 실수",
+    html: `
+      <div class="box ac-mistake">
+        <div class="box-title">▼ 오늘의 실수 · 최근 2주 <a class="title-link" href="#/quiz">🎯 퀴즈 »</a></div>
+        <div class="box-body">
+          <p class="dm-quizcta"><a class="dm-quizbtn" href="#/quiz">🎯 퀴즈 시작 · 10문제</a> <span class="small">last 7 days, 🔁 repeats first · fix it, then check yourself</span></p>
+          ${d0 ? `<p class="dm-dayhead"><span class="past-date">${dayLabel(d0.date)}</span> ✏️ ${d0.mistakes.length} · 💡 ${d0.natural.length}</p>${mistakeRows(d0)}` : '<p class="small">아직 없어요.</p>'}
+          ${older.length ? `<p class="dm-dayslabel small">지난 날 · tap a day</p><div class="dm-days">${chips}</div><div id="dm-dayview"></div>` : ""}
+        </div>
+      </div>`,
+  };
+}
+
+
 // ===== 🎯 퀴즈 (#/quiz, asked 2026-12-10): 10 cards from the last 7 days, self-checked (never string-matched).
 // Reveal cards (✗ → say the fix) and fill-in-the-blank cards (from build_data's `blank`); 🔊 reads the fix.
 // ✗ cards come back once at the end; the score counts first tries. Nothing is saved.
