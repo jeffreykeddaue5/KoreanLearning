@@ -12,7 +12,7 @@ import hashlib
 import json
 import random
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import signal
 import os
 import subprocess
@@ -151,6 +151,14 @@ def save_session_notes(n):
     if n.get("next"):
         lines.append(f"- Next: {_md(n['next'])}")
     block = "\n".join(lines) + "\n"
+    # A summary replayed later (tab left open, page reloaded next day) is the same notes under a new
+    # time-stamped title: skip it if the body is already in a recent day's log (2026-12-14: 12-12's and
+    # 12-13's notes turned up again in the next day's file).
+    body = "\n".join(lines[1:])
+    for back in range(0, 4):
+        g = DAILY / f"{(date.today() - timedelta(days=back)).isoformat()}.md"
+        if body and g.is_file() and body in g.read_text():
+            return
     DAILY.mkdir(parents=True, exist_ok=True)
     f = DAILY / f"{day}.md"
     txt = f.read_text() if f.is_file() else f"# {day}\n"
