@@ -522,6 +522,8 @@ def preview():
 
 
 def main():
+    import runpy  # 🎙 녹음 week posts: corrected transcripts only (2026-12-14); -I drops the script dir from sys.path
+    runpy.run_path(str(Path(__file__).with_name("make_recordings.py")))["main"]()
     wk = week()
     tick_anki(wk)
     pts = grammar()
