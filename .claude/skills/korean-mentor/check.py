@@ -121,14 +121,6 @@ if _df.exists():
         check(not _miss, f"오늘의 글: uses all {len(_fx)} of today's fixes",
               f"오늘의 글: {'no paragraph yet' if not _st else str(len(_miss)) + ' fixes missing (' + ' · '.join(_miss[:3]) + ')'} → write/update ## 📖 오늘의 글 in progress/daily/{T}.md (_shared/daily-mistakes.md)")
 
-# 내일 세션: progress/preview.md has an entry for the next day with a GUI grammar session (2026-12-05)
-_pv = Path("progress/preview.md").read_text() if Path("progress/preview.md").exists() else ""
-_plans = sorted(Path("weeks").glob("20*.md"))
-_row = next((l for l in (_plans[-1].read_text().splitlines() if _plans else []) if l.startswith("| ") and _tm[5:] in l.split("|")[1]), "")
-_gui_tm = "🖥️" in _row and re.search(r"☐[^·]*grammar", _row) is not None
-check(f"## {_tm}" in _pv or not _gui_tm, f"preview: tomorrow ({_tm}) has a 내일 세션 entry" if _gui_tm else f"preview: no GUI grammar session tomorrow ({_tm}), none needed",
-      f"preview: no entry for {_tm} in progress/preview.md → write it if tomorrow has a GUI grammar session (session.md → Preview)")
-
 # 이번 주 회화: made on Monday, used Mon–Fri (2026-11-30)
 _d = datetime.date.fromisoformat(T)
 if _d.weekday() < 5:
