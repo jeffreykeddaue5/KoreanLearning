@@ -1,5 +1,6 @@
 # Speaking log
 
+2026-12-15 · podcast v2+v3 (merged) · 주말 (햄버거 가게) + 드라마 (하늘만큼 땅만큼) · 2:00 (aim 3:00) · all ✔, card-based (close to the prep 예 lines) · P7 먹어 보니까 / 먹고 나니까 ✔, P8 그러니까 꼭 가 보세요 ✔, drama in present ✔ · 💡 저 같은 경우는 → 저는 (no contrast), bridge 아, 그리고 before the drama · next (v4): no notes; add the drama situation (who wants what, why they can't) to reach 3:00
 2026-12-12 · memo (Sat, moved from Fri) · 남해에서 비 맞았다면서요? · 0:56 · patterns: P7 ✔, P9 half (no -는 김에) · fixes: 냄해 → 남해, 감기가 → 감기에 · 💡 가 보고 싶었는데, 옷이 비에 젖어서 바로
 2026-12-10 · podcast v1 · 주말 계획 + 드라마 (하늘만큼 땅만큼) · 1:20 · all ✔ (-고 싶어하다, -는걸요, -더라고요) · not yet: 차라리 -느니
 

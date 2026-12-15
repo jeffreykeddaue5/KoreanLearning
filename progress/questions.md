@@ -19,6 +19,7 @@ Real-life questions from grammar sessions. Each comes back until it's smooth (�
 - 12-11 · ✏️✏️✔ · T1 네, 너무 어려워요 → 어려웠어요 (past Q); 기프트 카드를 사기로 했어요 ✔ (💡 그냥) / T2 요즘 취향이 독특해요 → 가족들 취향이; 마음때로 → 마음대로; 💡 기프트 카드면 … 살 수 있으니까요 (#64) / T3 아직 반밖에 못 샀어요. 여덟 개나 남아서 ✔ (💡 마음이 좀 무거워요, not 홀가분하지 않아요) · #27, #46 not used
 ### Q6 · 요즘 깜빡할 뻔한 거 있어요? (#47 -(으)ㄹ 뻔하다; #40 -(으)ㄹ걸; 연말 회식)
 - 12-11 · T2 생일 파티에 가는 김에 선물 샀어요 → 가는 길에 급하게 (#3 -는 김에 ✏️) · stopped after T2; #47, #40 not reached
+- 12-15 · weekly Test 1 · spoke 2:01 (frame, starter) but the typed answer didn't come through; test stopped → not graded, rerun Wed before podcast v4
 ### Q7 · 오늘 하루 어땠어요? 일 다 하고 나니까 기분이 어때요? (#63 -고 나니까 + feeling; #64)
 ## Week of 12-02 · theme: homework mistakes that keep coming back (no lesson; focus list in weeks/2026-12-02.md)
 ### Q1 · 이번 주말에 뭐 할 거예요? → 주말에 뭐 했어요? (Sun on) (피클볼을 치다; 감기가 나았어요 이/가; #61)

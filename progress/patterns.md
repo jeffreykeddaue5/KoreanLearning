@@ -27,7 +27,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 | 2026-12-13 | P9 |
 | 2026-12-14 | P8 · P3 |
 | 2026-12-15 | P7 · P8 |
-| 2026-12-16 | P10 · P4 |
+| 2026-12-16 | P7 · P8 |
 
 ## Bank
 
@@ -122,6 +122,7 @@ Filled for Thu–Wed by lesson-intake; each korean-mentor run judges at the end 
 - 12-11 · short GUI review (Q5 thread + Q6 T2): no turn fit P7 (-고 나니까), so no uses, no evidence → P7 not solid yet; it comes back 12-15. Tomorrow P9 as planned (Sat, optional day).
 - 12-12 · P9 first half in free speech (memo, no hint) but no -는 김에 → not solid; tomorrow P9 as planned (Sun 4-3-2). P7 ✔ in free speech (memo) → 1 of 2.
 - 12-13 · P9 first half again in free speech (4-3-2, no hint), 2nd day running, but never the second half (이번에 처음 ~어 봤어요 / -는 김에) → not solid; it comes back in the 12-16 test. Tomorrow P8 · P3 as planned (Mon podcast v2 + 회화). P7 ✏️ once (먹고 나니까 맛있더라고요 → 먹어 보니까) → back 12-15 as planned.
+- 12-15 · P7, P8 ✔ only from the podcast prep card (not free speech); weekly test stopped after Test 1 (no graded answer) → not solid; tomorrow repeats P7 · P8 (the test reruns Wed before podcast v4; P10 · P4 move back).
 
 ## Uses
 One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no hint · sentence`.
@@ -176,3 +177,5 @@ One line per answer that used a pattern: `- date · P1 · ✔/✏️ · hint/no 
 - 12-13 · P5 · ✔ · no hint · 4-3-2: 막상 가 보니까 사람이 엄청 많더라고요.
 - 12-13 · P7 · ✏️ · no hint · 4-3-2: 다 먹고 나니까 너무 맛있더라고요 (→ 먹어 보니까; -고 나니까 fits 배가 불렀어요)
 - 12-13 · P5 · ✔ · no hint · 회화 step 5: 사람이 별로 없을 거라고 생각했는데 엄청 많은 거예요. (flipped the surprise ✔)
+- 12-15 · P7 · ✔ · card · podcast v2+v3: 다 먹고 나니까 배가 불러서 기분이 너무 좋았어요. (먹어 보니까 vs 먹고 나니까 both right; read from the prep, not free speech yet)
+- 12-15 · P8 · ✔ · card · podcast v2+v3: 한 시간이나 기다렸는데도 정말 맛있었어요. 그러니까 꼭 가 보세요.
