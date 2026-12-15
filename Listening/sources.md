@@ -10,6 +10,8 @@ Next step up, once TTMIK feels easy: IYAGI by Talk To Me In Korean (natural-spee
 
 ## Candidates
 
+- **s2TGNnQP27s · Do you enjoy spontaneous trips? (16 min) → section 0:05–4:08 picked for the week of 12-17 (asked 2026-12-14).** 4.6 syl/s, 11% long lines (부모님 44%); travel, plans vs going with the flow. Lesson-intake fetches it as step 1.
+- 0pv9cdpYERQ · How do you choose a gift? (16 min) → 10:23–14:23 (24% long lines; gift words). Runner-up.
 - fpZ7vHBA_n4 · My habit I recommend to others (15 min)
 
 ## Used
