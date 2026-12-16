@@ -1360,7 +1360,7 @@ function viewListening(folder) {
   const lines = c.lines.map(([st, , text], i) => `
       <li class="ln${showMissed && missedLine.has(i) ? " missed" : ""}${shadowSet.has(i) ? " shadowed" : ""}" data-i="${i}">
         <button type="button" class="ln-time" data-seek="${i}">${fmtTime(st)}</button>
-        <span class="ln-text">${shadowSet.has(i) ? '<span class="ln-mark" title="따라 했어요 (4단계)">🗣</span>' : ""}${lookAt[i] ? `<span class="ln-mark" title="찾아봤어요: ${esc(lookAt[i].join(", "))}">🔎</span>` : ""}${esc(text)}${lookAt[i] ? `<span class="ln-look">🔎 ${esc(lookAt[i].join(" · "))}</span>` : ""}${showMissed && why[i] ? `<span class="ln-why">${esc(why[i])}</span>` : ""}</span>
+        <span class="ln-text">${shadowSet.has(i) ? '<span class="ln-mark" title="따라 했어요 (4단계)">🗣</span>' : ""}${lookAt[i] ? `<span class="ln-mark" title="찾아봤어요: ${esc(lookAt[i].join(", "))}">🔎</span>` : ""}${esc(text)}${lookAt[i] ? `<span class="ln-look">🔎 ${esc(lookAt[i].join(" · "))}</span>` : ""}${showMissed && why[i] ? `<span class="ln-why">${esc(why[i]).replace(/ ▸ /g, "<br>▸ ")}</span>` : ""}</span>
         <button type="button" class="ln-loop" data-loop="${i}" title="이 줄 반복">🔁</button>
       </li>`).join("");
 

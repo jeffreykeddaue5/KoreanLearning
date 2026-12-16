@@ -10,10 +10,11 @@ Source: Talk To Me In 100% Korean, 어른이 되고 나서 알게 된 것들이 
 | 0:38 [10] | 예전에 챙겨 주시는 거에 비해서는 본인을 챙기게 되는 거죠 | 긴 문장: chunk it → 예전에 챙겨 주시는 거에 비해서는 (compared with before, when they looked after me) / 본인을 챙기게 되는 거죠 (they end up looking after themselves). 본인 = "oneself / that person" |
 | 0:49 [12] | 나이 때문에 달라진 것들이라고 생각합니다 | 긴 문장: 달라진 것들 = the things that changed; 나이 때문에 달라진 것들 = things that changed because of age |
 | 0:33 [8] | 거꾸로 | 단어: the other way round, reversed (now I'm the one saying 이것도 먹어 봐) |
-| 1:05 [15] | 무조건 · 이 악물고 | 단어: 무조건 = no matter what (missed in 점심 too → keep) · 이를 악물다 = grit your teeth (let go) |
-| 1:13 [16] | 억지로 | 단어: by force, against someone's wishes (억지로 하긴 하지만 = I do it anyway, though they don't want me to) |
-| 1:21 [18] | 반대로 얘기하면 · 자식 · 내어 줘야 … 마음도 생기는 | 긴 문장 + 단어: 반대로 얘기하면 = to put it the other way round · 자식 = (one's) children · 내어 주다 = hand over · 마음이 생기다 = a feeling grows |
-| 1:33 [19] | 하여튼 | 단어: anyway (= 아무튼, wrapping up a point) |
+| 1:05 [15] | 무조건 · 이 악물고 | 2026-12-15 breakdown ▸ 저희 부모님은 아직도 = my parents still ▸ 이(를) 악물고 = gritting their teeth (stubbornly) ▸ 운전을 무조건 직접 하시고 = insist on driving themselves, no matter what (무조건 = no matter what · 직접 = in person, themselves) |
+| 1:13 [16] | 억지로 · 못하게 막으시고 | 2026-12-15 breakdown ▸ 요리도 설거지도 = cooking and the dishes too ▸ 못하게 막으시고 = they stop us from doing it (V-지 못하게 막다 = stop someone doing V) ▸ 물론 억지로 하긴 하지만 = of course, we do it anyway, against their wishes (subject switches to the kids!) (억지로 = by force · -긴 하지만 = I do, but) |
+| 1:19 [17] | 웬 고집이 | 2026-12-15 breakdown ▸ the other speaker's joke: "What's with the stubbornness…" ▸ 웬 = what kind of / why such a ▸ 고집 = stubbornness (고집이 세다 = stubborn) |
+| 1:21 [18] | 반대로 얘기하면 · 자식 · 내어 줘야 · 마음도 생기는 | 2026-12-15 breakdown (core: 부모님들도 내어 줘야 마음이 생긴다 = parents have to let go first) ▸ 근데 그것도 반대로 얘기하면 = but if you look at it the other way round ▸ 좀 부모님들도 = parents too ▸ 좀 더 자식들한테 내어 줘야 = only if they hand over more to their kids (내어 주다 = give up, hand over · -아/어야 = only if) ▸ 그런 마음도 더 생기는 거 같거든요 = does that feeling (the kids wanting to care for them) grow, I think ▸ 좀 ×2 = filler, ignore it |
+| 1:33 [19] | 하여튼 | 2026-12-15 breakdown ▸ 하여튼 = anyway (= 아무튼, wraps up the point) ▸ 그런 생각도 들고 = that thought comes to me too / that's what I think (생각이 들다 = a thought occurs) |
 | 2:19 [29] | 대피소 | 단어: shelter, refuge (here a joke: their cozy hideaway; let go) |
 | 2:31 [31]–[32] | 애인 · 마련하고 싶지 않았을까? | 긴 문장 + 단어: 애인 = partner · 마련하다 = arrange, set up (a space) · -지 않았을까? = wouldn't they have wanted…? (a guess about the past) |
 | 2:39 [33] | 친구로서 | 문법: N(으)로서 = as (a role): seeing them as a friend would |
